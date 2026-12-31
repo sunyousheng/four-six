@@ -267,14 +267,13 @@ const RECIPES = [
     about: "他自己说的最新最好。磨到最粗，少量注十次，又甜又厚。适合浅烘。"},
   {id: "ice", name: "四六冰咖啡", kind: "普通滤杯", year: 2022, range: [10, 30], opts: ["taste"], ratio: 7.5, finish: 180, deg: 90, ice: 4,
     about: "直接滴在冰上，清爽顺口。"},
-  {id: "devil", name: "恶魔混合法", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: ["gear", "taste"], ratio: 14, finish: 180, deg: 93, cool: 72,
+  {id: "devil", name: "恶魔混合法", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: ["taste"], ratio: 14, finish: 180, deg: 93, cool: 72,
     about: "先滴后泡，后半段水温降下来。什么豆子都容易好喝。"},
-  {id: "hybrid", name: "新混合法", kind: "带阀门的滤杯", year: 2025, range: [10, 30], opts: ["gear"], ratio: 15, finish: 210, deg: 90, cool: 75,
+  {id: "hybrid", name: "新混合法", kind: "带阀门的滤杯", year: 2025, range: [10, 30], opts: [], ratio: 15, finish: 210, deg: 90, cool: 75,
     about: "恶魔混合法的升级版。先泡、再滴、再泡，更甜更厚。"},
-  {id: "hybrid-ice", name: "混合冰咖啡", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: ["gear"], ratio: 7, finish: 210, deg: 93, cool: 72, ice: 4,
+  {id: "hybrid-ice", name: "混合冰咖啡", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: [], ratio: 7, finish: 210, deg: 93, cool: 72, ice: 4,
     about: "先滴后泡，滴在冰上，口感柔和。"},
 ];
-const GEARS = [["switch", "Switch"], ["clever", "聪明杯"]];
 const recipeOf = id => RECIPES.find(r => r.id === id) || RECIPES[0];
 
 /* 每一段：[第几秒, 累计注到多少克（按 20 克粉）, 阀门怎么动] */
@@ -293,18 +292,17 @@ const WHY = {
   "hybrid-ice": [["阀门开着", 100, 1], ["关上泡", 30, 0], ["打开放完", 80, 1]],
 };
 
-/* o 是 {taste, strength, gear}。聪明杯没有开关：放在壶上就漏，拿起来就不漏，所以挪一次要归零一次，秤上的数从零算 */
+/* o 是 {taste, strength}。Switch 和带开关的聪明杯用法一样，不分开算 */
 function planFor(id, coffee, o) {
-  const r = recipeOf(id), tail = {id: r.id, finish: r.finish, gear: o.gear, ice: Math.round((r.ice || 0) * coffee), why: WHY[r.id]};
+  const r = recipeOf(id), tail = {id: r.id, finish: r.finish, ice: Math.round((r.ice || 0) * coffee), why: WHY[r.id]};
   if (r.id === "46") return Object.assign(makePlan(coffee, o.taste, o.strength), tail);
   const list = STAGES[r.id](o.taste);
-  let last = 0, zero = 0, open = r.id !== "hybrid";
+  let last = 0, open = r.id !== "hybrid";
   const pours = list.map(([start, grams, valve], i) => {
     const sum = Math.round(grams * coffee / 20), amount = sum - last;
     if (valve) open = valve === "open";
-    if (valve && amount && o.gear === "clever") zero = last;
     last = sum;
-    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum - zero, valve, warm: r.cool ? open : r.id === "ice" && i < 2};
+    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum, valve, warm: r.cool ? open : r.id === "ice" && i < 2};
   });
   return Object.assign({coffee, water: last, pours}, tail);
 }
@@ -319,7 +317,7 @@ function kettle(plan) {
 
 function stepsFor(plan, roast) {
   if (plan.id === "46") return prepSteps(plan, roast);
-  const {deg, cool} = recipeOf(plan.id), {hot, cold} = kettle(plan), clever = plan.gear === "clever", steps = prepSteps(plan, "light");
+  const {deg, cool} = recipeOf(plan.id), {hot, cold} = kettle(plan), steps = prepSteps(plan, "light");
   const put = (i, title, detail, speech) => Object.assign(steps[i], {title, detail, speech});
   put(0, `先烧 ${hot} 毫升水`,
     `烧到 ${deg}°C。` + (cold ? `另备约 ${cold} 毫升凉水，后半段降温用。` : "多出来的水用来冲湿滤纸。") + (plan.ice ? `冰块备 ${plan.ice} 克。` : ""),
@@ -334,11 +332,9 @@ function stepsFor(plan, roast) {
     "hybrid-ice": ["比平常手冲细一点", "像细砂糖。泰摩 C2 磨豆机约 18 格。", fine],
   })[plan.id]);
   const powder = "把咖啡粉倒进滤杯，轻轻拍一拍，让粉面变平。", shut = plan.id === "hybrid";
-  if (cool) steps[3].detail = clever ? "聪明杯放在壶上冲，冲完把壶里的水倒掉。" : "阀门打开着冲，冲完把壶里的水倒掉。";
+  if (cool) steps[3].detail = "阀门打开着冲，冲完把壶里的水倒掉。";
   const lead = plan.ice ? `先往壶里放${plan.ice}克冰。` : "", head = plan.ice ? `壶里先放 ${plan.ice} 克冰` : "", then = plan.ice ? "再倒粉拍平。" : "";
   if (!cool) put(4, head, then + "连壶带滤杯放到秤上，按归零。", lead + powder + "连壶带滤杯一起放到秤上，再按一次归零。");
-  else if (clever && shut) put(4, "倒粉，聪明杯放秤上", "先不放到壶上，这样水不会漏。放好按归零。", powder + "聪明杯先不放到壶上，直接放在秤上，按一次归零。");
-  else if (clever) put(4, head || "倒粉，聪明杯放到壶上", then + "放在壶上就漏，拿起来就不漏。连壶放到秤上，再按归零。", lead + powder + "聪明杯放在壶上就会往下漏，拿起来就不漏。连壶一起放到秤上，再按一次归零。");
   else put(4, head || `倒粉，阀门${shut ? "关上" : "打开"}`, then + `开关按下去是开，扳上来是关。现在要${shut ? "关" : "开"}着。连壶放到秤上，再按归零。`,
     lead + powder + `连壶带滤杯一起放到秤上，把阀门${shut ? "关上" : "打开"}，再按一次归零。`);
   if (plan.id === "neo") put(4, "倒入咖啡粉，秤归零", "轻轻拍平，连壶带滤杯放到秤上，再按归零。", powder + "连壶带滤杯一起放到秤上，再按一次归零。");
@@ -350,7 +346,7 @@ function stepsFor(plan, roast) {
 /* 说的话，格式跟 schedule 一样 */
 function cuesFor(plan, coached) {
   if (plan.id === "46") return schedule(plan, coached);
-  const list = [], clever = plan.gear === "clever", end = plan.finish, count = plan.pours.length;
+  const list = [], end = plan.finish, count = plan.pours.length;
   const say = (t, words, ding = false) => list.push([t, words, ding]), down = t => [3, 2, 1].forEach(b => say(t - b, ""));
   const closing = plan.pours.findIndex(p => p.valve === "close"), lastPour = plan.pours.findLastIndex(p => p.amount);
   if (coached) say(-leadIn(true), `拿好水壶。第1段注${plan.pours[0].amount}克，从中间开始，慢慢往外画圈。`);
@@ -358,13 +354,11 @@ function cuesFor(plan, coached) {
     const pour = `注水，到${p.target}克停。`, open = p.valve === "open", roomy = !i || p.start - plan.pours[i - 1].start > 20;
     if (i && roomy) {
       if (!p.valve) say(p.start - 10, `准备第${p.number}段，再注${p.amount}克。`);
-      else if (clever) open ? say(p.start - 10, p.amount ? "准备把聪明杯放到壶上。" : "准备把聪明杯放回壶上。") : say(p.start - 12, "把聪明杯拿下来，单独放到秤上，按归零。");
       else say(p.start - 10, `准备${open ? "打开" : "关上"}阀门${p.amount ? `，再注${p.amount}克` : ""}。`);
     }
     down(p.start);
     if (!p.valve) say(p.start, pour, true);
-    else if (!p.amount) say(p.start, clever ? "把聪明杯放回壶上，让它滴完。" : "打开阀门，让它滴完。", true);
-    else if (clever) say(p.start, open ? "放到壶上，秤归零。" + pour : pour, true);
+    else if (!p.amount) say(p.start, "打开阀门，让它滴完。", true);
     else say(p.start, (open ? "打开阀门。" : "关上阀门。") + pour, true);
     if (i === closing - 1) say(p.start + 12, "往水壶里加凉水，降到70多度。");
     else if (!coached) return;
@@ -380,17 +374,16 @@ function cuesFor(plan, coached) {
 }
 
 /* 冲的时候屏幕上的字：这一段做什么、秤上到多少、上一段末尾怎么预告 */
-function shown(p, gear) {
-  const clever = gear === "clever", open = p.valve === "open", pour = `${p.amount} 克`, stop = `秤上到 ${p.target} 克停`;
+function shown(p) {
+  const open = p.valve === "open", pour = `${p.amount} 克`, stop = `秤上到 ${p.target} 克停`;
   if (!p.valve) return [`注水 ${pour}`, stop, `秒后注第 ${p.number} 段，再注 ${pour}`];
-  if (!p.amount) return clever ? ["放回壶上", "让它滴完", "秒后把聪明杯放回壶上"] : ["打开阀门", "让它滴完", "秒后打开阀门"];
-  if (clever) return open ? [`放壶上，注 ${pour}`, `先归零，到 ${p.target} 克停`, `秒后放到壶上，归零，再注 ${pour}`] : [`注水 ${pour}`, stop, `秒后再注 ${pour}，聪明杯先放秤上归零`];
+  if (!p.amount) return ["打开阀门", "让它滴完", "秒后打开阀门"];
   return [`${open ? "开" : "关"}阀，注 ${pour}`, stop, `秒后${open ? "打开" : "关上"}阀门，再注 ${pour}`];
 }
 function readyLine(plan) {
   if (!recipeOf(plan.id).cool) return "滤杯放好，电子秤归零";
   const shut = plan.id === "hybrid";
-  return plan.gear === "clever" ? (shut ? "聪明杯放秤上，归零" : "聪明杯放壶上，秤归零") : `阀门${shut ? "关上" : "打开"}，电子秤归零`;
+  return `阀门${shut ? "关上" : "打开"}，电子秤归零`;
 }
 /*新配方结束*/
 </script>
@@ -401,7 +394,7 @@ const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStar
 const KEY = "four-six";
 /* true：放录好的「月」，只能自己用。false：分享版，用打开页面的人手机自带的声音。分享版由 ./build.sh share 生成，别手改 */
 const RECORDED = false;
-const state = {recipe: "46", gear: "switch", coffee: "20", taste: "balanced", strength: "standard", roast: "light", muted: false,
+const state = {recipe: "46", coffee: "20", taste: "balanced", strength: "standard", roast: "light", muted: false,
   phase: "home", step: 0, coached: false, zero: 0, cue: 0};
 let plan, steps, cues, timer, sure = 0;
 
@@ -530,7 +523,7 @@ const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 function strip(box, p, live) {
   const many = p.pours.length > 7, wide = x => many ? 1 : x.end - x.start, valve = p.pours.some(x => x.valve);
   const why = p.why || [["前四成定酸甜", 90, 1], ["后六成定浓淡", 120, 0]];
-  const cell = x => x.amount ? `<b>${x.amount}</b><small>${many ? "" : "到"}${x.target}</small>` : p.gear === "clever" ? "<b>放回</b><small>壶上</small>" : "<b>开阀</b><small>放完</small>";
+  const cell = x => x.amount ? `<b>${x.amount}</b><small>${many ? "" : "到"}${x.target}</small>` : "<b>开阀</b><small>放完</small>";
   box.innerHTML = `${live && !valve ? "" : `<div class="why">${why.map(([text, flex, a]) => `<span class="${a ? "a" : ""}" style="flex:${flex}">${text}</span>`).join("")}</div>`}
     <div class="cells ${many ? "tight" : ""}">${p.pours.map(x => `<div class="cell ${x.warm ?? (p.id === "46" && x.number < 3) ? "a" : ""}" style="flex:${wide(x)}">${cell(x)}<i></i></div>`).join("")}</div>
     <div class="times">${p.pours.map(x => `<span style="flex:${wide(x)}">${clock(x.start)}</span>`).join("")}</div>
@@ -538,14 +531,14 @@ function strip(box, p, live) {
 }
 const draft = () => { const v = parseCoffee(state.coffee), [low, high] = recipeOf(state.recipe).range; return v && v >= low && v <= high ? planFor(state.recipe, Math.round(v * 2) / 2, state) : null; };
 
-function save() { try { const {recipe, gear, coffee, taste, strength, roast, muted} = state; localStorage.setItem(KEY, JSON.stringify({recipe, gear, coffee, taste, strength, roast, muted})); } catch {} }
+function save() { try { const {recipe, coffee, taste, strength, roast, muted} = state; localStorage.setItem(KEY, JSON.stringify({recipe, coffee, taste, strength, roast, muted})); } catch {} }
 
 let warm;
 function paintHome() {
   const p = draft(), r = recipeOf(state.recipe);
   $("total").textContent = p ? `共注水 ${p.water} 克` + (p.ice ? `，冰 ${p.ice} 克` : "") : `请输入 ${r.range[0]} 到 ${r.range[1]} 之间的克数`;
   $("recipe").innerHTML = `<b>${r.name}</b><span>${r.year} 年 · ${clock(r.finish)}</span><em>换配方</em>`;
-  for (const key of ["gear", "taste", "strength", "roast"]) $("row-" + key).hidden = !r.opts.includes(key);
+  for (const key of ["taste", "strength", "roast"]) $("row-" + key).hidden = !r.opts.includes(key);
   $("credit").textContent = `配方按粕谷哲的${r.credit || r.name}，粉和水 1 比 ${r.ratio}`;
   $("guide").disabled = $("direct").disabled = !p;
   $("plan").style.opacity = p ? 1 : 0.3;
@@ -629,11 +622,11 @@ function paintBrew(t) {
     set("next", plan.ice ? "摇到冰化开，加冰喝" : "摇一摇，趁热喝"); set("stop", "再冲一杯"); $("stop").className = "main"; maySleep();
   } else {
     set("where", now ? `第 ${now.number} 段，共 ${plan.pours.length} 段` : "准备，拿好水壶");
-    const [order, scale] = now ? shown(now, plan.gear) : [`先注 ${plan.pours[0].amount} 克`, readyLine(plan)];
+    const [order, scale] = now ? shown(now) : [`先注 ${plan.pours[0].amount} 克`, readyLine(plan)];
     set("order", order); set("scale", scale); $("order").className = order.length > 9 ? "long" : "";
     set("count", String(left));
     const next = now && plan.pours[now.number];
-    set("next", !now ? "秒后开始注水" : next ? shown(next, plan.gear)[2] : "秒后取下滤杯");
+    set("next", !now ? "秒后开始注水" : next ? shown(next)[2] : "秒后取下滤杯");
   }
   /* 水面跟着秤上的克数走：每段开头约 10 秒涨到位 */
   const grams = now ? (now.sum ?? now.target) - now.amount * (1 - Math.min(1, (t - now.start) / 10)) : 0;
@@ -646,15 +639,15 @@ function paintBrew(t) {
 }
 
 /* ---------- 按钮 ---------- */
-$("opts").innerHTML = '<fieldset><legend>配方</legend><button id="recipe" type="button" aria-haspopup="dialog"></button></fieldset>' + [["gear", "器具", GEARS, "two"], ["taste", "口味", TASTES, "warm"], ["strength", "浓度", STRENGTHS, ""], ["roast", "豆子", ROASTS, ""]].map(([key, name, list, cls]) =>
+$("opts").innerHTML = '<fieldset><legend>配方</legend><button id="recipe" type="button" aria-haspopup="dialog"></button></fieldset>' + [["taste", "口味", TASTES, "warm"], ["strength", "浓度", STRENGTHS, ""], ["roast", "豆子", ROASTS, ""]].map(([key, name, list, cls]) =>
   `<fieldset id="row-${key}"><legend>${name}</legend><div class="seg ${cls}">${list.map(([id, label]) => `<label><input type="radio" name="${key}" id="${key}-${id}" value="${id}">${label}</label>`).join("")}</div></fieldset>`).join("");
 $("opts").addEventListener("change", e => { state[e.target.name] = e.target.value; save(); paintHome(); });
 /* 选配方：换了配方，克数超出范围就挪到最近的 */
 $("recipe").onclick = () => {
   const card = r => `<button class="card" type="button" data-id="${r.id}" aria-pressed="${r.id === state.recipe}"><span><b>${r.name}</b><small>${r.year} 年 · ${clock(r.finish)}</small></span><i>${r.about}</i></button>`;
   $("book").innerHTML = `<header><h2 id="book-name" tabindex="-1" autofocus>选配方</h2><button type="button" data-close>关闭</button></header>` +
-    [["普通滤杯", "普通滤杯，比如 V60"], ["带阀门的滤杯", "带阀门的滤杯，比如 Switch、聪明杯"]].map(([kind, name]) => `<h3>${name}</h3>${RECIPES.filter(r => r.kind === kind).map(card).join("")}`).join("") +
-    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，别的克数按比例换算。带阀门的几个，他用的是 Switch；聪明杯的步骤是照着换算的。</p>";
+    [["普通滤杯", "普通滤杯，比如 V60"], ["带阀门的滤杯", "带阀门的滤杯，比如 Switch、带开关的聪明杯"]].map(([kind, name]) => `<h3>${name}</h3>${RECIPES.filter(r => r.kind === kind).map(card).join("")}`).join("") +
+    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，别的克数按比例换算。带阀门的几个，他用的是 Switch；带开关的聪明杯用法一样。</p>";
   $("book").showModal();
 };
 $("book").onclick = e => {
@@ -709,7 +702,7 @@ function start(kept) {
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
   if (kept && kept.phase) Object.assign(state, kept);
   $("coffee").value = state.coffee;
-  for (const key of ["gear", "taste", "strength", "roast"]) { const r = $(`${key}-${state[key]}`); if (r) r.checked = true; }
+  for (const key of ["taste", "strength", "roast"]) { const r = $(`${key}-${state[key]}`); if (r) r.checked = true; }
   paintMute(); paintHome();
   plan = draft();
   if (plan && state.phase === "prep") { steps = stepsFor(plan, state.roast); show("prep"); paintPrep(); }

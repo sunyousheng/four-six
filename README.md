@@ -11,7 +11,7 @@
 | [新混合法](https://www.youtube.com/watch?v=4FeUp_zNiiY) | Switch 或聪明杯 | 水 300 克 | 3:30 |
 | [混合冰咖啡](https://www.youtube.com/watch?v=dBf8im6Jyng) | Switch 或聪明杯 | 水 140 克、冰 80 克 | 3:30 |
 
-别的克数按比例换算。带阀门的三个，他用的是 Switch，聪明杯的步骤是照着换算的。
+别的克数按比例换算。带阀门的三个，他用的是 Switch；带开关的聪明杯用法一样。
 
 打开 https://sunyousheng.github.io/four-six/
 
