@@ -107,6 +107,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .rail .past::before,.rail .now::before{background:var(--water)}
 .rail .now{color:var(--water);font-weight:700}
 .says{font-size:20px;line-height:1.6;padding-top:20px;text-wrap:pretty}
+.says.long{font-size:17px}
 
 #brew{text-align:center;position:relative;margin-top:-44px;padding-top:44px;overflow:hidden}
 #fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--fill);transition:height .6s linear}
@@ -117,9 +118,10 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #order{font-size:46px;line-height:1.15;font-weight:800}
 #order.long{font-size:min(38px,9.6vw)}
 #scale{font-size:23px;font-weight:700;color:var(--water)}
+#status{font-size:17px;font-weight:600;margin-top:4px}
 #count{font-size:min(168px,24vh);line-height:1;font-weight:700;color:var(--water);margin:auto 0 0;font-variant-numeric:tabular-nums}
 #count svg{width:.75em;height:.75em}
-#next{font-size:17px;font-weight:600;margin-bottom:auto}
+#next{font-size:17px;font-weight:600;margin-bottom:auto;text-wrap:balance}
 .soon #count,.soon #next{color:var(--warm)}
 #said{min-height:50px;font-size:16px;line-height:1.5;padding-top:10px;text-wrap:balance}
 #brew .strip{text-align:left;padding-top:8px}
@@ -178,6 +180,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
       <p id="where"></p>
       <h1 id="order"></h1>
       <p id="scale"></p>
+      <p id="status" hidden></p>
       <div id="count"></div>
       <p id="next"></p>
       <p id="said" aria-live="polite"></p>
@@ -292,17 +295,19 @@ const WHY = {
   "hybrid-ice": [["阀门开着", 100, 1], ["关上泡", 30, 0], ["打开放完", 80, 1]],
 };
 
-/* o 是 {taste, strength}。Switch 和带开关的聪明杯用法一样，不分开算 */
+/* o 是 {taste, strength}。Switch 和带开关的聪明杯用法一样，不分开算。
+   带阀门的配方，每一段多记三样：阀门开着没有（open）、热水多少度（deg）、是不是用降过温的水（cooled） */
 function planFor(id, coffee, o) {
   const r = recipeOf(id), tail = {id: r.id, finish: r.finish, ice: Math.round((r.ice || 0) * coffee), why: WHY[r.id]};
   if (r.id === "46") return Object.assign(makePlan(coffee, o.taste, o.strength), tail);
-  const list = STAGES[r.id](o.taste);
+  const list = STAGES[r.id](o.taste), shutAt = list.findIndex(x => x[2] === "close");
   let last = 0, open = r.id !== "hybrid";
   const pours = list.map(([start, grams, valve], i) => {
     const sum = Math.round(grams * coffee / 20), amount = sum - last;
     if (valve) open = valve === "open";
     last = sum;
-    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum, valve, warm: r.cool ? open : r.id === "ice" && i < 2};
+    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum, valve, warm: r.cool ? open : r.id === "ice" && i < 2,
+      ...(r.cool && {open, deg: r.deg, cooled: i >= shutAt})};
   });
   return Object.assign({coffee, water: last, pours}, tail);
 }
@@ -315,13 +320,39 @@ function kettle(plan) {
   return {hot, cold: Math.max(10, Math.round((hot - before - 100) * (r.deg - 5 - r.cool) / (r.cool - 22) / 10) * 10)};
 }
 
+/* 带阀门的配方要把每一段说清楚：阀门开着还是关着，用多少度的水。这是说出来的那种（93度、70多度） */
+const heat = p => p.cooled ? "70多度" : `${p.deg}度`;
+
+/* 开冲前把整个过程说一遍：哪几段阀门开着、哪几段关着、各用多少度的水 */
+function outline(plan) {
+  const groups = [];
+  for (const p of plan.pours) {
+    const g = groups.at(-1);
+    if (g && g.open === p.open && g.cooled === p.cooled && !g.amount === !p.amount) g.numbers.push(p.number);
+    else groups.push({...p, numbers: [p.number]});
+  }
+  return groups.map((g, i) => {
+    const name = `第${g.numbers.join("、")}段`, valve = i && groups[i - 1].open !== g.open ? `${g.open ? "打开" : "关上"}阀门` : `阀门${g.open ? "开" : "关"}着`;
+    if (!g.amount) return `${name}，${valve}，让它滴完。`;
+    return (g.cooled ? "接着往水壶里加凉水，降到70多度。" : "") + `${name}，${valve}，用${heat(g)}的水。`;
+  }).join("");
+}
+
+/* 首页那一行水温：哪几段用多少度的水，要不要备凉水 */
+function heatLine(plan, roast) {
+  const r = recipeOf(plan.id), deg = r.deg ?? pick(ROASTS, roast)[2], n = plan.pours.find(p => p.cooled)?.number;
+  if (!n) return `水温：全程 ${deg}°C`;
+  return `水温：第 ${n > 2 ? `1～${n - 1}` : 1} 段用 ${deg}°C；第 ${n} 段用 70 多度，注之前往水壶里加约 ${kettle(plan).cold} 毫升凉水`;
+}
+
 function stepsFor(plan, roast) {
   if (plan.id === "46") return prepSteps(plan, roast);
   const {deg, cool} = recipeOf(plan.id), {hot, cold} = kettle(plan), steps = prepSteps(plan, "light");
   const put = (i, title, detail, speech) => Object.assign(steps[i], {title, detail, speech});
+  const cooled = plan.pours.find(p => p.cooled)?.number;   /* 第几段开始用降过温的水 */
   put(0, `先烧 ${hot} 毫升水`,
-    `烧到 ${deg}°C。` + (cold ? `另备约 ${cold} 毫升凉水，后半段降温用。` : "多出来的水用来冲湿滤纸。") + (plan.ice ? `冰块备 ${plan.ice} 克。` : ""),
-    `你好，今天我陪你冲这杯咖啡。先把水烧上，壶里装${hot}毫升，烧到${deg}度。` + (cold ? `旁边再备一杯凉水，大约${cold}毫升，后半段降温用。` : "") +
+    `烧到 ${deg}°C。` + (cold ? `另备约 ${cold} 毫升凉水：第 ${cooled - 1} 段注完后倒进水壶，把水降到 70 多度，第 ${cooled} 段用。` : "多出来的水用来冲湿滤纸。") + (plan.ice ? `冰块备 ${plan.ice} 克。` : ""),
+    `你好，今天我陪你冲这杯咖啡。先把水烧上，壶里装${hot}毫升，烧到${deg}度。` + (cold ? `旁边再备一杯凉水，大约${cold}毫升。冲到后半段，我会提醒你把它倒进水壶，给水降温。` : "") +
     (plan.ice ? `冰块也备好，要${plan.ice}克。` : "") + "水烧着，咱们先弄豆子。");
   const fine = "现在磨豆子。这个配方要比平常手冲磨细一点，像细砂糖那么大。喝着淡，下次再细一点。太浓，就粗一点。";
   put(2, ...({
@@ -332,40 +363,48 @@ function stepsFor(plan, roast) {
     "hybrid-ice": ["比平常手冲细一点", "像细砂糖。泰摩 C2 磨豆机约 18 格。", fine],
   })[plan.id]);
   const powder = "把咖啡粉倒进滤杯，轻轻拍一拍，让粉面变平。", shut = plan.id === "hybrid";
-  if (cool) steps[3].detail = "阀门打开着冲，冲完把壶里的水倒掉。";
+  if (cool) Object.assign(steps[3], {detail: "阀门打开着冲，冲完把壶里的水倒掉。",
+    speech: "滤纸沿着压边折好，放进滤杯。先把阀门打开，再用热水淋一圈，把纸味冲掉，顺便把滤杯和壶烫热。冲完记得，把壶里的水倒掉。"});
   const lead = plan.ice ? `先往壶里放${plan.ice}克冰。` : "", head = plan.ice ? `壶里先放 ${plan.ice} 克冰` : "", then = plan.ice ? "再倒粉拍平。" : "";
   if (!cool) put(4, head, then + "连壶带滤杯放到秤上，按归零。", lead + powder + "连壶带滤杯一起放到秤上，再按一次归零。");
   else put(4, head || `倒粉，阀门${shut ? "关上" : "打开"}`, then + `开关按下去是开，扳上来是关。现在要${shut ? "关" : "开"}着。连壶放到秤上，再按归零。`,
-    lead + powder + `连壶带滤杯一起放到秤上，把阀门${shut ? "关上" : "打开"}，再按一次归零。`);
+    lead + powder + `连壶带滤杯一起放到秤上，${shut ? "把阀门关上" : "阀门保持打开"}，再按一次归零。`);
   if (plan.id === "neo") put(4, "倒入咖啡粉，秤归零", "轻轻拍平，连壶带滤杯放到秤上，再按归零。", powder + "连壶带滤杯一起放到秤上，再按一次归零。");
-  put(5, `水温 ${deg}°C`, plan.id === "neo" ? "要够烫，别低于 95°C。水一烧开就可以冲。" : "没有温控壶，就烧开后开盖晾到这个温度。",
+  if (!cool) put(5, `水温 ${deg}°C`, plan.id === "neo" ? "要够烫，别低于 95°C。水一烧开就可以冲。" : "没有温控壶，就烧开后开盖晾到这个温度。",
     `最后看一眼水温，要${deg}度左右。温度到了，就拿起水壶，咱们开始冲。`);
+  else put(5, `水温 ${deg}°C`, `开头用这个温度，第 ${cooled} 段降到 70 多度。没有温控壶，就烧开后开盖晾一会儿。`,
+    `最后看一眼水温，要${deg}度左右。先说一遍怎么冲，一共${plan.pours.length}段。${outline(plan)}每一段开始前，我都会提醒你。温度到了，就拿起水壶，咱们开始冲。`);
   return steps;
 }
 
 /* 说的话，格式跟 schedule 一样 */
 function cuesFor(plan, coached) {
   if (plan.id === "46") return schedule(plan, coached);
-  const list = [], end = plan.finish, count = plan.pours.length;
+  const list = [], end = plan.finish, count = plan.pours.length, first = plan.pours[0], valved = first.open !== undefined;
   const say = (t, words, ding = false) => list.push([t, words, ding]), down = t => [3, 2, 1].forEach(b => say(t - b, ""));
   const closing = plan.pours.findIndex(p => p.valve === "close"), lastPour = plan.pours.findLastIndex(p => p.amount);
-  if (coached) say(-leadIn(true), `拿好水壶。第1段注${plan.pours[0].amount}克，从中间开始，慢慢往外画圈。`);
+  if (coached) say(-leadIn(true), valved ? `拿好水壶，阀门${first.open ? "开" : "关"}着。第1段用${heat(first)}的水注${first.amount}克，从中间往外画圈。`
+    : `拿好水壶。第1段注${first.amount}克，从中间开始，慢慢往外画圈。`);
   plan.pours.forEach((p, i) => {
-    const pour = `注水，到${p.target}克停。`, open = p.valve === "open", roomy = !i || p.start - plan.pours[i - 1].start > 20;
+    const open = p.valve === "open", roomy = !i || p.start - plan.pours[i - 1].start > 20;
+    const pour = p.cooled ? `注${heat(p)}的水，到${p.target}克停。` : `注水，到${p.target}克停。`;
+    /* 带阀门的配方，每一段开始前都报：第几段、阀门怎么样、用多少度的水、注多少 */
     if (i && roomy) {
-      if (!p.valve) say(p.start - 10, `准备第${p.number}段，再注${p.amount}克。`);
-      else say(p.start - 10, `准备${open ? "打开" : "关上"}阀门${p.amount ? `，再注${p.amount}克` : ""}。`);
+      if (!valved) say(p.start - 10, `准备第${p.number}段，再注${p.amount}克。`);
+      else if (!p.amount) say(p.start - 10, `准备第${p.number}段，打开阀门。`);
+      else say(p.start - 10, `准备第${p.number}段，${p.valve ? (open ? "打开" : "关上") + "阀门" : `阀门还${p.open ? "开" : "关"}着`}，${p.cooled ? "改用" : "还用"}${heat(p)}的水再注${p.amount}克。`);
     }
     down(p.start);
-    if (!p.valve) say(p.start, pour, true);
+    if (!p.valve) say(p.start, pour + (valved && !i && !coached ? `阀门${p.open ? "开" : "关"}着，用${heat(p)}的水。` : ""), true);
     else if (!p.amount) say(p.start, "打开阀门，让它滴完。", true);
     else say(p.start, (open ? "打开阀门。" : "关上阀门。") + pour, true);
-    if (i === closing - 1) say(p.start + 12, "往水壶里加凉水，降到70多度。");
+    /* 降温是给下一段用的，要说明白：这一段注完再兑凉水 */
+    if (i === closing - 1) say(p.start + 12, `第${p.number}段注完后，把备好的凉水倒进水壶，让水降到70多度，第${p.number + 1}段要用。`);
     else if (!coached) return;
     else if (plan.id === "neo" && i === 1) say(p.start + 4, "从现在起，每15秒注一次。");
-    else if (p.valve === "close") say(p.start + 10, "慢慢注，让咖啡泡在水里。");
+    else if (p.valve === "close") say(p.start + 10, "慢慢注，让咖啡泡在水里。阀门先关着，等我提醒再打开。");
     else if (i === lastPour || !p.amount) say(p.start + 10, tip(count, count));
-    else if (p.end - p.start > 20 && i < 3) say(p.start + 10, plan.id === "ice" || !i ? tip(i + 1, count) : "水流细一点，稳一点。");
+    else if (p.end - p.start > 20 && i < 3) say(p.start + 10, !i && p.open === false ? "这一段阀门关着，水不往下漏。让咖啡粉泡在水里，吃透水。" : plan.id === "ice" || !i ? tip(i + 1, count) : "水流细一点，稳一点。");
   });
   say(end - 9, "快好了，准备取下滤杯。");
   down(end);
@@ -373,12 +412,14 @@ function cuesFor(plan, coached) {
   return list.sort((a, b) => a[0] - b[0]);
 }
 
-/* 冲的时候屏幕上的字：这一段做什么、秤上到多少、上一段末尾怎么预告 */
+/* 冲的时候屏幕上的字：这一段做什么、秤上到多少、上一段末尾怎么预告、阀门和水温（没有阀门的配方最后一样是空的） */
 function shown(p) {
   const open = p.valve === "open", pour = `${p.amount} 克`, stop = `秤上到 ${p.target} 克停`;
-  if (!p.valve) return [`注水 ${pour}`, stop, `秒后注第 ${p.number} 段，再注 ${pour}`];
-  if (!p.amount) return ["打开阀门", "让它滴完", "秒后打开阀门"];
-  return [`${open ? "开" : "关"}阀，注 ${pour}`, stop, `秒后${open ? "打开" : "关上"}阀门，再注 ${pour}`];
+  if (p.open === undefined) return [`注水 ${pour}`, stop, `秒后注第 ${p.number} 段，再注 ${pour}`, ""];
+  const valve = `阀门${p.open ? "开" : "关"}着`, water = p.cooled ? "用 70 多度的水" : `用 ${p.deg}°C 的水`, soon = `秒后第 ${p.number} 段：`;
+  if (!p.amount) return ["打开阀门", "让它滴完", soon + "打开阀门", `${valve}，不用再注水`];
+  if (!p.valve) return [`注水 ${pour}`, stop, soon + `阀门不动，再注 ${pour}`, `${valve}，${water}`];
+  return [`${open ? "开" : "关"}阀，注 ${pour}`, stop, soon + `${open ? "打开" : "关上"}阀门，${p.cooled ? `${water}注 ${pour}` : `再注 ${pour}`}`, `${valve}，${water}`];
 }
 function readyLine(plan) {
   if (!recipeOf(plan.id).cool) return "滤杯放好，电子秤归零";
@@ -527,7 +568,7 @@ function strip(box, p, live) {
   box.innerHTML = `${live && !valve ? "" : `<div class="why">${why.map(([text, flex, a]) => `<span class="${a ? "a" : ""}" style="flex:${flex}">${text}</span>`).join("")}</div>`}
     <div class="cells ${many ? "tight" : ""}">${p.pours.map(x => `<div class="cell ${x.warm ?? (p.id === "46" && x.number < 3) ? "a" : ""}" style="flex:${wide(x)}">${cell(x)}<i></i></div>`).join("")}</div>
     <div class="times">${p.pours.map(x => `<span style="flex:${wide(x)}">${clock(x.start)}</span>`).join("")}</div>
-    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span></p>`}`;
+    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span></p><p class="key">${heatLine(p, state.roast)}</p>`}`;
 }
 const draft = () => { const v = parseCoffee(state.coffee), [low, high] = recipeOf(state.recipe).range; return v && v >= low && v <= high ? planFor(state.recipe, Math.round(v * 2) / 2, state) : null; };
 
@@ -557,7 +598,7 @@ function paintMute() {
 function paintPrep() {
   const s = steps[state.step];
   $("pic").innerHTML = `<svg viewBox="0 0 120 120">${ICONS[state.step]}</svg>`;
-  $("title").textContent = s.title; $("detail").textContent = s.detail; $("speech").textContent = s.speech;
+  $("title").textContent = s.title; $("detail").textContent = s.detail; $("speech").textContent = s.speech; $("speech").classList.toggle("long", s.speech.length > 90);
   $("rail").innerHTML = steps.map((x, i) => `<span class="${i < state.step ? "past" : i === state.step ? "now" : ""}">${x.name}</span>`).join("");
   $("ready").textContent = state.step < steps.length - 1 ? "做好了，下一步" : "水温到了，开始冲";
   $("back").disabled = !state.step;
@@ -619,11 +660,12 @@ function paintBrew(t) {
   if (done) {
     set("where", "冲好了"); set("order", "取下滤杯"); $("order").className = ""; set("scale", `用时 ${clock(plan.finish)}，共注水 ${plan.water} 克`);
     if (!$("count").firstElementChild) $("count").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.500 5.500 5.500L20 7"/></svg>';
-    set("next", plan.ice ? "摇到冰化开，加冰喝" : "摇一摇，趁热喝"); set("stop", "再冲一杯"); $("stop").className = "main"; maySleep();
+    $("status").hidden = true; set("next", plan.ice ? "摇到冰化开，加冰喝" : "摇一摇，趁热喝"); set("stop", "再冲一杯"); $("stop").className = "main"; maySleep();
   } else {
     set("where", now ? `第 ${now.number} 段，共 ${plan.pours.length} 段` : "准备，拿好水壶");
-    const [order, scale] = now ? shown(now) : [`先注 ${plan.pours[0].amount} 克`, readyLine(plan)];
-    set("order", order); set("scale", scale); $("order").className = order.length > 9 ? "long" : "";
+    const first = plan.pours[0];
+    const [order, scale, , status] = now ? shown(now) : [`先注 ${first.amount} 克`, readyLine(plan), "", first.deg ? `第 1 段用 ${first.deg}°C 的水` : ""];
+    set("order", order); set("scale", scale); set("status", status); $("status").hidden = !status; $("order").className = order.length > 9 ? "long" : "";
     set("count", String(left));
     const next = now && plan.pours[now.number];
     set("next", !now ? "秒后开始注水" : next ? shown(next)[2] : "秒后取下滤杯");
