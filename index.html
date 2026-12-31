@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>四六手冲</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b6e8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="四六手冲">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#10181b);--ink:light-dark(#16242a,#eaf1f3);--soft:light-dark(#52636a,#9db0b6);--line:light-dark(#d5dee1,#2c3b41);
+--water:light-dark(#0b6e8a,#5cc3de);--field:light-dark(#0b6e8a,#0a4f64);--fill:light-dark(#cde8f0,#0e4558);--later:light-dark(#dceff4,#12404f);
+--warm:light-dark(#a8480f,#f3a06d);--first:light-dark(#fbe3d3,#4d2c18);--on:light-dark(#fff,#08222b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+p,h1{margin:0}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;position:relative}
+#bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 16px;position:relative;z-index:2;font-size:14px;
+--claude-height:28px;--claude-background:transparent}
+#bar b{flex:1;font-weight:600}
+#mute{width:44px;height:44px;display:grid;place-items:center}
+#mute svg{width:22px}
+.home #bar,.prep #bar{background:var(--field);color:#fff;--claude-color:#fff}
+section{flex:1;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px}
+
+.hero{margin-top:-1px;background:var(--field);color:#fff;text-align:center;padding-bottom:26px;position:relative}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px;color:var(--bg)}
+.dial{display:flex;align-items:center;justify-content:center;gap:12px}
+.dial button{width:56px;height:56px;border-radius:50%;border:2px solid #ffffff80;font-size:30px;line-height:1}
+.dial button:active{background:#ffffff30}
+#coffee{width:190px;height:100px;border:0;background:none;text-align:center;font-size:88px;font-weight:700;line-height:1;padding:0;border-radius:16px}
+#total{font-size:20px;font-weight:600;margin-top:2px}
+
+.opts{display:grid;gap:8px;padding-top:16px}
+/* 苹果浏览器里 fieldset 排不了网格，会挤成一团，所以左边的字用定位摆 */
+fieldset{border:0;margin:0;padding:0 0 0 44px;position:relative}
+legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(#edf2f3,#1b272b);border-radius:12px;padding:3px}
+.seg label{position:relative;height:40px;display:grid;place-items:center;border-radius:10px;font-size:16px;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label:has(:checked){background:var(--c,var(--water));color:var(--on);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--ink)}
+.warm{--c:var(--warm)}
+
+.strip{padding-top:18px}
+.why{display:flex;gap:3px;font-size:13px;font-weight:600}
+.why span:first-child{flex:90;color:var(--warm)}.why span:last-child{flex:120;color:var(--water)}
+.cells{display:flex;gap:3px;margin-top:4px}
+.cell{position:relative;overflow:hidden;text-align:center;border-radius:9px;background:var(--later);padding:7px 0 6px;line-height:1.25}
+.cell.a{background:var(--first)}
+.cell b{display:block;font-size:20px}
+.cell small{font-size:13px;color:var(--soft)}
+.cell i{position:absolute;left:0;bottom:0;height:5px;background:var(--water);width:0}
+.cell.a i{background:var(--warm)}
+.cell.now{box-shadow:inset 0 0 0 2px var(--water)}.cell.a.now{box-shadow:inset 0 0 0 2px var(--warm)}
+.times{display:flex;gap:3px;font-size:13px;color:var(--soft);margin-top:3px;font-variant-numeric:tabular-nums}
+.key{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:2px}
+
+.acts{margin-top:auto;padding-top:18px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.main{display:block;width:100%;height:56px;border-radius:16px;background:var(--water);color:var(--on);font-size:19px;font-weight:700}
+.main:active{opacity:.8}.main:disabled{opacity:.4}
+.main.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.main.sure{background:var(--warm);color:var(--on);box-shadow:none}
+.side{display:flex;justify-content:space-between}
+.side button{height:46px;padding:0 10px;color:var(--water);font-weight:600}
+.side button:only-child{margin:0 auto}
+.side button:disabled{opacity:.35}
+.tip{text-wrap:balance;font-size:14px;color:var(--soft);text-align:center;padding-bottom:10px}
+
+#prep .hero{padding-bottom:32px}
+#pic svg{width:150px;height:150px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#pic .f{fill:#ffffff33}#pic .s{fill:#fff;stroke:none}#pic .o{fill:#ffb184;stroke:none}
+#prep h1{font-size:32px;line-height:1.2;margin:2px 0 6px}
+#detail{font-size:16px;text-wrap:balance}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-top:14px;text-align:center;font-size:14px;color:var(--soft)}
+.rail span::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:5px}
+.rail .past::before,.rail .now::before{background:var(--water)}
+.rail .now{color:var(--water);font-weight:700}
+.says{font-size:20px;line-height:1.6;padding-top:20px;text-wrap:pretty}
+
+#brew{text-align:center;position:relative;margin-top:-44px;padding-top:44px;overflow:hidden}
+#fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--fill);transition:height .6s linear}
+#fill svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:16px;color:var(--fill);animation:sway 7s linear infinite}
+@keyframes sway{to{transform:translateX(-50%)}}
+#brew .wrap{position:relative;flex:1;display:flex;flex-direction:column}
+#where{font-size:17px;color:var(--soft);font-weight:600}
+#order{font-size:46px;line-height:1.15;font-weight:800}
+#scale{font-size:23px;font-weight:700;color:var(--water)}
+#count{font-size:min(168px,24vh);line-height:1;font-weight:700;color:var(--water);margin:auto 0 0;font-variant-numeric:tabular-nums}
+#count svg{width:.75em;height:.75em}
+#next{font-size:17px;font-weight:600;margin-bottom:auto}
+.soon #count,.soon #next{color:var(--warm)}
+#said{min-height:50px;font-size:16px;line-height:1.5;padding-top:10px;text-wrap:balance}
+#brew .strip{text-align:left;padding-top:8px}
+#brew .cell{background:light-dark(#ffffffb0,#10181b90);box-shadow:inset 0 0 0 1px var(--line)}
+#brew .cell.now{box-shadow:inset 0 0 0 2px var(--water)}#brew .cell.a.now{box-shadow:inset 0 0 0 2px var(--warm)}
+#brew .quiet{background:light-dark(#ffffffb0,#10181b90);box-shadow:inset 0 0 0 2px light-dark(#a9c4cd,#3f5a64)}
+#brew .cell.done b{opacity:.45}
+@media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="app" class="home">
+  <header id="bar"><b>四六冲煮</b><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
+
+  <section id="home">
+    <div class="hero">
+      <div class="dial">
+        <button id="less" type="button" aria-label="减 1 克">−</button>
+        <input id="coffee" inputmode="decimal" autocomplete="off" aria-label="咖啡粉克数" value="20">
+        <button id="more" type="button" aria-label="加 1 克">+</button>
+      </div>
+      <p>克咖啡粉</p>
+      <p id="total" aria-live="polite"></p>
+      <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
+    </div>
+    <div class="wrap opts" id="opts"></div>
+    <div class="wrap strip" id="plan"></div>
+    <p class="wrap key" id="credit" hidden>配方按粕谷哲的四六冲煮法，粉和水 1 比 15</p>
+    <div class="wrap acts">
+      <button class="main" id="guide" type="button">咖啡师带我冲</button>
+      <div class="side"><button id="direct" type="button">都准备好了，直接冲</button></div>
+    </div>
+  </section>
+
+  <section id="prep" hidden>
+    <div class="hero"><div class="wrap">
+      <div id="pic" aria-hidden="true"></div>
+      <h1 id="title"></h1>
+      <p id="detail"></p></div>
+      <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
+    </div>
+    <div class="wrap rail" id="rail"></div>
+    <p class="wrap says" id="speech" aria-live="polite"></p>
+    <div class="wrap acts">
+      <p class="tip" id="plain" role="status" hidden></p>
+      <p class="tip" id="dim" hidden>这台手机的屏幕可能会自己黑。开始冲之前，先到手机设置里把「自动锁定」调到 5 分钟。</p>
+      <button class="main" id="ready" type="button"></button>
+      <div class="side"><button id="back" type="button">上一步</button><button id="again" type="button">再说一遍</button><button id="quit" type="button">退出</button></div>
+    </div>
+  </section>
+
+  <section id="brew" hidden>
+    <div id="fill" aria-hidden="true"><svg viewBox="0 0 800 16" preserveAspectRatio="none"><path fill="currentColor" d="M0 8Q50 0 100 8T200 8T300 8T400 8T500 8T600 8T700 8T800 8V16H0Z"/></svg></div>
+    <div class="wrap">
+      <p id="where"></p>
+      <h1 id="order"></h1>
+      <p id="scale"></p>
+      <div id="count"></div>
+      <p id="next"></p>
+      <p id="said" aria-live="polite"></p>
+      <div class="strip" id="live"></div>
+      <div class="acts"><button class="main quiet" id="stop" type="button">停止</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/*规则开始：跟 Mac 版 BrewPlan.swift、Coach.swift 一样，改一边要改另一边，改完跑 ./build.sh web 比对*/
+const FINISH = 210;
+const TASTES = [["sweet", "偏甜", 5 / 12], ["balanced", "均衡", 0.5], ["bright", "偏酸", 7 / 12]];
+const STRENGTHS = [["light", "淡", [90, 150]], ["standard", "标准", [90, 135, 165]], ["strong", "浓", [90, 120, 150, 180]]];
+const ROASTS = [["light", "浅烘", 93], ["medium", "中烘", 88], ["dark", "深烘", 83]];
+const pick = (list, id) => list.find(x => x[0] === id) || list[0];
+
+function makePlan(coffee, taste, strength) {
+  const water = Math.round(coffee * 15), first = water * 0.4;
+  const later = pick(STRENGTHS, strength)[2], starts = [0, 45, ...later];
+  const targets = [first * pick(TASTES, taste)[2], first];
+  later.forEach((_, i) => targets.push(first + water * 0.6 * (i + 1) / later.length));
+  const sum = targets.map(Math.round);
+  return {coffee, water, pours: starts.map((start, i) => ({
+    number: i + 1, start, end: starts[i + 1] ?? FINISH, amount: sum[i] - (i ? sum[i - 1] : 0), target: sum[i]}))};
+}
+
+function parseCoffee(text) {
+  const t = text.normalize("NFKC").replace(/[。｡]/g, ".").trim();
+  if (!/^[0-9.]+$/.test(t) || !isFinite(Number(t))) return null;
+  const v = Number(t);
+  return v >= 5 && v <= 60 ? v : null;
+}
+
+function prepSteps(plan, roastId) {
+  const [, roast, deg] = pick(ROASTS, roastId), water = Math.ceil((plan.water + 200) / 50) * 50;
+  return [
+    ["烧水", `先烧 ${water} 毫升水`, `烧到 ${deg}°C。多出来的水用来冲湿滤纸。`,
+      `你好，今天我陪你冲这杯咖啡。先把水烧上，壶里装${water}毫升，烧到${deg}度。水烧着，咱们先弄豆子。`],
+    ["称豆", `称 ${plan.coffee} 克咖啡豆`, "秤上先放空杯子，按归零，再倒豆子。",
+      `电子秤上先放一个空杯子，按一下归零。然后往里倒豆子，称${plan.coffee}克。差个零点几克，没关系。`],
+    ["研磨", "磨成粗颗粒", "像粗砂糖那么大，比平常手冲粗一些。",
+      "现在磨豆子。四六法要磨得粗一点，颗粒跟粗砂糖差不多。磨太细，水下得慢，容易发苦。"],
+    ["滤纸", "折滤纸，用热水冲湿", "冲完把下面壶里的水倒掉。",
+      "滤纸沿着压边折好，放进滤杯。用热水淋一圈，把纸味冲掉，顺便把滤杯和壶烫热。冲完记得，把壶里的水倒掉。"],
+    ["倒粉", "倒入咖啡粉，秤归零", "轻轻拍平，连壶带滤杯放到秤上，再按归零。",
+      "把咖啡粉倒进滤杯，轻轻拍一拍，让粉面变平。连壶带滤杯一起放到秤上，再按一次归零。"],
+    ["水温", `水温 ${deg}°C`, "没有温控壶，就烧开后开盖晾到这个温度。",
+      `最后看一眼水温。${roast}的豆子，用${deg}度左右的水。温度到了，就拿起水壶，咱们开始冲。`],
+  ].map(([name, title, detail, speech]) => ({name, title, detail, speech}));
+}
+
+const leadIn = coached => coached ? 12 : 3;
+
+function tip(n, count) {
+  if (n === count) return "水都注完了，不用再动它，让它自己滴完。";
+  return {1: "这一段是让咖啡粉吃透水。粉面鼓起来、冒小泡，就对了。",
+    2: "前两段定酸甜，后面几段定浓淡。水流细一点，稳一点。",
+    3: "很好，就这个节奏。水别直接冲到滤纸边上。",
+    4: "要是水下得特别慢，就是磨细了，下次调粗一点。"}[n] || "快了，还剩最后一段。";
+}
+
+/* 每一条：[第几秒, 说什么（空的就是嘀一声）, 要不要叮] */
+function schedule(plan, coached) {
+  const list = [], down = t => [3, 2, 1].forEach(b => list.push([t - b, "", false]));
+  if (coached) list.push([-leadIn(true), `拿好水壶。第1段注${plan.pours[0].amount}克，从中间开始，慢慢往外画圈。`, false]);
+  for (const p of plan.pours) {
+    if (p.number > 1) list.push([p.start - 10, `准备第${p.number}段，再注${p.amount}克。`, false]);
+    down(p.start);
+    list.push([p.start, `注水，到${p.target}克停。`, true]);
+    if (coached) list.push([p.start + 10, tip(p.number, plan.pours.length), false]);
+  }
+  list.push([FINISH - 9, "快好了，准备取下滤杯。", false]);
+  down(FINISH);
+  list.push([FINISH, coached ? "时间到，取下滤杯。把壶轻轻摇一摇，就可以喝了。慢慢享受。" : "时间到，取下滤杯。", true]);
+  return list;
+}
+/*规则结束*/
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const KEY = "four-six";
+/* true：放录好的「月」，只能自己用。false：分享版，用打开页面的人手机自带的声音。分享版由 ./build.sh share 生成，别手改 */
+const RECORDED = false;
+const state = {coffee: "20", taste: "balanced", strength: "standard", roast: "light", muted: false,
+  phase: "home", step: 0, coached: false, zero: 0, cue: 0};
+let plan, steps, cues, timer, sure = 0;
+
+/* ---------- 声音：嘀和叮现场合成，说话用录好的「月」，没有录音就用手机自带的 ---------- */
+let ctx, playing = [], turn = 0, index;
+const banks = new Map();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function wakeAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+  try {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  } catch {}
+}
+function beep(freq, length, volume, at = 0) {
+  if (state.muted || !ctx) return;
+  const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(volume, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + length);
+}
+const tick = () => beep(1250, 0.09, 0.25);
+const bell = () => { beep(1318, 0.9, 0.35); beep(2637, 0.6, 0.12); try { navigator.vibrate?.(200); } catch {} };
+
+function bank(name) {
+  if (!banks.has(name)) {
+    const job = (async () => {
+      index ||= fetch("voice/index.json").then(r => { if (!r.ok) throw 0; return r.json(); });
+      const [places, bytes] = await Promise.all([index, fetch(`voice/${name}.mp4`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
+      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+      return {places: places[name], sound: await ctx.decodeAudioData(bytes)};
+    })();
+    job.catch(() => { banks.delete(name); index = undefined; });
+    banks.set(name, job);
+  }
+  return banks.get(name);
+}
+function hush() {
+  turn++;
+  playing.forEach(s => { try { s.stop(); } catch {} });
+  playing = [];
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch {}
+}
+
+/* ---------- 手机自带的声音（分享版） ---------- */
+let voices = [], speaking;
+function findVoices() {
+  const rank = v => (v.localService ? 8 : 0) + (/natural|premium|enhanced|高音质|优化音质/i.test(v.name + v.voiceURI) ? 4 : 0) + (/^zh[-_](CN|Hans)|^cmn/i.test(v.lang) ? 2 : 0) + (v.default ? 1 : 0);
+  try { voices = speechSynthesis.getVoices(); } catch {}
+  return voices.filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0];
+}
+function warn(text) { $("plain").textContent = text; $("plain").hidden = !text; }
+function phoneSay(words, afterBell) {
+  const mine = turn, voice = "speechSynthesis" in window && findVoices();
+  if (voice === false || (!voice && voices.length)) return warn("这台设备没有中文声音，请看屏幕上的字，提示音照常响。");
+  const lost = () => { if (mine === turn && !state.muted) warn("没听到说话？请看屏幕上的字，或者换个浏览器打开试试。"); };
+  const speak = () => {
+    if (mine !== turn || state.muted) return;
+    speaking = new SpeechSynthesisUtterance(words);
+    speaking.lang = "zh-CN"; if (voice) speaking.voice = voice;
+    speaking.onstart = () => { if (mine === turn) { clearTimeout(late); warn(""); } };
+    speaking.onerror = e => { clearTimeout(late); if (!/interrupted|canceled/.test(e.error)) lost(); };
+    const late = setTimeout(lost, 3000);
+    speechSynthesis.speak(speaking);
+  };
+  if (afterBell) setTimeout(speak, 350); else speak();
+}
+/* 苹果手机要在点按钮的那一下先开一次口，后面到点才肯自己说 */
+function unlockVoice() {
+  try { const u = new SpeechSynthesisUtterance(""); u.volume = 0; speechSynthesis.speak(u); } catch {}
+}
+
+async function say(words, afterBell) {
+  hush();
+  if (!RECORDED) { if (!state.muted) phoneSay(words, afterBell); return; }
+  const mine = turn, parts = words.split("。").filter(Boolean);
+  if (state.muted) return;
+  const began = Date.now();
+  const got = await Promise.race([Promise.all([bank("common"), bank(String(plan.coffee))]).catch(() => null), wait(4000).then(() => null)]);
+  if (mine !== turn || state.muted) return;
+  /* 录音下载慢了就不补念计时的话，免得说晚了误导 */
+  if (state.phase === "brew" && Date.now() - began > 1500) return;
+  const clips = got && parts.map(p => { const b = got.find(b => b.places[p]); return b && [b.sound, ...b.places[p]]; });
+  if (clips && clips.every(Boolean) && ctx?.state === "running") {
+    let at = ctx.currentTime + (afterBell ? 0.35 : 0.05);
+    for (const [sound, from, length] of clips) {
+      const s = ctx.createBufferSource();
+      s.buffer = sound; s.connect(ctx.destination);
+      s.start(at, Math.max(0, from - 0.06), length + 0.12);
+      at += length + 0.32; playing.push(s);
+    }
+    $("plain").hidden = true;
+    return;
+  }
+  const spare = "speechSynthesis" in window;
+  $("plain").textContent = spare ? "录音没放出来，现在是手机自带的声音。点「再说一遍」可以重试。" : "声音放不出来，请看屏幕上的字。";
+  $("plain").hidden = false;
+  if (spare) {
+    const u = new SpeechSynthesisUtterance(words);
+    u.lang = "zh-CN"; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(v => /^zh[-_](CN|Hans)/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+}
+
+/* ---------- 屏幕常亮 ---------- */
+let lock;
+async function stayAwake() {
+  if (lock && !lock.released) return;
+  try { lock = await navigator.wakeLock.request("screen"); $("dim").hidden = true; }
+  catch { $("dim").hidden = !matchMedia("(pointer:coarse)").matches; }
+}
+function maySleep() { try { lock?.release(); } catch {} lock = undefined; }
+
+/* ---------- 画面 ---------- */
+const ICONS = [
+  '<path class="f" d="M42 48h42l8 44H34z"/><path d="M42 48h42l8 44H34zM52 48c0-8 22-8 22 0M63 41v-5M36 82C20 80 26 56 10 52M88 56c20-2 22 26 4 28"/><path class="o" d="M47 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM63 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM79 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12z"/>',
+  '<path class="f" d="M34 38h52l-6 40H40z"/><path d="M34 38h52l-6 40H40zM22 78h76M18 84h84a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V90a6 6 0 0 1 6-6z"/><path d="M48 97h24"/><g class="s"><ellipse cx="50" cy="28" rx="9" ry="6" transform="rotate(-25 50 28)"/><ellipse cx="68" cy="24" rx="9" ry="6" transform="rotate(20 68 24)"/><ellipse cx="60" cy="12" rx="9" ry="6"/></g>',
+  '<path class="f" d="M42 40h36v44H42z"/><path d="M42 40h36v44H42zM42 54h36M46 40c0-12 28-12 28 0M60 30V16M60 16h34M94 16v12"/><circle class="s" cx="94" cy="30" r="6"/><g class="o"><circle cx="46" cy="98" r="4.500"/><circle cx="60" cy="96" r="5"/><circle cx="74" cy="99" r="4.500"/><circle cx="52" cy="109" r="5"/><circle cx="67" cy="110" r="4.500"/></g>',
+  '<path class="f" d="M20 42h80L66 96H54z"/><path d="M20 42h80L66 96H54zM84 42 60 90M50 100h20"/><path class="s" d="M42 32c-7-6 0-13 0-18 1 5 8 12 0 18zM60 28c-7-6 0-13 0-18 1 5 8 12 0 18zM78 32c-7-6 0-13 0-18 1 5 8 12 0 18z"/>',
+  '<path class="f" d="M40 58h40l8 32H32z"/><path d="M28 14h64L70 48H50zM42 50h36M40 58h40l8 32H32zM16 98h88v14H16zM88 64c14 0 14 18 1 18"/><path class="o" d="M36 22h48l-8 12H44z"/><path d="M52 105h16"/>',
+  '<path class="f" d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z"/><path d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0zM82 26h12M82 40h8M82 54h12M82 68h8"/><path class="o" d="M56 36h8v40a13 13 0 1 1-8 0z"/>'];
+const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="m17 9.500 5 5M22 9.500l-5 5"/>'}</svg>`;
+
+function strip(box, p, live) {
+  box.innerHTML = `${live ? "" : '<div class="why"><span>前四成定酸甜</span><span>后六成定浓淡</span></div>'}
+    <div class="cells">${p.pours.map(x => `<div class="cell ${x.number < 3 ? "a" : ""}" style="flex:${x.end - x.start}"><b>${x.amount}</b><small>到${x.target}</small><i></i></div>`).join("")}</div>
+    <div class="times">${p.pours.map(x => `<span style="flex:${x.end - x.start}">${clock(x.start)}</span>`).join("")}</div>
+    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(FINISH)} 取滤杯</span></p>`}`;
+}
+const draft = () => { const v = parseCoffee(state.coffee); return v && makePlan(Math.round(v * 2) / 2, state.taste, state.strength); };
+
+function save() { try { const {coffee, taste, strength, roast, muted} = state; localStorage.setItem(KEY, JSON.stringify({coffee, taste, strength, roast, muted})); } catch {} }
+
+let warm;
+function paintHome() {
+  const p = draft();
+  $("total").textContent = p ? `共注水 ${p.water} 克` : "请输入 5 到 60 之间的克数";
+  $("guide").disabled = $("direct").disabled = !p;
+  $("plan").style.opacity = p ? 1 : 0.3;
+  if (p) {
+    strip($("plan"), p);
+    clearTimeout(warm);
+    if (RECORDED) warm = setTimeout(() => { bank("common").catch(() => {}); bank(String(p.coffee)).catch(() => {}); }, 600);
+  }
+}
+function paintMute() {
+  $("mute").innerHTML = SOUND(!state.muted);
+  $("mute").setAttribute("aria-pressed", state.muted);
+  $("mute").setAttribute("aria-label", state.muted ? "打开声音" : "关掉声音");
+  $("again").disabled = state.muted;
+}
+function paintPrep() {
+  const s = steps[state.step];
+  $("pic").innerHTML = `<svg viewBox="0 0 120 120">${ICONS[state.step]}</svg>`;
+  $("title").textContent = s.title; $("detail").textContent = s.detail; $("speech").textContent = s.speech;
+  $("rail").innerHTML = steps.map((x, i) => `<span class="${i < state.step ? "past" : i === state.step ? "now" : ""}">${x.name}</span>`).join("");
+  $("ready").textContent = state.step < steps.length - 1 ? "做好了，下一步" : "水温到了，开始冲";
+  $("back").disabled = !state.step;
+}
+function show(phase) {
+  state.phase = phase;
+  $("app").className = phase;
+  for (const id of ["home", "prep", "brew"]) $(id).hidden = id !== (phase === "done" ? "brew" : phase);
+  scrollTo(0, 0);
+}
+
+/* ---------- 流程 ---------- */
+function begin(guided) {
+  if (state.phase !== "home") return;
+  plan = draft(); if (!plan) return;
+  state.coffee = String(plan.coffee); $("coffee").value = state.coffee; $("coffee").blur(); save();
+  wakeAudio(); stayAwake();
+  if (guided) { steps = prepSteps(plan, state.roast); state.step = 0; show("prep"); paintPrep(); say(steps[0].speech); }
+  else { if (!RECORDED) unlockVoice(); brew(false); }
+}
+function go(to) {
+  if (state.phase !== "prep" || to < 0) return;
+  wakeAudio(); stayAwake();
+  if (to >= steps.length) return brew(true);
+  state.step = to; paintPrep(); say(steps[to].speech);
+}
+function brew(coached) {
+  hush();
+  state.coached = coached; state.cue = 0; state.zero = Date.now() + leadIn(coached) * 1000;
+  run();
+}
+function run() {
+  cues = schedule(plan, state.coached);
+  strip($("live"), plan, true);
+  $("said").textContent = ""; $("stop").textContent = "停止"; $("stop").className = "main quiet"; sure = 0;
+  show("brew");
+  clearInterval(timer); timer = setInterval(beat, 50); beat();
+}
+function home() { clearInterval(timer); hush(); maySleep(); show("home"); paintHome(); }
+
+/* 每次都用时钟算过了多久，手机黑屏再回来也接得上；错过的只报最后一句 */
+function beat() {
+  const t = Math.min((Date.now() - state.zero) / 1000, FINISH);
+  let due;
+  while (state.cue < cues.length && cues[state.cue][0] <= t) due = cues[state.cue++];
+  if (t >= FINISH) { clearInterval(timer); state.phase = "done"; }
+  if (due) {
+    const [, words, ding] = due;
+    if (!words) tick();
+    else { $("said").textContent = words; if (ding && !state.muted) bell(); say(words, ding); }
+  }
+  paintBrew(t);
+}
+function paintBrew(t) {
+  const set = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
+  const now = plan.pours.findLast(p => p.start <= t), done = state.phase === "done";
+  const left = Math.max(1, Math.ceil((now ? now.end : 0) - t));
+  $("brew").className = !done && now && left <= 5 ? "soon" : "";
+  if (done) {
+    set("where", "冲好了"); set("order", "取下滤杯"); set("scale", `用时 ${clock(FINISH)}，共注水 ${plan.water} 克`);
+    if (!$("count").firstElementChild) $("count").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.500 5.500 5.500L20 7"/></svg>';
+    set("next", "摇一摇，趁热喝"); set("stop", "再冲一杯"); $("stop").className = "main"; maySleep();
+  } else {
+    set("where", now ? `第 ${now.number} 段，共 ${plan.pours.length} 段` : "准备，拿好水壶");
+    set("order", now ? `注水 ${now.amount} 克` : `先注 ${plan.pours[0].amount} 克`);
+    set("scale", now ? `秤上到 ${now.target} 克停` : "滤杯放好，电子秤归零");
+    set("count", String(left));
+    const next = now && plan.pours[now.number];
+    set("next", !now ? "秒后开始注水" : next ? `秒后注第 ${next.number} 段，再注 ${next.amount} 克` : "秒后取下滤杯");
+  }
+  /* 水面跟着秤上的克数走：每段开头约 10 秒涨到位 */
+  const grams = now ? now.target - now.amount * (1 - Math.min(1, (t - now.start) / 10)) : 0;
+  $("fill").style.height = grams / plan.water * 72 + "%";
+  [...$("live").querySelectorAll(".cell")].forEach((c, i) => {
+    const p = plan.pours[i], part = Math.min(1, Math.max(0, (t - p.start) / (p.end - p.start)));
+    c.lastElementChild.style.width = part * 100 + "%";
+    c.classList.toggle("now", !done && p === now); c.classList.toggle("done", part === 1);
+  });
+}
+
+/* ---------- 按钮 ---------- */
+$("opts").innerHTML = [["taste", "口味", TASTES, "warm"], ["strength", "浓度", STRENGTHS, ""], ["roast", "豆子", ROASTS, ""]].map(([key, name, list, cls]) =>
+  `<fieldset><legend>${name}</legend><div class="seg ${cls}">${list.map(([id, label]) => `<label><input type="radio" name="${key}" id="${key}-${id}" value="${id}">${label}</label>`).join("")}</div></fieldset>`).join("");
+$("opts").addEventListener("change", e => { state[e.target.name] = e.target.value; save(); paintHome(); });
+$("coffee").addEventListener("input", e => { state.coffee = e.target.value; save(); paintHome(); });
+$("coffee").addEventListener("focus", e => e.target.select());
+$("coffee").addEventListener("change", () => { const p = draft(); if (p) { state.coffee = $("coffee").value = String(p.coffee); save(); } });
+const nudge = by => { const v = Math.min(60, Math.max(5, (parseCoffee(state.coffee) ?? 20) + by)); state.coffee = $("coffee").value = String(Math.round(v * 2) / 2); save(); paintHome(); };
+$("less").onclick = () => nudge(-1);
+$("more").onclick = () => nudge(1);
+$("guide").onclick = () => begin(true);
+$("direct").onclick = () => begin(false);
+$("ready").onclick = () => go(state.step + 1);
+$("back").onclick = () => go(state.step - 1);
+$("again").onclick = () => { wakeAudio(); say(steps[state.step].speech); };
+$("quit").onclick = home;
+$("stop").onclick = () => {
+  if (state.phase === "done" || Date.now() - sure < 3000) return home();
+  /* 手上忙着，防误碰：再点一下才停 */
+  sure = Date.now(); $("stop").textContent = "再点一下，停止冲煮"; $("stop").className = "main sure";
+  setTimeout(() => { if (state.phase === "brew" && Date.now() - sure >= 3000) { $("stop").textContent = "停止"; $("stop").className = "main quiet"; } }, 3050);
+};
+$("mute").onclick = () => { state.muted = !state.muted; if (state.muted) hush(); else wakeAudio(); save(); paintMute(); };
+addEventListener("keydown", e => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    if (state.phase === "home") begin(true); else if (state.phase === "prep") go(state.step + 1); else if (state.phase === "done") home();
+  }
+  if (e.key === "Escape" && state.phase !== "home") home();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || state.phase === "home" || state.phase === "done") return;
+  if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
+  stayAwake();
+});
+addEventListener("pointerdown", () => { if (state.phase !== "home") wakeAudio(); });
+
+/* ---------- 开机：接上次的设置；页面更新时正在冲也接着冲 ---------- */
+function start(kept) {
+  if (!RECORDED) {
+    $("credit").hidden = false;
+    $("dim").textContent = "手机屏幕可能会自己黑。先到手机设置里，把自动锁屏的时间调到 5 分钟。";
+    findVoices(); try { speechSynthesis.addEventListener("voiceschanged", findVoices); } catch {}
+  }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+  if (kept && kept.phase) Object.assign(state, kept);
+  $("coffee").value = state.coffee;
+  for (const key of ["taste", "strength", "roast"]) { const r = $(`${key}-${state[key]}`); if (r) r.checked = true; }
+  paintMute(); paintHome();
+  plan = draft();
+  if (plan && state.phase === "prep") { steps = prepSteps(plan, state.roast); show("prep"); paintPrep(); }
+  else if (plan && state.phase === "brew") run();
+  else show("home");
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({...state}));
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+<script src="install.js"></script>
+</body>
+</html>
