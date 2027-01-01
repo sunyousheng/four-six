@@ -270,19 +270,24 @@ const RECIPES = [
     about: "他自己说的最新最好。磨到最粗，少量注十次，又甜又厚。适合浅烘。"},
   {id: "ice", name: "四六冰咖啡", kind: "普通滤杯", year: 2022, range: [10, 30], opts: ["taste"], ratio: 7.5, finish: 180, deg: 90, ice: 4,
     about: "直接滴在冰上，清爽顺口。"},
+  {id: "soak", name: "浸泡补水法", kind: "带阀门的滤杯", year: 2022, range: [10, 20], opts: [], ratio: 15, finish: 210, deg: 93, valve: true, shut: true,
+    about: "最简单。关着阀门泡一分半，再打开阀门补一点水，余味更长。"},
   {id: "devil", name: "恶魔混合法", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: ["taste"], ratio: 14, finish: 180, deg: 93, cool: 72,
     about: "先滴后泡，后半段水温降下来。什么豆子都容易好喝。"},
-  {id: "hybrid", name: "新混合法", kind: "带阀门的滤杯", year: 2025, range: [10, 30], opts: [], ratio: 15, finish: 210, deg: 90, cool: 75,
+  {id: "hybrid", name: "新混合法", kind: "带阀门的滤杯", year: 2025, range: [10, 30], opts: [], ratio: 15, finish: 210, deg: 90, cool: 75, shut: true,
     about: "恶魔混合法的升级版。先泡、再滴、再泡，更甜更厚。"},
   {id: "hybrid-ice", name: "混合冰咖啡", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: [], ratio: 7, finish: 210, deg: 93, cool: 72, ice: 4,
     about: "先滴后泡，滴在冰上，口感柔和。"},
 ];
 const recipeOf = id => RECIPES.find(r => r.id === id) || RECIPES[0];
+/* 带阀门的配方：中途降温的（cool），或者只开关阀门、全程一个水温的（valve）。shut 是开头阀门关着 */
+const valved = r => !!(r.cool || r.valve);
 
 /* 每一段：[第几秒, 累计注到多少克（按 20 克粉）, 阀门怎么动] */
 const STAGES = {
   neo: () => Array.from({length: 10}, (_, i) => [i ? 15 + 15 * i : 0, 30 + 30 * i]),
   ice: taste => [[0, {sweet: 20, bright: 40}[taste] || 30], [40, 60], [70, 90], [100, 120], [130, 150]],
+  soak: () => [[0, 240], [90, 300, "open"]],
   devil: taste => [[0, {sweet: 50, bright: 70}[taste] || 60], [30, 120], [75, 280, "close"], [105, 280, "open"]],
   hybrid: () => [[0, 45], [40, 120, "open"], [90, 200], [130, 300, "close"], [165, 300, "open"]],
   "hybrid-ice": () => [[0, 30], [30, 70], [100, 140, "close"], [130, 140, "open"]],
@@ -290,6 +295,7 @@ const STAGES = {
 const WHY = {
   neo: [["每 15 秒注一次，一共十次", 1, 0]],
   ice: [["前四成定酸甜", 70, 1], ["后六成定浓淡", 110, 0]],
+  soak: [["阀门关着泡", 90, 0], ["打开阀门，补水冲散粉层", 120, 1]],
   devil: [["阀门开着", 75, 1], ["关上泡", 30, 0], ["打开放完", 75, 1]],
   hybrid: [["关着闷", 40, 0], ["打开滴", 90, 1], ["关上泡", 35, 0], ["打开", 45, 1]],
   "hybrid-ice": [["阀门开着", 100, 1], ["关上泡", 30, 0], ["打开放完", 80, 1]],
@@ -301,13 +307,13 @@ function planFor(id, coffee, o) {
   const r = recipeOf(id), tail = {id: r.id, finish: r.finish, ice: Math.round((r.ice || 0) * coffee), why: WHY[r.id]};
   if (r.id === "46") return Object.assign(makePlan(coffee, o.taste, o.strength), tail);
   const list = STAGES[r.id](o.taste), shutAt = list.findIndex(x => x[2] === "close");
-  let last = 0, open = r.id !== "hybrid";
+  let last = 0, open = !r.shut;
   const pours = list.map(([start, grams, valve], i) => {
     const sum = Math.round(grams * coffee / 20), amount = sum - last;
     if (valve) open = valve === "open";
     last = sum;
-    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum, valve, warm: r.cool ? open : r.id === "ice" && i < 2,
-      ...(r.cool && {open, deg: r.deg, cooled: i >= shutAt})};
+    return {number: i + 1, start, end: list[i + 1]?.[0] ?? r.finish, amount, sum, target: sum, valve, warm: valved(r) ? open : r.id === "ice" && i < 2,
+      ...(valved(r) && {open, deg: r.deg, cooled: shutAt >= 0 && i >= shutAt})};
   });
   return Object.assign({coffee, water: last, pours}, tail);
 }
@@ -347,7 +353,7 @@ function heatLine(plan, roast) {
 
 function stepsFor(plan, roast) {
   if (plan.id === "46") return prepSteps(plan, roast);
-  const {deg, cool} = recipeOf(plan.id), {hot, cold} = kettle(plan), steps = prepSteps(plan, "light");
+  const r = recipeOf(plan.id), {deg, cool} = r, valve = valved(r), {hot, cold} = kettle(plan), steps = prepSteps(plan, "light");
   const put = (i, title, detail, speech) => Object.assign(steps[i], {title, detail, speech});
   const cooled = plan.pours.find(p => p.cooled)?.number;   /* 第几段开始用降过温的水 */
   put(0, `先烧 ${hot} 毫升水`,
@@ -358,22 +364,26 @@ function stepsFor(plan, roast) {
   put(2, ...({
     neo: ["磨到最粗", "比四六法还粗，像粗海盐。C40 磨豆机约 40～45 格。", "现在磨豆子。这个配方要磨得特别粗，比四六法还粗，像粗海盐那么大。水会很快流下去，这是正常的。"],
     ice: ["比平常手冲细一点", "中细，味道才够浓。滴得超过 3 分钟，下次就粗一点。", "现在磨豆子。冰咖啡要磨得细一点，比平常手冲再细一些，味道才够浓。"],
+    soak: ["中细，比四六法细", "滴得超过 3 分半，下次就粗一点。", "现在磨豆子。这个配方磨成中细，比四六法细一些。要是最后滴得太慢，下次就磨粗一点。"],
     devil: ["比平常手冲细一点", "像细砂糖。C40 磨豆机约 20 格。", fine],
     hybrid: ["比平常手冲粗一点", "C40 磨豆机约 28 格。", "现在磨豆子。比平常手冲稍微粗一点，就可以了。"],
     "hybrid-ice": ["比平常手冲细一点", "像细砂糖。泰摩 C2 磨豆机约 18 格。", fine],
   })[plan.id]);
-  const powder = "把咖啡粉倒进滤杯，轻轻拍一拍，让粉面变平。", shut = plan.id === "hybrid";
-  if (cool) Object.assign(steps[3], {detail: "阀门打开着冲，冲完把壶里的水倒掉。",
+  const powder = "把咖啡粉倒进滤杯，轻轻拍一拍，让粉面变平。", shut = !!r.shut;
+  if (valve) Object.assign(steps[3], {detail: "阀门打开着冲，冲完把壶里的水倒掉。",
     speech: "滤纸沿着压边折好，放进滤杯。先把阀门打开，再用热水淋一圈，把纸味冲掉，顺便把滤杯和壶烫热。冲完记得，把壶里的水倒掉。"});
   const lead = plan.ice ? `先往壶里放${plan.ice}克冰。` : "", head = plan.ice ? `壶里先放 ${plan.ice} 克冰` : "", then = plan.ice ? "再倒粉拍平。" : "";
-  if (!cool) put(4, head, then + "连壶带滤杯放到秤上，按归零。", lead + powder + "连壶带滤杯一起放到秤上，再按一次归零。");
+  if (!valve) put(4, head, then + "连壶带滤杯放到秤上，按归零。", lead + powder + "连壶带滤杯一起放到秤上，再按一次归零。");
   else put(4, head || `倒粉，阀门${shut ? "关上" : "打开"}`, then + `开关按下去是开，扳上来是关。现在要${shut ? "关" : "开"}着。连壶放到秤上，再按归零。`,
     lead + powder + `连壶带滤杯一起放到秤上，${shut ? "把阀门关上" : "阀门保持打开"}，再按一次归零。`);
   if (plan.id === "neo") put(4, "倒入咖啡粉，秤归零", "轻轻拍平，连壶带滤杯放到秤上，再按归零。", powder + "连壶带滤杯一起放到秤上，再按一次归零。");
-  if (!cool) put(5, `水温 ${deg}°C`, plan.id === "neo" ? "要够烫，别低于 95°C。水一烧开就可以冲。" : "没有温控壶，就烧开后开盖晾到这个温度。",
+  const told = `先说一遍怎么冲，一共${plan.pours.length}段。${valve ? outline(plan) : ""}每一段开始前，我都会提醒你。`;
+  if (!valve) put(5, `水温 ${deg}°C`, plan.id === "neo" ? "要够烫，别低于 95°C。水一烧开就可以冲。" : "没有温控壶，就烧开后开盖晾到这个温度。",
     `最后看一眼水温，要${deg}度左右。温度到了，就拿起水壶，咱们开始冲。`);
+  else if (!cool) put(5, `水温 ${deg}°C`, "全程用这个温度。他在视频里没报水温，这里按他常用的 93°C；深烘的豆子可以低几度。",
+    `最后看一眼水温，要${deg}度左右，全程都用这个温度。${told}温度到了，就拿起水壶，咱们开始冲。`);
   else put(5, `水温 ${deg}°C`, `开头用这个温度，第 ${cooled} 段降到 70 多度。没有温控壶，就烧开后开盖晾一会儿。`,
-    `最后看一眼水温，要${deg}度左右。先说一遍怎么冲，一共${plan.pours.length}段。${outline(plan)}每一段开始前，我都会提醒你。温度到了，就拿起水壶，咱们开始冲。`);
+    `最后看一眼水温，要${deg}度左右。${told}温度到了，就拿起水壶，咱们开始冲。`);
   return steps;
 }
 
@@ -387,7 +397,7 @@ function cuesFor(plan, coached) {
     : `拿好水壶。第1段注${first.amount}克，从中间开始，慢慢往外画圈。`);
   plan.pours.forEach((p, i) => {
     const open = p.valve === "open", roomy = !i || p.start - plan.pours[i - 1].start > 20;
-    const pour = p.cooled ? `注${heat(p)}的水，到${p.target}克停。` : `注水，到${p.target}克停。`;
+    const pour = p.cooled ? `注${heat(p)}的水，到${p.target}克停。` : plan.id === "soak" && i ? `沿着边缘注水，把粉层冲散，到${p.target}克停。` : `注水，到${p.target}克停。`;
     /* 带阀门的配方，每一段开始前都报：第几段、阀门怎么样、用多少度的水、注多少 */
     if (i && roomy) {
       if (!valved) say(p.start - 10, `准备第${p.number}段，再注${p.amount}克。`);
@@ -422,8 +432,8 @@ function shown(p) {
   return [`${open ? "开" : "关"}阀，注 ${pour}`, stop, soon + `${open ? "打开" : "关上"}阀门，${p.cooled ? `${water}注 ${pour}` : `再注 ${pour}`}`, `${valve}，${water}`];
 }
 function readyLine(plan) {
-  if (!recipeOf(plan.id).cool) return "滤杯放好，电子秤归零";
-  const shut = plan.id === "hybrid";
+  const r = recipeOf(plan.id), shut = !!r.shut;
+  if (!valved(r)) return "滤杯放好，电子秤归零";
   return `阀门${shut ? "关上" : "打开"}，电子秤归零`;
 }
 /*新配方结束*/
