@@ -213,7 +213,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #up{height:44px;padding:0 12px 0 0;color:#fff;font-weight:600}
 #note h1{font-size:30px;line-height:1.22;text-wrap:balance}
 #when{margin-top:6px;font-size:15px;color:#ffffffe0}
-#text,#name,.leaf{overflow-wrap:anywhere}
+#text,#name,.leaf{overflow-wrap:anywhere}#name{word-break:keep-all}
 #text{padding-top:14px;font-size:17px;line-height:1.7}
 #text>*{margin:0 0 12px}
 #text h2{font-size:21px;line-height:1.35;margin:26px 0 8px;text-wrap:balance}
@@ -286,6 +286,30 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #text .show svg[viewBox="0 0 260 104"]{height:auto;width:100%;max-width:320px}
 .pale{animation:pale 5s ease-in-out infinite}
 @keyframes pale{0%,25%{transform:none;opacity:1}55%{transform:translate(18px,-44px);opacity:1}70%,92%{transform:translate(46px,-52px);opacity:0}93%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+#text .show svg.aero{height:250px;width:auto}#text .show svg.press{height:auto;width:100%;max-width:250px;overflow:hidden}
+.a-pour,.a-hot,.a-stir{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-linecap:round;opacity:0}.a-stir{stroke:var(--soft)}
+.a-wet{fill:#7a5236;transform-box:fill-box;transform-origin:top}.a-dry{opacity:0}.a-cup{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.45)}
+.a-turn{transform-origin:80px 71px}
+.a-pour{animation:a-pour 14s step-end infinite}.a-wet{animation:a-wet 14s linear infinite}.a-dry{animation:a-dry 14s linear infinite}.a-mix{animation:a-mix 14s linear infinite}.a-stir{animation:a-stir 14s linear infinite}.a-cap{animation:a-cap 14s linear infinite}
+.a-turn{animation:a-turn 14s ease-in-out infinite}.a-push{animation:a-push 14s linear infinite}.a-off{animation:a-off 14s linear infinite}.a-jug{animation:a-jug 14s linear infinite}.a-cup{animation:a-cup 14s linear infinite}.a-hot{animation:a-hot 14s step-end infinite}
+@keyframes a-pour{0%{opacity:0}1%{opacity:1}13%,100%{opacity:0}}
+@keyframes a-wet{0%,1%{transform:scaleY(.2);fill:light-dark(#2fa9cb,#7fdcf3)}13%{transform:scaleY(.93);fill:light-dark(#2fa9cb,#7fdcf3)}23%,28%{transform:scaleY(.93);fill:#7a5236}36%,100%{transform:none;fill:#7a5236}}
+@keyframes a-dry{0%,13%{opacity:1}22%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes a-mix{0%,13%{opacity:0}22%,100%{opacity:1}}
+@keyframes a-stir{0%,13.4%{opacity:0;transform:none}13.5%{opacity:1;transform:none}15%,19%{transform:translateX(18px)}17%,21%{transform:translateX(-18px)}23%{opacity:1;transform:none}23.1%,100%{opacity:0;transform:none}}
+@keyframes a-cap{0%,24%{opacity:0}26%,100%{opacity:1}}
+@keyframes a-turn{0%,28%{transform:translateY(56px) rotate(180deg)}36%,100%{transform:translateY(0) rotate(0deg)}}
+@keyframes a-push{0%,56%{transform:none}78%,100%{transform:translateY(64px)}}
+@keyframes a-off{0%,80%{opacity:1}83%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes a-jug{0%,31%{opacity:0}35%,98%{opacity:1}100%{opacity:0}}
+@keyframes a-cup{0%,58%{transform:scaleY(0)}78%,84%{transform:scaleY(.45);fill:var(--bean)}92%,100%{transform:scaleY(.78);fill:color-mix(in srgb,var(--bean) 78%,var(--crema))}}
+@keyframes a-hot{0%{opacity:0}84%{opacity:1}92%,100%{opacity:0}}
+.a-steps{position:relative;max-width:340px;margin:12px auto 0}.a-steps>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.a-steps span{border-radius:10px;padding:7px 0;font-size:14px;line-height:1.35;background:light-dark(#edf2f3,#1b272b)}.a-steps b{display:block;font-size:16px}
+.a-steps>div+div{position:absolute;inset:0;animation:a-now 14s step-end infinite}.a-steps>div+div span{background:var(--water);color:var(--on)}
+@keyframes a-now{0%{clip-path:inset(0 75% 0 0)}28%{clip-path:inset(0 50% 0 25%)}56%{clip-path:inset(0 25% 0 50%)}80%,100%{clip-path:inset(0 0 0 75%)}}
+.p-push{animation:p-push 6s linear infinite}@keyframes p-push{0%,8%{transform:none}80%,100%{transform:translateY(79px)}}
+.order.two>div{grid-template-columns:repeat(2,1fr)}.order.two>div+div i:nth-child(2){background:#6d5f55}
+#text table.when th{font-weight:700;color:var(--water);white-space:nowrap}#text table.when col:first-child{width:64px}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -314,7 +338,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.a-steps>div,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -676,7 +700,7 @@ function waterAt(plan, t) {
 </script>
 <script>
 /*笔记开始：整理好的笔记写在 NOTES 里，新的放最前面；在页面上「记一条」的只存在那台设备上。怎么加见 README*/
-const KINDS = ["注水", "水温", "研磨", "调味", "豆子", "其他"];
+const KINDS = ["注水", "水温", "研磨", "调味", "豆子", "器具", "其他"];
 const RAW = {};
 /*原文开始：公开的手机版也带，谁都能看到，别放私人的东西；分享版生成时会整段去掉*/
 RAW.pour = `咖啡注水技法：科学控制萃取浓度
@@ -795,6 +819,42 @@ RAW.dial = `这段内容记录了粕谷哲（Tetsu Kasuya）以常见商业豆**
 * 第 1 注（闷蒸）：均匀注入 30g 热水充分浸湿咖啡粉。
 * 第 2 注：注水至累计 90g（即再注 60g，完成前 40% 风味定调）。
 * 后 60% 注水：继续按 4:6 法分段注入剩余 135g 热水（累计 225g），总滴滤时间控制在约 3 分 30 秒完成。`;
+RAW.aero = `这套爱乐压（AeroPress）冠军配方源自粕谷哲在 2015 年日本爱乐压大赛 夺冠时的冲煮方案，最初原型使用 20g 粉，后因世界大赛对出杯量的规定而升级为 30g 粉量版本。他在日本冲煮大赛中也沿用了这一思路夺冠，如今已成为全球众多选手在世界大赛“未知豆（Compulsory Service）”环节中常用的万能配方。
+
+一、 核心内容
+* 意外诞生的“万能公式”：2015 年大赛前一天调试时，粕谷哲误用了前人留下的极粗研磨刻度，却意外发现冲出的咖啡异常好喝，次日便凭此夺冠。
+* 反直觉的“低萃取率”哲学：这套配方采用大量咖啡粉（30g）+ 极粗研磨 + 低温（约 82℃）+ 短时间萃取的组合，刻意大幅压低萃取率（甚至接近“欠萃取”的逻辑）。由于咖啡冲煮时会先溶出美味成分，之后才逐渐释出杂味，这种方法通过放慢溶出速度并提前结束萃取，只截取最干净、正面的风味。
+* 风味表现与优缺点：成品口感极其干净（Clean）、风味与酸质明亮清晰、余韵悠长，即使用普通商业豆也能冲出媲美顶级竞标豆的质感。唯一门槛在于 30g 粉仅出杯约 180g，用粉较奢侈，且因后期需兑热水，极敏锐的味蕾可能会在尾韵察觉到一丝“水感”。
+
+二、 技术要点
+1. 采用倒置法（Inverted）并固定起始刻度
+* 全程使用倒置法（推杆先装好并倒放，最后再盖滤盖），防止在浸泡闷蒸阶段热水提前滴漏。
+* 每次插入推杆时需固定在相同的起始刻度位置（如刻度“4”上方），确保每次下压的总行程一致，从而稳定控制按压节奏。
+2. 双段水温控制（低温萃取 + 高温兑水）
+* 萃取水温约 82℃：用较低水温进一步抑制萃取效率，避免带出杂味。
+* 旁路兑水（Bypass）用 90℃ 以上热水：82℃ 萃取出的原液温度偏低，若再用低温水稀释会显得过凉；改用 90℃ 以上的热水兑入，既能保证适口温度，又能充分激发咖啡的香气（Aroma）。
+3. 一致性搅拌与“刻度中点”控速
+* 注水后必须充分搅拌，且关键在于每次的搅拌手法和力度都要保持一致。
+* 下压目标为 20 秒完成。事先记住起始刻度到“发出排气声”位置的距离，取其中点作为“10 秒”的参照，就能轻松实现稳定的匀速下压。
+4. 防滴漏回拉技巧
+* 翻转前上提一下推杆，以及按压结束后听到排气声时将推杆微微向上回拉，都能有效防止咖啡液滴漏。
+
+三、 详细操作步骤
+1. 准备工作
+* 将爱乐压组装为倒置法状态，推杆对准固定刻度（如“4”上方）。
+* 用热水充分润湿滤纸（Rinse）。
+* 称取 30g 极粗研磨的咖啡粉倒入腔体中。
+2. 注水与搅拌（0:00 开始）
+* 启动计时器，沿爱乐压内壁画圈缓慢注入 120g 约 82℃ 的热水。
+* 注水完成后立即用搅拌棒充分、均匀地搅拌。
+3. 翻转与浸泡（0:30 ～ 1:10）
+* 盖上装好滤纸的滤盖，可先微微上提推杆防漏，在约 30 秒时将爱乐压翻转正立到分享壶上。
+* 继续静置浸泡至 1 分 10 秒。
+4. 匀速下压（1:10 ～ 1:30）
+* 1 分 10 秒时开始稳定下压，对照刻度中点控制速度，在约 20 秒内（1 分 30 秒左右）压至底部。
+* 听到“噗嗤”排气声后立即停止，并将推杆微微向上回拉以防滴漏。
+5. 旁路兑水（Bypass）
+* 向萃取出的浓缩咖啡液中加入 90℃ 以上的热水稀释即可享用（演示中针对浅烘豆兑入了约 60g 热水，总出杯量约 180g，实际加水量可根据豆子与个人口味调整）。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -871,7 +931,7 @@ const tasteTrio = () => `<div class="pair trio">${[[[50, 70], "偏甜", "第一�
 const strongTrio = () => `<div class="pair trio">${[[[180], "最淡", "一次注完", 60], [[90, 90], "淡一点", "分 2 次", 80], [[60, 60, 60], "浓", "分 3 次", 100]].map(([g, name, why, deep]) => `<div>${glass(g, () => `background:color-mix(in srgb,var(--bean) ${deep}%,var(--crema));color:#fff`)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const timeTrio = () => `<div class="pair trio"><div>${grindArt(13)}<p>不到 3 分钟<small>磨粗了，下次磨细</small></p></div><div>${grindArt(8, "mid")}<p>3 分半左右<small>正好</small></p></div><div>${grindArt(4.6, "slow", true)}<p>3 分半还有水<small>磨细了，下次磨粗</small></p></div></div>`;
 /* 味道出来有先后：酸、甜、苦。水走到 to% 就停了，后面的没出来 */
-const orderBar = (to, name, why) => `<div><p>${name}</p><div class="order" style="--to:${to}%" aria-hidden="true"><div><i>酸</i><i>甜</i><i>苦</i></div><div><i>酸</i><i>甜</i><i>苦</i></div><u></u></div><p><small>${why}</small></p></div>`;
+const orderBar = (to, name, why, parts = ["酸", "甜", "苦"]) => `<div><p>${name}</p><div class="order${parts.length < 3 ? " two" : ""}" style="--to:${to}%" aria-hidden="true">${`<div>${parts.map(x => `<i>${x}</i>`).join("")}</div>`.repeat(2)}<u></u></div><p><small>${why}</small></p></div>`;
 const orderPair = () => `<div class="pair one">${orderBar(39, "磨太粗", "水走得快，甜味还没出来就停了，喝着尖、酸")}${orderBar(68, "磨细一点", "甜味出来了，又不到苦")}</div>`;
 /* 转圈的三步，轮着亮 */
 const dialSteps = () => `<div class="turns" aria-hidden="true">${["冲一杯", "喝一口", "只改一样"].map((t, i) => `<span style="--n:${i}">${t}</span>`).join("<i>›</i>")}</div>`;
@@ -881,9 +941,63 @@ function beansArt() {
   return `<svg viewBox="0 0 260 104" aria-hidden="true"><ellipse cx="130" cy="74" rx="124" ry="28" fill="var(--paper)"/>
     ${[[44, 68, 20], [78, 58, -30], [112, 54, 15], [184, 56, 35], [216, 68, -15], [62, 84, -10], [96, 80, 40], [130, 88, 5], [164, 82, -35], [198, 88, 15]].map(x => bean(...x)).join("")}${bean(148, 60, -20, true)}</svg>`;
 }
+/* 爱乐压的快放，一圈 14 秒：倒着注水、搅匀、盖盖、翻过来、等、压、兑热水。图按翻正的样子画，开头转半圈就是倒着放 */
+function aeroArt() {
+  const id = "aero" + ++cones, grit = (y0, y1, gap) => { const o = []; for (let y = y0, r = 0; y < y1; y += gap * .9, r++) for (let x = 55 + r % 2 * gap / 2; x < 107; x += gap) o.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3.100"/>`); return o.join(""); };
+  const jug = "M52 166H108L117 208a7 7 0 0 1-7 7H50a7 7 0 0 1-7-7Z";
+  return `<svg class="aero" viewBox="-12 -20 184 242" aria-hidden="true">
+    <clipPath id="${id}"><path d="M52 60H108V150H52Z"/></clipPath><clipPath id="${id}j"><path d="${jug}"/></clipPath>
+    <path class="a-pour" d="M64 -16V122"/>
+    <g class="a-jug"><g clip-path="url(#${id}j)"><path class="a-cup" d="M40 166H120V216H40Z"/></g><path class="a-hot" d="M80 20V184"/><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/></g>
+    <g class="a-off"><g class="a-turn">
+      <g clip-path="url(#${id})"><path class="a-wet" d="M52 70H108V151H52Z"/><g class="a-dry"><path d="M52 70H108V96H52Z" fill="var(--crema)"/><g fill="var(--bean)">${grit(74, 96, 7.5)}</g></g><g class="a-mix" fill="var(--dark-wet)">${grit(77, 147, 11)}</g></g>
+      <g class="a-push"><path d="M53 -12H107V66H53Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="1.500"/><path d="M44 -17H116V-10H44Z" fill="var(--soft)"/><path d="M52 62H108V71H52Z" fill="var(--ink)"/></g>
+      <path d="M51 58V151M109 58V151" stroke="var(--soft)" stroke-width="2.500" fill="none"/><path d="M40 57H52V62H40ZM108 57H120V62H108Z" fill="var(--soft)"/>
+      <path class="a-cap" d="M46 150H114V156a3 3 0 0 1-3 3H49a3 3 0 0 1-3-3Z" fill="var(--ink)"/>
+    </g></g>
+    <path class="a-stir" d="M80 10V118"/>
+  </svg>`;
+}
+const aeroSteps = [["0:00", "注水搅匀"], ["0:30", "翻过来等"], ["1:10", "往下压"], ["1:30", "兑热水"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const aeroShow = () => `<div class="show">${aeroArt()}<div class="a-steps"><div>${aeroSteps}</div><div aria-hidden="true">${aeroSteps}</div></div></div>`;
+/* 好味道先出来，杂味后出来 */
+const cleanPair = () => `<div class="pair one">${orderBar(44, "这个配方", "出到这儿就停，只留干净的", ["好味道", "杂味"])}${orderBar(88, "出得太久", "后面的杂味也跟着出来了", ["好味道", "杂味"])}</div>`;
+/* 20 秒压到底，看一半那条线正好 10 秒 */
+const pressArt = () => `<svg class="press" viewBox="0 0 200 150" aria-hidden="true">
+    <path d="M42 40H98V136H42Z" fill="var(--crema)"/><path d="M42 124H98V136H42Z" fill="var(--bean)"/>
+    <g class="p-push"><path d="M43 -90H97V44H43Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="1.500"/><path d="M42 36H98V45H42Z" fill="var(--ink)"/><path d="M104 40.500l9-5v10z" fill="var(--warm)"/></g>
+    <path d="M41 22V137M99 22V137" stroke="var(--soft)" stroke-width="2.500" fill="none"/><path d="M36 136H104V145H36Z" fill="var(--ink)"/>
+    <path d="M118 40.500H130M118 80H130M118 119.500H130" stroke="var(--soft)" stroke-width="2"/>
+    <g fill="var(--ink)" font-size="15" font-weight="700"><text x="136" y="46">开始压</text><text x="136" y="85">10 秒</text><text x="136" y="125">20 秒</text></g>
+  </svg>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "aero", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", art: cleanPair,
+    brief: "30 克粉磨到极粗，82°C 的水泡到 1 分 10 秒，20 秒压完，再兑热水。",
+    html: () => `<p class="lead">粉多、磨得极粗、水不烫、时间短。四样都是故意让味道少出一点，只要最先出来的干净味道。</p>
+      ${aeroShow()}
+      <p class="small">粕谷哲说，2015 年他靠这个拿了日本爱乐压大赛冠军，那时用 20 克粉，后来才加到 30 克。小程序里还没有爱乐压的配方，冲的时候自己看秒表。</p>
+      <h2>为什么故意少出</h2>
+      ${cleanPair()}
+      <p>好味道先出来，杂味后出来。磨粗、水温低，出得就慢；早点停，杂味还没来得及出。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>30 克，磨到极粗</li><li><b>水：</b>120 克、82°C 用来冲；另外备 90°C 以上的热水，最后兑</li><li><b>爱乐压：</b>倒着放，推杆每次都停在同一个刻度，比如「4」的上面</li><li><b>滤纸：</b>放进滤盖，用热水冲湿</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>沿着内壁画圈，慢慢注 120 克水，注完马上搅匀</td></tr>
+        <tr><th scope="row">0:30</th><td>盖好滤盖，推杆往上提一点，扶稳，翻到壶上</td></tr>
+        <tr><th scope="row">1:10</th><td>开始压，匀着压 20 秒</td></tr>
+        <tr><th scope="row">1:30</th><td>听到「噗嗤」就停，推杆往回提一点，不滴漏</td></tr>
+        <tr><th scope="row">最后</th><td>兑热水，浅烘豆他兑了约 60 克</td></tr></tbody></table>
+      <h2>怎么压得匀</h2>
+      <div class="show">${pressArt()}</div>
+      <p>先记住从开始压到「噗嗤」一共多长。压到一半正好 10 秒，速度就对了。</p>
+      <h2>为什么用两种水温</h2>
+      <div class="show">${glass([120, 60], i => i ? "background:light-dark(#5bbfda,#7fdcf3);color:#10242c" : "background:var(--bean);color:#fff")}<p>120 克冲，60 克兑<small>冲用 82°C，兑用 90°C 以上</small></p></div>
+      <p>82°C 冲出来的有点凉，兑热一点的水，喝着温度正好，也更香。兑多少看豆子和口味。</p>
+      <p class="small">原文说出杯约 180 克。120 加 60 正好是 180，这是用掉的水；粉会吸走一些，杯里实际会少一点。</p>
+      <h2>好处和短处</h2>
+      <ul><li><b>好处：</b>很干净，酸味明亮，回味长。普通豆子也能冲得好喝。</li><li><b>短处：</b>费粉，30 克才出一杯。兑过水，舌头灵的人会觉得最后有一点水味。</li></ul>`},
   {id: "dial", kind: "豆子", at: "2027-01-01", from: "粕谷哲的讲解", title: "新豆子怎么调：一次只改一样", recipe: "46", art: orderPair,
     brief: "先用四六法冲一杯，喝了再调。偏酸就磨细一点、少放一点粉，水温别动。",
     html: () => `<p class="lead">没冲过的豆子，先用最熟的四六法冲一杯，喝了再调，一次只改一样。他拿一款常见的商业豆 Mild Kaldi 演示，把一杯尖酸的调成了又甜又顺。</p>
@@ -1392,7 +1506,7 @@ function paintShelf() {
 function paintNote() {
   const n = allNotes().find(x => x.id === state.open);
   if (!n) { state.open = ""; return; }
-  $("name").textContent = n.title;
+  $("name").innerHTML = esc(n.title).replace(/[：，、。？！]/g, "$&<wbr>");
   $("when").textContent = `${n.kind}，${day(n.at)}收的`;
   const web = /^https?:\/\/\S+$/.test(n.from || "");
   $("text").innerHTML = (n.html ? n.html() : tidy(n.text)) + (n.from ? `<p class="small">${n.html ? "来自" : "出处"}：${web ? link(esc(n.from), esc(n.from)) : esc(n.from)}</p>` : "")
