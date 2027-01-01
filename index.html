@@ -273,6 +273,19 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes up2{0%{clip-path:inset(100% 0 0 0)}14%,26%{clip-path:inset(var(--s) 0 0 0)}40%,100%{clip-path:inset(0)}}
 @keyframes up3{0%{clip-path:inset(100% 0 0 0)}10%,18%{clip-path:inset(66.6% 0 0 0)}28%,36%{clip-path:inset(33.3% 0 0 0)}46%,100%{clip-path:inset(0)}}
 @keyframes seep{0%{transform:none;opacity:0}12%,85%{opacity:1}100%{transform:translateY(88px);opacity:0}}
+.pair.one{grid-template-columns:1fr;gap:14px;max-width:420px;margin-inline:auto}.leaf .pair.one{max-width:none;margin-inline:-16px}
+.order{position:relative;margin:6px 0 5px}.order>div{display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;overflow:hidden}
+.order i{font-style:normal;font-size:19px;font-weight:700;line-height:1;padding:11px 0;background:light-dark(#e6ecee,#26343a);color:var(--soft)}
+.order>div+div{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--to)) 0 0);animation:order 6s linear -2.5s infinite}
+.order>div+div i{background:#f0c64a;color:#2b2208}.order>div+div i:nth-child(2){background:#bd4f28;color:#fff}.order>div+div i:nth-child(3){background:#4a2b18;color:#fff}
+.order u{position:absolute;top:-5px;bottom:-5px;left:var(--to);width:4px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:stopat 6s linear -2.5s infinite}
+@keyframes order{0%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 calc(100% - var(--to)) 0 0)}}
+@keyframes stopat{0%{left:0}45%,100%{left:var(--to)}}
+.turns{display:flex;justify-content:center;align-items:center;gap:6px;margin:16px 0}.turns span{padding:9px 14px;border-radius:12px;font-weight:700;line-height:1.3;background:light-dark(#edf2f3,#1b272b);animation:turn 4.5s step-end calc(var(--n)*1.5s - 4.5s) infinite}.turns i{font-style:normal;color:var(--soft)}
+@keyframes turn{0%{background:var(--water);color:var(--on)}33.3%,100%{background:light-dark(#edf2f3,#1b272b);color:inherit}}
+#text .show svg[viewBox="0 0 260 104"]{height:auto;width:100%;max-width:320px}
+.pale{animation:pale 5s ease-in-out infinite}
+@keyframes pale{0%,25%{transform:none;opacity:1}55%{transform:translate(18px,-44px);opacity:1}70%,92%{transform:translate(46px,-52px);opacity:0}93%{transform:none;opacity:0}100%{transform:none;opacity:1}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -301,7 +314,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -752,6 +765,36 @@ RAW.six = `**4:6 法（4:6 Method）**是粕谷哲在 2016 年世界咖啡冲煮
 * 想要更甜：将前 40%（120g）调整为 50g + 70g。
 * 想要更酸爽：将前 40%（120g）调整为 70g + 50g。
 * 想要调淡或调浓：将后 60%（180g）分别改为 1 次注完（180g，最淡）、分 2 次（90g + 90g，适中偏淡） 或 分 3 次（60g × 3，较浓）。`;
+RAW.dial = `这段内容记录了粕谷哲（Tetsu Kasuya）以常见商业豆**“Mild Kaldi（マイルドカルディ）”**为例，完整演示面对**初见/未知咖啡豆**时，如何从基础试冲出发，通过风味诊断与参数微调将其冲出惊艳口感的全过程。
+
+一、 核心内容
+* 未知咖啡豆的“调参思维”：好咖啡不只依赖单一固定配方，关键在于先用熟悉的基础冲煮法建立基准，再根据试喝反馈精准排查问题、逐步修正。
+* 首冲诊断（问题所在）：按标准 4:6 法（15.5g 粉 / 225g 水、89℃、Comandante 30 格）首冲后，成品虽口感轻盈，但酸味过于突出、甜感偏弱，尾韵带有轻微粗糙感；实测 TDS 浓度达 1.33～1.35%（偏高，粉水比实际为 1:14.5），冷却后尖酸感更明显。
+* 优化成果与数据变化：通过挑除瑕疵豆、减粉调细、调整前段注水比例，成功引出巴西主豆本身的柔和甜感与顺滑口感。优化后 TDS 降至 1.28～1.30%，而萃取率（Extraction Yield）反而从 19.6% 提升至 20.1%，实现了“浓度更适口、甜感更充分”的平衡。
+
+二、 技术要点
+1. 冲前信息收集与基准测试
+* 先阅读包装信息（如产地为巴西、哥伦比亚等，风味描述强调“引出巴西原有的柔和甜感”，标注中浅烘），以此预判初始水温（约 90℃）。
+* 开袋观察豆貌与烘焙色泽，由于不同烘焙商对“中浅烘”的界定存在差异，先用最熟悉的基础手法（如标准 4:6 法）试冲第一杯作为调整基准。
+2. 手选挑豆（Hand-picking）
+* 商业拼配豆中常混有颜色明显偏浅白的未熟豆/瑕疵豆，哪怕仅混入一颗，也会产生类似米果/仙贝的令人不悦的杂味。冲煮前将其剔除能直接提升咖啡的纯净度与基础品质。
+3. 用“萃取顺序”与“粉水比”解决尖酸问题
+* 咖啡萃取遵循**“先出酸味 → 再出甜味 → 最后出苦味”**的规律。首冲之所以尖酸且口感粗糙，是因为研磨偏粗导致萃取提前结束，甜味未能充分释出。
+* 调细研磨度可推进萃取、带出甜感并改善顺滑度；但若不改粉水比，调细会导致浓度过高，因此必须同步减少粉量（保持水量不变，增大粉水比），在提高萃取率的同时降低过高的浓度。
+4. 严控单变量与称量精度
+* 建议每次只改变一个变量（例如先减少粉量试喝，若甜感仍不足再调细研磨），这样更容易看清每个参数对风味的影响。
+* 粉重差 0.5g～1g（如误将 14.5g 称成 15.5g）就会大幅改变粉水比与风味表现，务必精确复称。
+5. 稳妥的控温策略
+* 面对容易出酸的豆子，不盲目升高水温（以防带出杂味），而是将水温稳定在 89℃，把调整重心放在研磨度与粉水比上。
+
+三、 操作手法（最终优化版 Mild Kaldi 配方）
+* 挑豆与称粉：手选剔除浅色瑕疵豆后，精确称取 14.5g 咖啡粉（搭配 225g 热水，粉水比约 1:15.5）。
+* 研磨度：比常规 4:6 法的粗研磨更细，使用 Comandante C40 磨豆机设定为 26 格（其他磨豆机可参考中度研磨）。
+* 水温：设定为 89℃。
+* 分段注水（4:6 法增甜变体）：总注水量 225g，前 40% 水量为 90g。为抑制酸感、凸显甜感，刻意减少第 1 注水量：
+* 第 1 注（闷蒸）：均匀注入 30g 热水充分浸湿咖啡粉。
+* 第 2 注：注水至累计 90g（即再注 60g，完成前 40% 风味定调）。
+* 后 60% 注水：继续按 4:6 法分段注入剩余 135g 热水（累计 225g），总滴滤时间控制在约 3 分 30 秒完成。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -827,9 +870,42 @@ const glass = (parts, mix) => `<div class="glass" aria-hidden="true"><div class=
 const tasteTrio = () => `<div class="pair trio">${[[[50, 70], "偏甜", "第一次少"], [[60, 60], "均衡", "两次一样"], [[70, 50], "偏酸", "第一次多"]].map(([g, name, why]) => `<div>${glass(g, i => i ? "background:light-dark(#5bbfda,#7fdcf3);color:#10242c" : "background:var(--warm);color:var(--on)")}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const strongTrio = () => `<div class="pair trio">${[[[180], "最淡", "一次注完", 60], [[90, 90], "淡一点", "分 2 次", 80], [[60, 60, 60], "浓", "分 3 次", 100]].map(([g, name, why, deep]) => `<div>${glass(g, () => `background:color-mix(in srgb,var(--bean) ${deep}%,var(--crema));color:#fff`)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const timeTrio = () => `<div class="pair trio"><div>${grindArt(13)}<p>不到 3 分钟<small>磨粗了，下次磨细</small></p></div><div>${grindArt(8, "mid")}<p>3 分半左右<small>正好</small></p></div><div>${grindArt(4.6, "slow", true)}<p>3 分半还有水<small>磨细了，下次磨粗</small></p></div></div>`;
+/* 味道出来有先后：酸、甜、苦。水走到 to% 就停了，后面的没出来 */
+const orderBar = (to, name, why) => `<div><p>${name}</p><div class="order" style="--to:${to}%" aria-hidden="true"><div><i>酸</i><i>甜</i><i>苦</i></div><div><i>酸</i><i>甜</i><i>苦</i></div><u></u></div><p><small>${why}</small></p></div>`;
+const orderPair = () => `<div class="pair one">${orderBar(39, "磨太粗", "水走得快，甜味还没出来就停了，喝着尖、酸")}${orderBar(68, "磨细一点", "甜味出来了，又不到苦")}</div>`;
+/* 转圈的三步，轮着亮 */
+const dialSteps = () => `<div class="turns" aria-hidden="true">${["冲一杯", "喝一口", "只改一样"].map((t, i) => `<span style="--n:${i}">${t}</span>`).join("<i>›</i>")}</div>`;
+/* 一把豆子，颜色特别浅的那颗挑出去 */
+function beansArt() {
+  const bean = (x, y, turn, pale) => `<g transform="translate(${x} ${y}) rotate(${turn})"><g class="${pale ? "pale" : ""}"><ellipse rx="17" ry="12" fill="var(${pale ? "--light-dry" : "--bean"})"/><path d="M-15 0C-7 -6 6 6 15 0" fill="none" stroke="var(${pale ? "--light-wet" : "--dark-wet"})" stroke-width="2"/></g></g>`;
+  return `<svg viewBox="0 0 260 104" aria-hidden="true"><ellipse cx="130" cy="74" rx="124" ry="28" fill="var(--paper)"/>
+    ${[[44, 68, 20], [78, 58, -30], [112, 54, 15], [184, 56, 35], [216, 68, -15], [62, 84, -10], [96, 80, 40], [130, 88, 5], [164, 82, -35], [198, 88, 15]].map(x => bean(...x)).join("")}${bean(148, 60, -20, true)}</svg>`;
+}
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "dial", kind: "豆子", at: "2027-01-01", from: "粕谷哲的讲解", title: "新豆子怎么调：一次只改一样", recipe: "46", art: orderPair,
+    brief: "先用四六法冲一杯，喝了再调。偏酸就磨细一点、少放一点粉，水温别动。",
+    html: () => `<p class="lead">没冲过的豆子，先用最熟的四六法冲一杯，喝了再调，一次只改一样。他拿一款常见的商业豆 Mild Kaldi 演示，把一杯尖酸的调成了又甜又顺。</p>
+      ${dialSteps()}
+      <h2>为什么会酸</h2>
+      ${orderPair()}
+      <p>味道出来有先后：先酸，再甜，最后才苦。磨得太粗，走到一半就停了。</p>
+      <h2>他改了什么</h2>
+      <table><colgroup><col><col><col></colgroup><thead><tr><td></td><th scope="col">第一杯</th><th scope="col">调好以后</th></tr></thead><tbody>
+        <tr><th scope="row">粉</th><td>15.5 克</td><td><b>14.5 克</b></td></tr><tr><th scope="row">研磨</th><td>C40 30 格</td><td><b>C40 26 格</b></td></tr>
+        <tr><th scope="row">水</th><td>225 克</td><td>225 克</td></tr><tr><th scope="row">水温</th><td>89°C</td><td>89°C</td></tr>
+        <tr><th scope="row">浓度</th><td>约 1.34%</td><td>约 1.29%</td></tr><tr><th scope="row">萃取率</th><td>19.6%</td><td>20.1%</td></tr>
+        <tr><th scope="row">喝着</th><td>尖酸，不够甜，有点糙</td><td>柔和的甜，顺口</td></tr></tbody></table>
+      <p>磨细，甜味才出得来。可是光磨细会太浓，所以粉也少放 1 克，水不变。</p>
+      <h2>冲之前先挑豆</h2>
+      <div class="show">${beansArt()}</div>
+      <p>颜色特别浅的，是没熟的豆子。混进一颗，就有一股米饼味，挑出去。</p>
+      <h2>调好的那杯怎么冲</h2>
+      <ul><li><b>第一次：</b>注 30 克，少一点更甜</li><li><b>第二次：</b>再注 60 克，秤上到 90 克</li><li><b>后面：</b>剩下 135 克，照四六法分几次注，3 分半左右滴完</li></ul>
+      <p>用小程序冲：选四六法、15 克、偏甜，粉只放 14.5 克，第一次注到 30 克就停。后面照着秤上的数注就行。</p>
+      <h2>别踩这几个坑</h2>
+      <ul><li><b>偏酸别急着加水温：</b>容易带出杂味，先动研磨和粉量。</li><li><b>粉要称准：</b>差半克到 1 克，味道就变了。</li><li><b>别一次改好几样：</b>先少放点粉试一杯，还不够甜，再磨细。</li></ul>`},
   {id: "six", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法：分五次注，滴干再注", recipe: "46", explains: "46", art: tasteTrio,
     brief: "不讲究手法，只看每次注多少。前四成的水定酸甜，后六成定浓淡。",
     html: () => `<p class="lead">四六法不讲究手法，只看每次注多少、什么时候注，谁都能冲稳。前四成的水定酸甜，后六成的水定浓淡。</p>
@@ -915,7 +991,7 @@ const NOTES = [
     brief: "十次注水最粗，像粗海盐；四六法像粗砂糖；恶魔混合法要细，像细砂糖。",
     html: () => `<p class="lead">十次注水磨得最粗。恶魔混合法和混合冰咖啡要比平常手冲细一点。</p>
       <table><thead><tr><th scope="col">配方</th><th scope="col">多粗</th><th scope="col">磨豆机</th></tr></thead><tbody>
-        <tr><td>十次注水</td><td>像粗海盐</td><td>C40 约 40～45 格</td></tr><tr><td>四六法</td><td>像粗砂糖</td><td></td></tr><tr><td>新混合法</td><td>比平常手冲粗一点</td><td>C40 约 28 格</td></tr>
+        <tr><td>十次注水</td><td>像粗海盐</td><td>C40 约 40～45 格</td></tr><tr><td>四六法</td><td>像粗砂糖</td><td>C40 约 30 格</td></tr><tr><td>新混合法</td><td>比平常手冲粗一点</td><td>C40 约 28 格</td></tr>
         <tr><td>浸泡补水法</td><td>中细</td><td></td></tr><tr><td>四六冰咖啡</td><td>中细</td><td></td></tr><tr><td>恶魔混合法</td><td>像细砂糖</td><td>C40 约 20 格</td></tr><tr><td>混合冰咖啡</td><td>像细砂糖</td><td>泰摩 C2 约 18 格</td></tr></tbody></table>
       <h2>喝了以后怎么调</h2>
       <ul><li><b>喝着淡：</b>下次磨细一点</li><li><b>太浓、发苦：</b>下次磨粗一点</li><li><b>水下得特别慢：</b>磨细了，下次调粗</li></ul>`},

@@ -1,5 +1,5 @@
 // 把整个页面存进手机，以后没网也从手机里拿。版本号由 build.sh 按内容算，内容变了手机会自己换新。
-const NAME = "four-six-f8d7a2c3f223";
+const NAME = "four-six-1204b29b472f";
 const FILES = ["./", "install.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => e.waitUntil(
