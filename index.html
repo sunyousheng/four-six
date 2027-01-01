@@ -339,6 +339,24 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .gauge i{font-style:normal;font-size:14px;font-weight:700;line-height:1;padding:15px 0;height:44px;text-align:center;white-space:nowrap;background:#bd4f28;color:#fff}.gauge i:empty{background:light-dark(#e6ecee,#26343a)}.gauge .ok{background:var(--water);color:var(--on);font-size:17px;padding-top:13px}
 .gauge u{position:absolute;top:-5px;height:54px;left:50%;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink);--to:50%;animation:stopat 6s linear -2.5s infinite}
 .gauge p{position:relative;height:22px;margin:5px 0 0}.gauge span{position:absolute;transform:translateX(-50%);font-size:13px;line-height:22px;color:var(--soft);white-space:nowrap}
+#text .show svg.devil{height:250px;width:auto}
+.d-lake{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.75;animation:d-lake 14s linear infinite}
+:is(.d-hot,.d-cool,.d-run) path,.d-run{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-linecap:round}.devil text{font-size:15px;font-weight:700;fill:var(--ink)}
+.d-hot{opacity:0;animation:d-hot 14s step-end infinite}.d-cool{animation:d-cool 14s step-end infinite}.d-run{stroke:var(--bean);opacity:0;animation:d-run 14s step-end infinite}.d-drip{opacity:0;animation:d-drip 14s step-end infinite}
+.d-tap circle,.tapped circle{fill:var(--water)}:is(.d-tap,.tapped) path{stroke:var(--on);stroke-width:4;stroke-linecap:round;transform-origin:60px 117px}.tapped path{transform:rotate(90deg)}.tapped.off path{transform:none}.tapped.off circle,.d-tap circle{fill:var(--warm)}
+.d-tap circle{animation:d-tap 14s step-end infinite}.d-tap path{animation:d-bar 14s step-end infinite}.devil .d-open{opacity:0;fill:var(--water);animation:d-open 14s step-end infinite}.devil .d-shut{fill:var(--warm);animation:d-shut 14s step-end infinite}
+.d-cup{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.28);animation:d-cup 14s linear infinite}
+@keyframes d-lake{0%{transform:translateY(42px)}5%{transform:translateY(33px)}15%{transform:translateY(40px)}20%{transform:translateY(27px)}30%{transform:translateY(39px)}37.5%{transform:translateY(42px)}50%,52.5%{transform:none}55%{transform:translateY(14px)}57.5%{transform:translateY(23px)}60%{transform:translateY(29px)}65%{transform:translateY(36px)}75%,100%{transform:translateY(42px)}}
+@keyframes d-hot{0%{opacity:1}5%{opacity:0}15%{opacity:1}20%,100%{opacity:0}}@keyframes d-cool{0%{opacity:0}37.5%{opacity:1}50%,100%{opacity:0}}
+@keyframes d-run{0%{opacity:0}52.5%{opacity:1}60%,100%{opacity:0}}@keyframes d-drip{0%{opacity:0}3%{opacity:1}13%{opacity:0}17%{opacity:1}34%{opacity:0}60%{opacity:1}75%,100%{opacity:0}}
+@keyframes d-tap{0%{fill:var(--water)}37.5%{fill:var(--warm)}52.5%,100%{fill:var(--water)}}@keyframes d-bar{0%{transform:rotate(90deg)}37.5%{transform:none}52.5%,100%{transform:rotate(90deg)}}
+@keyframes d-open{0%{opacity:1}37.5%{opacity:0}52.5%,100%{opacity:1}}@keyframes d-shut{0%{opacity:0}37.5%{opacity:1}52.5%,100%{opacity:0}}
+@keyframes d-cup{0%{transform:scaleY(0)}5%{transform:scaleY(.02)}15%{transform:scaleY(.06)}20%{transform:scaleY(.16)}25%{transform:scaleY(.24)}37.5%,52.5%{transform:scaleY(.28)}55%{transform:scaleY(.53)}57.5%{transform:scaleY(.67)}60%{transform:scaleY(.74)}65%{transform:scaleY(.81)}75%,98%{transform:scaleY(.85)}100%{transform:scaleY(0)}}
+.a-steps.devil>div+div{animation-name:d-now}@keyframes d-now{0%{clip-path:inset(0 75% 0 0)}15%{clip-path:inset(0 50% 0 25%)}37.5%{clip-path:inset(0 25% 0 50%)}52.5%,100%{clip-path:inset(0 0 0 75%)}}
+.t-good{fill:#f0c64a;stroke:#7a5a10;stroke-width:1.2}.t-bad{fill:#2a1a12;stroke:#fff;stroke-width:1.2}
+.t-down{animation:t-fall 1.8s ease-in calc(var(--n)*-.3s) infinite}.t-rise{animation:t-lift 7s ease-in-out calc(var(--n)*-3s) infinite}
+@keyframes t-fall{0%{transform:none;opacity:0}12%{opacity:1}55%{transform:translate(var(--x),var(--y))}90%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 34px));opacity:0}}
+@keyframes t-lift{0%,15%{transform:none;opacity:1}75%{transform:translateY(-26px);opacity:1}90%{transform:translateY(-28px);opacity:0}91%{transform:none;opacity:0}100%{transform:none;opacity:1}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -367,7 +385,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.t-down,.t-rise,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -967,6 +985,41 @@ RAW.one = `这种被称为**“一投式”（One-Pour Method）、在海外也�
 3. 静待滴滤完成
 * 倒完水后不再进行任何额外操作，让咖啡液自然滴落。
 * 观察总耗时是否落在 1 分 15 秒～1 分 45 秒之间（约 1 分半最佳）。若使用无限滤杯且发现流速过慢，可在大约 2 分钟时直接移开滤杯结束萃取。`;
+RAW.devil = `这套使用 Hario Switch（聪明杯） 的冲煮方案被粕谷哲称为**“神级配方”或“恶魔配方”**，他认为这是继其 30g 爱乐压配方与 4:6 法之后的又一代表作，甚至具备成为世界大赛“未知豆”环节主流方案的潜力。
+
+一、 核心内容
+* 颠覆传统的“先滤滴、后浸泡”逻辑：大众使用聪明杯的常规做法是在前半段关闭阀门进行浸泡式闷蒸；而这套配方反其道而行之，改为前半段打开阀门（透过式滤滴）+ 后半段关闭阀门（浸泡式萃取）。
+* 兼顾极简操作与惊艳风味：操作门槛极低、不易失败，即便使用 100g 约 700～800 日元的普通商业练习豆，也能稳定冲出突出的甜感、极高的干净度（Clean Cup）以及圆润柔顺的口感，且几乎没有杂味。
+
+二、 技术摘要
+1. 顺应萃取规律的分段控萃
+* 咖啡在萃取前半段最容易释出美味的正面成分，到了后半段则会逐渐溶出令人不悦的杂味。
+* 前半段（高温透过式）：保持阀门开启，使用 90℃ 以上（如 93℃） 的高温热水快速将正面风味充分拉出。
+* 后半段（低温浸泡式）：浸泡式（浸漬式）的萃取效率远低于透过式，成分只会缓慢溶出，因此最适合用来处理容易出杂味的后半段。在后段切换为浸泡并大幅降温，能在塑造圆润口感与调节浓度的同时，最大限度抑制杂味析出。
+2. “高温 + 降温”双段控温
+* 前半段（前 120g 水量）维持 90℃ 以上高温；进入后半段前，直接向手冲壶中加入常温水/冷水，将水温大幅降低约 20℃（降至约 75℃）。
+3. 粉水比与研磨度
+* 粉水比：推荐 20g 咖啡粉搭配 280g 热水（粉水比 1:14；若偏好更清淡，总水量注至 300g 也可以）。
+* 研磨度：比经典 4:6 法偏细，以 Comandante C40 磨豆机为例大约设定在 20 格左右（归零点以松手后手柄自然停住不掉落的位置为准，切勿用力拧死）。若觉得味道偏淡可调细研磨，偏浓则可调粗或增加水量。
+4. 前段风味微调空间
+* 前段共计注入 120g 热水，可借鉴 4:6 法的分配原理微调风味：例如分两次按 50g + 70g 注水能进一步突出甜感，反之则可提升明亮感。
+
+三、 详细步骤
+1. 冲煮准备
+* 确认 Hario Switch 阀门处于开启状态，倒入 20g 偏细研磨的咖啡粉并轻拍整平粉床。
+* 手冲壶准备 90℃ 以上（如 93℃） 的热水。
+2. 第 1 注（0:00，阀门开启）
+* 启动计时器，保持阀门开启，注入第一段热水（例如 60g，或按 50g 等偏好比例）。
+3. 第 2 注（0:30，阀门开启）
+* 间隔约 30 秒，继续在阀门开启状态下注入第二段热水，使前两注累计水量达到 120g（粉重的 6 倍）。
+4. 快速降温（0:30～1:15 之间）
+* 向手冲壶中直接倒入适量冷水/常温水，将壶内剩余热水快速降温至约 75℃。
+5. 关闭阀门并第 3 注（1:15，阀门关闭）
+* 在约 1 分 15 秒时关闭 Switch 阀门，改用降温后的 75℃ 热水直接注水至总水量 280g（即再注入 160g），让咖啡粉在低温下安静浸泡。
+6. 打开阀门滴滤（1:45，阀门开启）
+* 在约 1 分 45 秒时打开阀门，让咖啡液自然滤出。
+7. 结束萃取（约 3:00）
+* 理想状态下约在 3 分钟左右滴滤完成。若达到 3 分钟时杯内仍有积水，无需再等可直接移开滤杯结束萃取（若因此觉得成品偏浓，事后适量兑入热水即可）。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1039,6 +1092,36 @@ const five = '<span class="a">60</span><span class="a">60</span><span>60</span><
 const sixShow = () => `<div class="show fast">${sixArt()}<div class="five" aria-hidden="true"><div>${five}</div><div>${five}</div></div><div class="five-key"><span>前四成定酸甜</span><span>后六成定浓淡</span></div><p>滴干了，再注下一次<small>每次 60 克，一共五次</small></p></div>`;
 /* 一杯水分几次倒进去，从下往上涨，数字是每次几克 */
 const glass = (parts, mix) => `<div class="glass" aria-hidden="true"><div class="up${parts.length}" style="--s:${Math.round(100 - parts[0] / parts.reduce((a, b) => a + b) * 100)}%">${parts.map((n, i) => `<i style="flex:${n};${mix(i)}">${n}</i>`).join("")}</div></div>`;
+/* 恶魔混合法的快放：一圈 14 秒，1% 是 2 秒。开着阀门注两次 93°C 的水，1:15 关上注 75°C 的泡着，1:45 打开放完；水位照配方算的走 */
+function devilArt() {
+  const id = "dv" + ++cones, grit = [], jug = "M34 132H86L94 168a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
+  for (let y = 69, row = 0; y < 106; y += 5.4, row++) for (let x = 32 + row % 2 * 3; x < 90; x += 6) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.500"/>`);
+  return `<svg class="devil" viewBox="0 -24 120 202" aria-hidden="true">
+    <clipPath id="${id}"><path d="${jug}"/></clipPath><clipPath id="${id}b"><path d="M32 66H88L70 104H50Z"/></clipPath><clipPath id="${id}c"><path d="M15 26H105L88 67H32Z"/></clipPath>
+    <path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><g clip-path="url(#${id}b)"><path d="M30 64H90V106H30Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    <g clip-path="url(#${id}c)"><path class="d-lake" d="M10 25H110V68H10Z"/></g>
+    <g class="d-hot"><path d="M60 -22V64"/><text x="68" y="-8">93°C</text></g><g class="d-cool"><path d="M60 -22V64"/><text x="68" y="-8">75°C</text></g>
+    <path class="d-run" d="M60 122V172"/><g class="d-drip">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 122c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>
+    <path d="M42 106H78V113H42Z" fill="var(--soft)"/><g class="d-tap"><circle cx="60" cy="117" r="9"/><path d="M53.500 117h13"/></g><text class="d-open" x="75" y="127">开着</text><text class="d-shut" x="75" y="127">关着</text>
+    <g clip-path="url(#${id})"><path class="d-cup" d="M20 130H100V176H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>
+  </svg>`;
+}
+const devilSteps = [["0:00", "注到 60"], ["0:30", "注到 120"], ["1:15", "关上，泡"], ["1:45", "打开，放完"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const devilShow = () => `<div class="show">${devilArt()}<div class="a-steps devil"><div>${devilSteps}</div><div aria-hidden="true">${devilSteps}</div></div></div>`;
+/* 开着滴，好味道（黄点）跟着水很快下来；关上泡、水又凉，杂味（黑点）出得慢，多半还在粉里 */
+function tasteArt(shut) {
+  const id = "tg" + ++cones, grit = [], dot = (cls, x, y, n) => `<circle class="${cls}" style="--n:${n};--x:${60 - x}px;--y:${112 - y}px" cx="${x}" cy="${y}" r="4.500"/>`;
+  for (let y = 53, row = 0; y < 106; y += 5.4, row++) for (let x = 22 + row % 2 * 3; x < 100; x += 6) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.500"/>`);
+  return `<svg viewBox="0 0 120 152" aria-hidden="true">
+    <clipPath id="${id}"><path d="M24 50H96L70 104H50Z"/></clipPath><path d="M7 12H113L73 108H47Z" fill="var(--paper)"/>
+    <g clip-path="url(#${id})"><path d="M20 48H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)" opacity=".75">${grit.join("")}</g></g>
+    <path class="still" d="${shut ? "M12 20H108L96 50H24Z" : "M19 39H101L96 50H24Z"}"/>${shut ? "" : '<path d="M60 -4V40" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="4"/>'}
+    ${shut ? [[46, 74], [62, 92], [72, 78], [56, 64]].map(([x, y], i) => dot("t-bad", x, y, i)).join("") + dot("t-bad t-rise", 78, 58, 0) + dot("t-good t-rise", 42, 58, 1)
+      : [[34, 57], [55, 58], [66, 70], [85, 57], [58, 84], [47, 68]].map(([x, y], i) => dot("t-good t-down", x, y, i)).join("") + [[76, 70], [42, 80]].map(([x, y], i) => dot("t-bad", x, y, i)).join("")}
+    <path d="M42 106H78V113H42Z" fill="var(--soft)"/><g class="tapped${shut ? " off" : ""}"><circle cx="60" cy="117" r="9"/><path d="M53.500 117h13"/></g>
+  </svg>`;
+}
+const devilPair = () => `<div class="pair"><div>${tasteArt()}<p>前面：开着滴<small>水 93°C，好味道（黄点）很快冲下来</small></p></div><div>${tasteArt(true)}<p>后面：关上泡<small>水约 75°C，杂味（黑点）多半留在粉里</small></p></div></div>`;
 const tasteTrio = () => `<div class="pair trio">${[[[50, 70], "偏甜", "第一次少"], [[60, 60], "均衡", "两次一样"], [[70, 50], "偏酸", "第一次多"]].map(([g, name, why]) => `<div>${glass(g, i => i ? "background:light-dark(#5bbfda,#7fdcf3);color:#10242c" : "background:var(--warm);color:var(--on)")}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const strongTrio = () => `<div class="pair trio">${[[[180], "最淡", "一次注完", 60], [[90, 90], "淡一点", "分 2 次", 80], [[60, 60, 60], "浓", "分 3 次", 100]].map(([g, name, why, deep]) => `<div>${glass(g, () => `background:color-mix(in srgb,var(--bean) ${deep}%,var(--crema));color:#fff`)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const timeTrio = () => `<div class="pair trio"><div>${grindArt(13)}<p>不到 3 分钟<small>磨粗了，下次磨细</small></p></div><div>${grindArt(8, "mid")}<p>3 分半左右<small>正好</small></p></div><div>${grindArt(4.6, "slow", true)}<p>3 分半还有水<small>磨细了，下次磨粗</small></p></div></div>`;
@@ -1104,6 +1187,33 @@ const timeGauge = () => `<div class="gauge" aria-hidden="true"><div><i style="fl
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "devil", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "恶魔混合法：先开着滴，再关上泡", recipe: "devil", explains: "devil", art: devilPair,
+    brief: "前 120 克用 93°C 的水开着滴，1 分 15 秒关上阀门，改用约 75°C 的水泡 30 秒。",
+    html: () => `<p class="lead">平常用 Switch 是先关上泡、再打开滴，这个正好反过来：先开着滴，再关上泡。前面水要烫，后面水要降下来。</p>
+      ${devilShow()}
+      <p class="small">粕谷哲管它叫「神级配方」「恶魔配方」，说是爱乐压和四六法之后又一个代表作。</p>
+      <h2>为什么先滴后泡</h2>
+      ${devilPair()}
+      <p>好味道先出来，杂味后出来。前面开着阀门，热水一路冲下去，好味道出得快。后面关上阀门泡着，味道本来就出得慢，水再凉一点，杂味更不容易出来，喝着就圆润。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>20 克，比四六法磨得细，C40 约 20 格</li><li><b>水：</b>280 克，想喝淡一点就注到 300 克</li><li><b>水温：</b>前 120 克 93°C，后 160 克约 75°C</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>阀门开着，注 60 克</td></tr>
+        <tr><th scope="row">0:30</th><td>阀门还开着，注到 120 克，然后给水壶降温</td></tr>
+        <tr><th scope="row">1:15</th><td>关上阀门，注到 280 克，泡着</td></tr>
+        <tr><th scope="row">1:45</th><td>打开阀门，让它滴完</td></tr>
+        <tr><th scope="row">3:00</th><td>取下滤杯，没滴完也不等了</td></tr></tbody></table>
+      <h2>怎么把水降下来</h2>
+      <div class="turns"><span style="--n:0">93°C</span><i>→</i><span style="--n:1">倒凉水</span><i>→</i><span style="--n:2">约 75°C</span></div>
+      <p>第二次注完，直接往水壶里倒凉水，降 20 度左右，1 分 15 秒以前弄好。倒多少看壶里还剩多少水，配方里会按你的克数给个大概数。</p>
+      <h2>想更甜，或者更明亮</h2>
+      ${tasteTrio()}
+      <p>前 120 克分两次注，道理跟<a href="#note-six">四六法</a>一样：第一次少，更甜；第一次多，更明亮。后面 160 克不变。</p>
+      <h2>喝了以后怎么调</h2>
+      <ul><li><b>喝着淡：</b>下次磨细一点</li><li><b>喝着浓：</b>下次磨粗一点，或者多注一点水</li><li><b>3 分钟还没滴完：</b>照样拿开滤杯，觉得浓就兑点热水</li></ul>
+      <p class="small">C40 怎么算归零：松开手，手柄自己停住不往下掉，就是零，别用力拧死。</p>
+      <h2>好在哪</h2>
+      <p>步骤简单，不容易冲坏。100 克七八百日元的普通豆子，也能冲得又甜又干净，口感圆润，几乎没有杂味。</p>`},
   {id: "one", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "一投式：水一口气倒完", art: gushPair,
     brief: "25 克粉，300 克水 15 秒倒完，不闷蒸、不分段，1 分半滴完。",
     html: () => `<p class="lead">300 克水一口气倒完，不闷蒸、不分段，等它自己滴完，1 分半就好。步骤最少，也不容易冲坏。</p>

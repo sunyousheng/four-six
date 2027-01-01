@@ -1,6 +1,6 @@
 // 把整个页面存进手机，以后没网也从手机里拿。版本号由 build.sh 按内容算，内容变了手机会自己换新。
 // 新版存好先等着，页面说现在方便（install.js 里的 idle）才接手，免得冲到一半被换掉。
-const NAME = "four-six-56f006ca6494";
+const NAME = "four-six-f50086e190c6";
 const FILES = ["./", "install.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => e.waitUntil(
