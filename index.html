@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>四六手冲</title>
+<title>粕谷哲配方</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b6e8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="四六手冲">
+<meta name="apple-mobile-web-app-title" content="粕谷哲配方">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -178,7 +178,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 
 /* 笔记页签 */
 #tabs{display:none;flex:1;margin-left:-12px}
-.home #tabs{display:flex}.home #bar b{display:none}
+.home #tabs{display:flex}.home #bar b{order:1;text-align:right;white-space:nowrap}.home #mute{order:2}
 #tabs a{position:relative;height:44px;padding:0 12px;display:grid;place-items:center;font-size:17px;font-weight:600;color:#ffffffd0;text-decoration:none}
 #tabs a[aria-current]{color:#fff;font-weight:700}
 #tabs a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:#fff}
@@ -399,7 +399,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 </head>
 <body>
 <div id="app" class="home">
-  <header id="bar"><b>四六冲煮</b><nav id="tabs" aria-label="页签"><a href="#recipes" id="tab-recipes">配方</a><a href="#notes" id="tab-notes">笔记</a></nav><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
+  <header id="bar"><b>粕谷哲配方</b><nav id="tabs" aria-label="页签"><a href="#recipes" id="tab-recipes">配方</a><a href="#notes" id="tab-notes">笔记</a></nav><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
 
   <section id="home">
     <div class="hero">
@@ -1797,7 +1797,7 @@ $("recipe").onclick = () => {
   const card = r => `<button class="card" type="button" data-id="${r.id}" aria-pressed="${r.id === state.recipe}"><span><b>${r.name}</b><small>${r.year} 年 · ${clock(r.finish)}</small></span><i>${r.about}</i></button>`;
   $("book").innerHTML = `<header><h2 id="book-name" tabindex="-1" autofocus>选配方</h2><button type="button" data-close>关闭</button></header>` +
     [["普通滤杯", "普通滤杯，比如 V60"], ["带阀门的滤杯", "带阀门的滤杯，比如 Switch、带开关的聪明杯"], ["爱乐压", "爱乐压"]].map(([kind, name]) => `<h3>${name}</h3>${RECIPES.filter(r => r.kind === kind).map(card).join("")}`).join("") +
-    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，爱乐压是 30 克，别的克数按比例换算。带阀门的几个，他用的是 Switch；带开关的聪明杯用法一样。</p>";
+    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，爱乐压是 30 克，别的克数按比例换算。带阀门的几个，他用的是 Switch；带开关的聪明杯用法一样。</p><p>这个小程序是照他公开讲过的做法自己整理的，不是他本人出的。</p>";
   $("book").showModal();
 };
 $("book").onclick = e => {
