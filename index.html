@@ -163,6 +163,17 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes sift{0%{transform:translateY(-7px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(7px);opacity:0}}
 @keyframes crank{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
 @keyframes rise{0%{clip-path:inset(62% 0 0 0)}65%,100%{clip-path:inset(0)}}
+/* 冲煮时的爱乐压：图跟笔记里那张一样，倒着、翻过来、往下压都跟着真实秒数 */
+.plunge .a-wet{fill:light-dark(#2fa9cb,#7fdcf3);transition:transform .3s linear,fill 5s}.plunge .a-dry{opacity:1;transition:opacity 5s}.plunge .a-mix{opacity:0;transition:opacity 5s}
+.mixed .a-wet{fill:#7a5236}.mixed .plunge .a-dry{opacity:0}.mixed .plunge .a-mix{opacity:1}
+.stirring .a-stir{opacity:1;animation:a-sway .8s ease-in-out infinite alternate}@keyframes a-sway{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.plunge .a-cap{opacity:0;transition:opacity .4s}.capped .plunge .a-cap{opacity:1}
+.plunge .a-turn{transform:translateY(56px) rotate(180deg);transition:transform 1.8s ease-in-out}.turned .plunge .a-turn{transform:none}
+.plunge .a-jug{opacity:0;transition:opacity .6s .6s}.turned .plunge .a-jug{opacity:1}
+.a-mark,.a-drip{opacity:0}.pressing :is(.a-mark,.a-drip){opacity:1}.a-drip{fill:none;stroke:var(--bean);stroke-width:4}
+.plunge .a-off{transition:transform .8s,opacity .8s}.over .plunge .a-off{transform:translateY(-16px);opacity:0}
+.over .a-cup{transition:transform 4s linear .8s,fill 4s linear .8s;fill:color-mix(in srgb,var(--bean) 78%,var(--crema))}
+.over .a-hot{animation:a-last 4.8s step-end}@keyframes a-last{0%,16%{opacity:0}17%{opacity:1}100%{opacity:0}}
 @media(max-height:520px){#art{display:none}}
 
 /* 笔记页签 */
@@ -290,8 +301,8 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .a-pour,.a-hot,.a-stir{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-linecap:round;opacity:0}.a-stir{stroke:var(--soft)}
 .a-wet{fill:#7a5236;transform-box:fill-box;transform-origin:top}.a-dry{opacity:0}.a-cup{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.45)}
 .a-turn{transform-origin:80px 71px}
-.a-pour{animation:a-pour 14s step-end infinite}.a-wet{animation:a-wet 14s linear infinite}.a-dry{animation:a-dry 14s linear infinite}.a-mix{animation:a-mix 14s linear infinite}.a-stir{animation:a-stir 14s linear infinite}.a-cap{animation:a-cap 14s linear infinite}
-.a-turn{animation:a-turn 14s ease-in-out infinite}.a-push{animation:a-push 14s linear infinite}.a-off{animation:a-off 14s linear infinite}.a-jug{animation:a-jug 14s linear infinite}.a-cup{animation:a-cup 14s linear infinite}.a-hot{animation:a-hot 14s step-end infinite}
+.aero .a-pour{animation:a-pour 14s step-end infinite}.aero .a-wet{animation:a-wet 14s linear infinite}.aero .a-dry{animation:a-dry 14s linear infinite}.aero .a-mix{animation:a-mix 14s linear infinite}.aero .a-stir{animation:a-stir 14s linear infinite}.aero .a-cap{animation:a-cap 14s linear infinite}
+.aero .a-turn{animation:a-turn 14s ease-in-out infinite}.aero .a-push{animation:a-push 14s linear infinite}.aero .a-off{animation:a-off 14s linear infinite}.aero .a-jug{animation:a-jug 14s linear infinite}.aero .a-cup{animation:a-cup 14s linear infinite}.aero .a-hot{animation:a-hot 14s step-end infinite}
 @keyframes a-pour{0%{opacity:0}1%{opacity:1}13%,100%{opacity:0}}
 @keyframes a-wet{0%,1%{transform:scaleY(.2);fill:light-dark(#2fa9cb,#7fdcf3)}13%{transform:scaleY(.93);fill:light-dark(#2fa9cb,#7fdcf3)}23%,28%{transform:scaleY(.93);fill:#7a5236}36%,100%{transform:none;fill:#7a5236}}
 @keyframes a-dry{0%,13%{opacity:1}22%,99.9%{opacity:0}100%{opacity:1}}
@@ -356,9 +367,9 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
-@media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
+@media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -540,6 +551,8 @@ const RECIPES = [
     about: "恶魔混合法的升级版。先泡、再滴、再泡，更甜更厚。"},
   {id: "hybrid-ice", name: "混合冰咖啡", kind: "带阀门的滤杯", year: 2023, range: [10, 30], opts: [], ratio: 7, finish: 210, deg: 93, cool: 72, ice: 4,
     about: "先滴后泡，滴在冰上，口感柔和。"},
+  {id: "aero", name: "爱乐压冠军配方", kind: "爱乐压", year: 2015, range: [15, 30], opts: [], ratio: 4, bypass: 2, finish: 90, deg: 82, press: true,
+    about: "倒着冲，一分半压完，再兑热水。粉多、磨得极粗、水不烫，干净明亮。"},
 ];
 const recipeOf = id => RECIPES.find(r => r.id === id) || RECIPES[0];
 /* 带阀门的配方：中途降温的（cool），或者只开关阀门、全程一个水温的（valve）。shut 是开头阀门关着 */
@@ -561,6 +574,7 @@ const WHY = {
   devil: [["阀门开着", 75, 1], ["关上泡", 30, 0], ["打开放完", 75, 1]],
   hybrid: [["关着闷", 40, 0], ["打开滴", 90, 1], ["关上泡", 35, 0], ["打开", 45, 1]],
   "hybrid-ice": [["阀门开着", 100, 1], ["关上泡", 30, 0], ["打开放完", 80, 1]],
+  aero: [["爱乐压倒着放", 1, 1], ["翻正，架在壶上", 1, 0]],
 };
 
 /* o 是 {taste, strength}。Switch 和带开关的聪明杯用法一样，不分开算。
@@ -568,6 +582,7 @@ const WHY = {
 function planFor(id, coffee, o) {
   const r = recipeOf(id), tail = {id: r.id, finish: r.finish, ice: Math.round((r.ice || 0) * coffee), why: WHY[r.id]};
   if (r.id === "46") return Object.assign(makePlan(coffee, o.taste, o.strength), tail);
+  if (r.press) return Object.assign(pressPlan(r, coffee), tail);
   const list = STAGES[r.id](o.taste), shutAt = list.findIndex(x => x[2] === "close");
   let last = 0, open = !r.shut;
   const pours = list.map(([start, grams, valve], i) => {
@@ -578,6 +593,45 @@ function planFor(id, coffee, o) {
       ...(valved(r) && {open, deg: r.deg, cooled: shutAt >= 0 && i >= shutAt})};
   });
   return Object.assign({coffee, water: last, pours}, tail);
+}
+
+/* 爱乐压：倒着放，注完水搅匀，0:30 翻到壶上，1:10 起匀着压 20 秒，最后兑热水。他给的是 30 克粉注 120 克、兑约 60 克。
+   几秒开始搅是按注多少水算的（一秒 6 克，凑成 5 秒的整数）；act 是这一步做什么，extra 是最后兑多少 */
+function pressPlan(r, coffee) {
+  const water = Math.round(coffee * r.ratio), stir = Math.ceil(water / 30) * 5;
+  const pours = [[0, "pour"], [stir, "stir"], [30, "flip"], [70, "press"]].map(([start, act], i, all) =>
+    ({number: i + 1, start, end: all[i + 1]?.[0] ?? r.finish, amount: i ? 0 : water, sum: water, target: water, act, warm: i < 2}));
+  return {coffee, water, pours, press: true, extra: Math.round(coffee * r.bypass)};
+}
+function pressSteps(plan) {
+  const {deg} = recipeOf(plan.id), steps = prepSteps(plan, "light"), hot = Math.ceil((plan.water + plan.extra + 150) / 50) * 50;
+  const put = (i, title, detail, speech) => Object.assign(steps[i], {title, detail, speech});
+  put(0, `先烧 ${hot} 毫升水`, `烧到 ${deg}°C。等它泡着的时候再烧到 90°C 以上，最后兑进去。`,
+    `你好，今天我陪你冲这杯咖啡。先把水烧上，壶里装${hot}毫升，烧到${deg}度。水烧着，咱们先弄豆子。`);
+  put(2, "磨到极粗", "先磨到像粗海盐那么大。喝着淡，下次细一点。",
+    "现在磨豆子。这个配方要磨到极粗，比平常手冲粗得多。先磨到像粗海盐那么大，喝着淡，下次再细一点。");
+  put(3, "倒着装好，滤纸冲湿", "推杆插到刻度「4」的上面，倒过来立稳。滤纸放进滤盖，用热水冲湿。",
+    "爱乐压要倒着用。推杆插进去，停在刻度4的上面，每次都停在同一个地方。然后倒过来，推杆朝下，立稳。滤纸放进滤盖，用热水冲湿，先放在一边。");
+  steps[3].name = "装好";
+  put(4, "倒入咖啡粉，秤归零", "把爱乐压放到秤上，再按归零。搅拌棒、滤盖、壶都放手边。",
+    "把咖啡粉倒进爱乐压，轻轻拍平。放到秤上，再按一次归零。搅拌棒、滤盖和壶都放在手边，一会儿动作要快。");
+  put(5, `水温 ${deg}°C`, "没有温控壶，就烧开后开盖晾到这个温度。",
+    `最后看一眼水温，要${deg}度左右，比平常手冲低不少。先说一遍怎么冲，一共${plan.pours.length}步。先注水，再搅匀、盖上滤盖，然后翻过来泡着，最后往下压。每一步我都会提醒你。温度到了，就拿起水壶，咱们开始冲。`);
+  return steps;
+}
+function pressCues(plan, coached) {
+  const list = [], [, stir, flip, press] = plan.pours, say = (t, words, ding = false) => list.push([t, words, ding]), down = t => [3, 2, 1].forEach(b => say(t - b, ""));
+  if (coached) say(-leadIn(true), `拿好水壶。沿着内壁画圈，慢慢注${plan.water}克，注完马上搅匀。`);
+  down(0); say(0, `沿着内壁画圈注水，到${plan.water}克停。`, true);
+  down(stir.start); say(stir.start, "搅匀，把粉都搅湿。盖上滤盖，推杆往上提一点。", true);
+  down(flip.start); say(flip.start, "扶稳，翻过来，放到壶上。", true);
+  say(flip.start + 7, "现在把水壶放回去接着烧，一会儿兑水要90度以上。");
+  say(press.start - 10, "准备往下压，要匀着压20秒。");
+  down(press.start); say(press.start, "往下压，慢一点，稳一点。", true);
+  say(press.start + 10, "该压到一半了。听到噗嗤一声，就停。");
+  down(plan.finish);
+  say(plan.finish, "停，推杆往回提一点。" + (coached ? `把爱乐压拿下来，往壶里兑${plan.extra}克热水。摇一摇，就可以喝了。慢慢享受。` : `再往壶里兑${plan.extra}克热水。`), true);
+  return list.sort((a, b) => a[0] - b[0]);
 }
 
 /* 降温：烧多少热水，备多少凉水（室温）。水到那时大约已经凉了 5 度 */
@@ -609,12 +663,14 @@ function outline(plan) {
 /* 首页那一行水温：哪几段用多少度的水，要不要备凉水 */
 function heatLine(plan, roast) {
   const r = recipeOf(plan.id), deg = r.deg ?? pick(ROASTS, roast)[2], n = plan.pours.find(p => p.cooled)?.number;
+  if (plan.press) return `水温：冲用 ${deg}°C，最后兑的用 90°C 以上`;
   if (!n) return `水温：全程 ${deg}°C`;
   return `水温：第 ${n > 2 ? `1～${n - 1}` : 1} 段用 ${deg}°C；第 ${n} 段用 70 多度，注之前往水壶里加约 ${kettle(plan).cold} 毫升凉水`;
 }
 
 function stepsFor(plan, roast) {
   if (plan.id === "46") return prepSteps(plan, roast);
+  if (plan.press) return pressSteps(plan);
   const r = recipeOf(plan.id), {deg, cool} = r, valve = valved(r), {hot, cold} = kettle(plan), steps = prepSteps(plan, "light");
   const put = (i, title, detail, speech) => Object.assign(steps[i], {title, detail, speech});
   const cooled = plan.pours.find(p => p.cooled)?.number;   /* 第几段开始用降过温的水 */
@@ -652,6 +708,7 @@ function stepsFor(plan, roast) {
 /* 说的话，格式跟 schedule 一样 */
 function cuesFor(plan, coached) {
   if (plan.id === "46") return schedule(plan, coached);
+  if (plan.press) return pressCues(plan, coached);
   const list = [], end = plan.finish, count = plan.pours.length, first = plan.pours[0], valved = first.open !== undefined;
   const say = (t, words, ding = false) => list.push([t, words, ding]), down = t => [3, 2, 1].forEach(b => say(t - b, ""));
   const closing = plan.pours.findIndex(p => p.valve === "close"), lastPour = plan.pours.findLastIndex(p => p.amount);
@@ -687,6 +744,8 @@ function cuesFor(plan, coached) {
 /* 冲的时候屏幕上的字：这一段做什么、秤上到多少、上一段末尾怎么预告、阀门和水温（没有阀门的配方最后一样是空的） */
 function shown(p) {
   const open = p.valve === "open", pour = `${p.amount} 克`, stop = `秤上到 ${p.target} 克停`;
+  if (p.act) return {pour: [`注水 ${pour}`, stop, "", "沿着内壁画圈，注完马上搅匀"], stir: ["搅匀，盖上滤盖", "推杆往上提一点", "秒后搅匀，盖上滤盖", ""],
+    flip: ["翻过来，泡着", "扶稳，放到壶上", "秒后翻过来，放到壶上", "把水烧到 90°C 以上，一会儿兑"], press: ["往下压", "匀着压，20 秒压到底", "秒后往下压", "听到「噗嗤」就停"]}[p.act];
   if (p.open === undefined) return [`注水 ${pour}`, stop, `秒后注第 ${p.number} 段，再注 ${pour}`, ""];
   const valve = `阀门${p.open ? "开" : "关"}着`, water = p.cooled ? "用 70 多度的水" : `用 ${p.deg}°C 的水`, soon = `秒后第 ${p.number} 段：`;
   if (!p.amount) return ["打开阀门", "让它滴完", soon + "打开阀门", `${valve}，不用再注水`];
@@ -695,13 +754,21 @@ function shown(p) {
 }
 function readyLine(plan) {
   const r = recipeOf(plan.id), shut = !!r.shut;
+  if (r.press) return "爱乐压倒着立稳，电子秤归零";
   if (!valved(r)) return "滤杯放好，电子秤归零";
   return `阀门${shut ? "关上" : "打开"}，电子秤归零`;
 }
 /* 冲煮画面上那个滤杯：水走到哪了，按秒估算，只画示意，不报数。一秒注 6 克左右；粉先吸饱两倍重的水；
    阀门开着就往下漏，积得越多漏得越快，十次注水磨得粗，漏得快一倍多。每次都从头算，跳着走、黑屏回来都对得上 */
-const pourSecs = p => Math.min(30, Math.max(5, Math.min(p.amount / 6, p.end - p.start - 5)));
+const pourSecs = p => Math.min(30, Math.max(5, Math.min(p.amount / 6, p.end - p.start - (p.act ? 3 : 5))));
+/* 爱乐压不漏，压的时候才出来，匀着出；压完粉里还留着跟粉差不多重的水。full 是注了几成，pushed 是压了几成 */
+function pressAt(plan, t) {
+  const part = x => Math.min(1, Math.max(0, x)), [pour, , , press] = plan.pours, long = press.end - press.start;
+  const full = part(t / pourSecs(pour)), pushed = part((t - press.start) / long), put = plan.water * full, hold = Math.min(put, plan.coffee), cup = (put - hold) * pushed;
+  return {bed: hold / plan.coffee / 2, pool: put - hold - cup, cup, flow: pushed > 0 && pushed < 1 ? (put - hold) / long : 0, pouring: t >= 0 && full < 1, full, pushed};
+}
 function waterAt(plan, t) {
+  if (plan.press) return pressAt(plan, t);
   const full = plan.coffee * 2, lag = plan.id === "neo" ? 4 : 9, d = .25;
   let i = -1, bed = 0, pool = 0, cup = 0, flow = 0;
   for (let s = 0; s < t; s += d) {
@@ -987,19 +1054,20 @@ function beansArt() {
     ${[[44, 68, 20], [78, 58, -30], [112, 54, 15], [184, 56, 35], [216, 68, -15], [62, 84, -10], [96, 80, 40], [130, 88, 5], [164, 82, -35], [198, 88, 15]].map(x => bean(...x)).join("")}${bean(148, 60, -20, true)}</svg>`;
 }
 /* 爱乐压的快放，一圈 14 秒：倒着注水、搅匀、盖盖、翻过来、等、压、兑热水。图按翻正的样子画，开头转半圈就是倒着放 */
-function aeroArt() {
+function aeroArt(live) {
   const id = "aero" + ++cones, grit = (y0, y1, gap) => { const o = []; for (let y = y0, r = 0; y < y1; y += gap * .9, r++) for (let x = 55 + r % 2 * gap / 2; x < 107; x += gap) o.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3.100"/>`); return o.join(""); };
   const jug = "M52 166H108L117 208a7 7 0 0 1-7 7H50a7 7 0 0 1-7-7Z";
-  return `<svg class="aero" viewBox="-12 -20 184 242" aria-hidden="true">
+  return `<svg class="${live ? "plunge" : "aero"}" viewBox="-12 -20 184 242" aria-hidden="true">
     <clipPath id="${id}"><path d="M52 60H108V150H52Z"/></clipPath><clipPath id="${id}j"><path d="${jug}"/></clipPath>
-    <path class="a-pour" d="M64 -16V122"/>
-    <g class="a-jug"><g clip-path="url(#${id}j)"><path class="a-cup" d="M40 166H120V216H40Z"/></g><path class="a-hot" d="M80 20V184"/><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/></g>
+    ${live ? "" : '<path class="a-pour" d="M64 -16V122"/>'}
+    <g class="a-jug">${live ? '<path class="a-drip" d="M80 160V212"/>' : ""}<g clip-path="url(#${id}j)"><path class="a-cup" d="M40 166H120V216H40Z"/></g><path class="a-hot" d="M80 20V184"/><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/></g>
     <g class="a-off"><g class="a-turn">
       <g clip-path="url(#${id})"><path class="a-wet" d="M52 70H108V151H52Z"/><g class="a-dry"><path d="M52 70H108V96H52Z" fill="var(--crema)"/><g fill="var(--bean)">${grit(74, 96, 7.5)}</g></g><g class="a-mix" fill="var(--dark-wet)">${grit(77, 147, 11)}</g></g>
-      <g class="a-push"><path d="M53 -12H107V66H53Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="1.500"/><path d="M44 -17H116V-10H44Z" fill="var(--soft)"/><path d="M52 62H108V71H52Z" fill="var(--ink)"/></g>
+      <g class="a-push"><path d="M53 -12H107V66H53Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="1.500"/><path d="M44 -17H116V-10H44Z" fill="var(--soft)"/><path d="M52 62H108V71H52Z" fill="var(--ink)"/>${live ? '<path class="a-mark" d="M113 71l10-5.500v11z" fill="var(--warm)"/>' : ""}</g>
       <path d="M51 58V151M109 58V151" stroke="var(--soft)" stroke-width="2.500" fill="none"/><path d="M40 57H52V62H40ZM108 57H120V62H108Z" fill="var(--soft)"/>
       <path class="a-cap" d="M46 150H114V156a3 3 0 0 1-3 3H49a3 3 0 0 1-3-3Z" fill="var(--ink)"/>
-    </g></g>
+    </g>${live ? '<g class="a-mark"><path d="M125 103h9" stroke="var(--ink)" stroke-width="2.500"/><text x="138" y="108" font-size="15" font-weight="700" fill="var(--ink)">一半</text></g>' : ""}</g>
+    ${live ? '<g class="kettle" transform="translate(5 -10)"><path class="spout" d="M150 -6C118 -10 92 -8 76 9"/><path class="falling" d="M75 12V72"/></g>' : ""}
     <path class="a-stir" d="M80 10V118"/>
   </svg>`;
 }
@@ -1056,11 +1124,11 @@ const NOTES = [
       <p>上面说的是普通的 V60。Hario 的「无限」（Mugen）里面几乎没有棱，滤纸贴着杯壁，水下得慢。粉要磨粗一点，或者少放一点，还是照 1 分半滴完。到 2 分钟还没滴完，直接把滤杯拿开。</p>
       <h2>好处和短处</h2>
       <ul><li><b>好处：</b>层次和甜味都有，干净，没有杂味。</li><li><b>短处：</b>费粉，同样 300 克水，比四六法多用 5 克。</li></ul>`},
-  {id: "aero", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", art: cleanPair,
+  {id: "aero", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", recipe: "aero", explains: "aero", art: cleanPair,
     brief: "30 克粉磨到极粗，82°C 的水泡到 1 分 10 秒，20 秒压完，再兑热水。",
     html: () => `<p class="lead">粉多、磨得极粗、水不烫、时间短。四样都是故意让味道少出一点，只要最先出来的干净味道。</p>
       ${aeroShow()}
-      <p class="small">粕谷哲说，2015 年他靠这个拿了日本爱乐压大赛冠军，那时用 20 克粉，后来才加到 30 克。小程序里还没有爱乐压的配方，冲的时候自己看秒表。</p>
+      <p class="small">粕谷哲说，2015 年他靠这个拿了日本爱乐压大赛冠军，那时用 20 克粉，后来才加到 30 克。配方页里能选 15～30 克粉，水按比例换算。</p>
       <h2>为什么故意少出</h2>
       ${cleanPair()}
       <p>好味道先出来，杂味后出来。磨粗、水温低，出得就慢；早点停，杂味还没来得及出。</p>
@@ -1182,14 +1250,16 @@ const NOTES = [
       <h2>别的配方</h2>
       <table><thead><tr><th scope="col">配方</th><th scope="col">开头</th><th scope="col">后半段</th></tr></thead><tbody>
         <tr><td>十次注水</td><td>95～96°C</td><td>不变</td></tr><tr><td>四六冰咖啡</td><td>90°C</td><td>不变</td></tr><tr><td>浸泡补水法</td><td>93°C，暂定</td><td>不变</td></tr>
-        <tr><td>恶魔混合法</td><td>93°C</td><td>70～75°C</td></tr><tr><td>新混合法</td><td>90°C</td><td>70～80°C</td></tr><tr><td>混合冰咖啡</td><td>93°C</td><td>约 70°C</td></tr></tbody></table>
+        <tr><td>恶魔混合法</td><td>93°C</td><td>70～75°C</td></tr><tr><td>新混合法</td><td>90°C</td><td>70～80°C</td></tr><tr><td>混合冰咖啡</td><td>93°C</td><td>约 70°C</td></tr>
+        <tr><td>爱乐压冠军配方</td><td>82°C</td><td>兑水用 90°C 以上</td></tr></tbody></table>
       <p class="small">浸泡补水法的视频里没报水温，这里按他常用的 93°C。四六法的温度出自${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}。</p>`},
   {id: "grind", kind: "研磨", at: "2026-12-31", from: "粕谷哲各个配方的说明", title: "每个配方磨多粗", recipe: "neo",
     brief: "十次注水最粗，像粗海盐；四六法像粗砂糖；恶魔混合法要细，像细砂糖。",
-    html: () => `<p class="lead">十次注水磨得最粗。恶魔混合法和混合冰咖啡要比平常手冲细一点。</p>
+    html: () => `<p class="lead">十次注水和爱乐压磨得最粗。恶魔混合法和混合冰咖啡要比平常手冲细一点。</p>
       <table><thead><tr><th scope="col">配方</th><th scope="col">多粗</th><th scope="col">磨豆机</th></tr></thead><tbody>
         <tr><td>十次注水</td><td>像粗海盐</td><td>C40 约 40～45 格</td></tr><tr><td>四六法</td><td>像粗砂糖</td><td>C40 约 30 格</td></tr><tr><td>新混合法</td><td>比平常手冲粗一点</td><td>C40 约 28 格</td></tr>
-        <tr><td>浸泡补水法</td><td>中细</td><td></td></tr><tr><td>四六冰咖啡</td><td>中细</td><td></td></tr><tr><td>恶魔混合法</td><td>像细砂糖</td><td>C40 约 20 格</td></tr><tr><td>混合冰咖啡</td><td>像细砂糖</td><td>泰摩 C2 约 18 格</td></tr></tbody></table>
+        <tr><td>浸泡补水法</td><td>中细</td><td></td></tr><tr><td>四六冰咖啡</td><td>中细</td><td></td></tr><tr><td>恶魔混合法</td><td>像细砂糖</td><td>C40 约 20 格</td></tr><tr><td>混合冰咖啡</td><td>像细砂糖</td><td>泰摩 C2 约 18 格</td></tr>
+        <tr><td>爱乐压冠军配方</td><td>极粗</td><td></td></tr></tbody></table>
       <h2>喝了以后怎么调</h2>
       <ul><li><b>喝着淡：</b>下次磨细一点</li><li><b>太浓、发苦：</b>下次磨粗一点</li><li><b>水下得特别慢：</b>磨细了，下次调粗</li></ul>`},
 ];
@@ -1348,10 +1418,15 @@ const ICONS = [
   '<path class="f" d="M20 42h80L66 96H54z"/><path d="M20 42h80L66 96H54zM84 42 60 90M50 100h20"/><path class="s f3" d="M42 32c-7-6 0-13 0-18 1 5 8 12 0 18zM60 28c-7-6 0-13 0-18 1 5 8 12 0 18zM78 32c-7-6 0-13 0-18 1 5 8 12 0 18z"/>',
   '<path class="f" d="M40 58h40l8 32H32z"/><path d="M28 14h64L70 48H50zM42 50h36M40 58h40l8 32H32zM16 98h88v14H16zM88 64c14 0 14 18 1 18"/><path class="o f4" d="M36 22h48l-8 12H44z"/><path d="M52 105h16"/>',
   '<path class="f" d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z"/><path d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0zM82 26h12M82 40h8M82 54h12M82 68h8"/><path class="o f5" d="M56 36h8v40a13 13 0 1 1-8 0z"/>'];
+/* 爱乐压换掉两张：倒着装好、倒粉上秤 */
+const PRESS_ICONS = {
+  3: '<path class="f" d="M30 22h34v42H30z"/><path d="M30 20v62M64 20v62M22 82h50M30 64h34M36 64v40M58 64v40M28 104h38"/><path class="o" d="M70 64l10-6v12z"/><path d="M84 94h26v10H84z"/><path class="s f3" d="M90 84c-6-5 0-11 0-15 1 4 7 10 0 15zM104 84c-6-5 0-11 0-15 1 4 7 10 0 15z"/>',
+  4: '<path class="f" d="M43 30h34v32H43z"/><path d="M43 28v46M77 28v46M35 74h50M43 62h34M49 62v32M71 62v32M41 94h38M16 98h88v14H16zM52 105h16"/><path class="o" d="M46 52h28v7H46z"/><g class="o f4"><circle cx="54" cy="16" r="4.500"/><circle cx="66" cy="14" r="4.500"/><circle cx="60" cy="24" r="4.500"/></g>'};
 const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="m17 9.500 5 5M22 9.500l-5 5"/>'}</svg>`;
 
 /* 冲煮时的滤杯：从侧面剖开看。高低每拍算一次（paintArt），晃动和水滴交给 CSS */
 function brewArt(p) {
+  if (p.press) return aeroArt(true);
   const valve = p.pours[0].open !== undefined, size = p.id === "neo" ? 10 : 4.6, dots = [];
   for (let y = 75, row = 0; y < 110; y += size * .9, row++) for (let x = 42 + row % 2 * size / 2; x < 108; x += size) dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(size * .36).toFixed(1)}"/>`);
   const jug = "M46 138H104L115 182a8 8 0 0 1-8 9H43a8 8 0 0 1-8-9Z";
@@ -1370,7 +1445,17 @@ function brewArt(p) {
   </svg>`;
 }
 let shape;
+/* 爱乐压：倒着注水、搅匀、盖盖、翻过来、压到底、兑热水。压的那 20 秒，箭头走到「一半」正好 10 秒 */
+function paintPress(t, now, done) {
+  const art = $("art"), w = waterAt(plan, t), act = now?.act, move = (q, v) => { const x = art.querySelector(q); if (x.style.transform !== v) x.style.transform = v; }, turned = t >= plan.pours[2].start;
+  move(".a-wet", `scaleY(${turned ? 1 : (w.full * .93).toFixed(3)})`); move(".a-push", `translateY(${(64 * w.pushed).toFixed(1)}px)`); move(".a-cup", `scaleY(${done ? .78 : (.47 * w.pushed).toFixed(3)})`);
+  art.querySelector(".falling").setAttribute("d", `M75 12V${(137 - Math.max(24, 75 * w.full)).toFixed(1)}`);
+  const lid = plan.pours[2].start - 4;
+  const next = ["art", w.pouring ? "pouring" : "", act && act !== "pour" ? "mixed" : "", act === "stir" && t < lid ? "stirring" : "", t >= lid ? "capped" : "", turned ? "turned" : "", act === "press" && !done ? "pressing" : "", done ? "over" : ""].filter(Boolean).join(" ");
+  if (next !== shape) art.className = shape = next;
+}
 function paintArt(t, now, done) {
+  if (plan.press) return paintPress(t, now, done);
   const art = $("art"), w = waterAt(plan, t), put = (q, k, v) => art.querySelector(q)?.setAttribute(k, v), deep = 30 * Math.min(1, (w.pool / (plan.coffee * 11)) ** .6), high = 46 * w.cup / plan.water;
   put(".soaked", "height", (38 * w.bed).toFixed(1));
   put(".lake", "y", (72 - deep).toFixed(1)); put(".lake", "height", deep.toFixed(1));
@@ -1380,13 +1465,14 @@ function paintArt(t, now, done) {
   if (next !== shape) { art.className = shape = next; const word = art.querySelector(".tap-word"); if (word) word.textContent = shut ? "关着" : "开着"; }
 }
 function strip(box, p, live) {
-  const many = p.pours.length > 7, wide = x => many ? 1 : x.end - x.start, valve = p.pours.some(x => x.valve);
+  const many = p.pours.length > 7, wide = x => many || p.press ? 1 : x.end - x.start, valve = p.pours.some(x => x.valve);
   const why = p.why || [["前四成定酸甜", 90, 1], ["后六成定浓淡", 120, 0]];
-  const cell = x => x.amount ? `<b>${x.amount}</b><small>${many ? "" : "到"}${x.target}</small>` : "<b>开阀</b><small>放完</small>";
+  const acts = {pour: [`${p.water} 克`, "慢慢注"], stir: ["搅匀", "盖滤盖"], flip: ["翻过来", "等 40 秒"], press: ["往下压", "压 20 秒"]};
+  const cell = x => x.act ? `<b>${acts[x.act][0]}</b><small>${acts[x.act][1]}</small>` : x.amount ? `<b>${x.amount}</b><small>${many ? "" : "到"}${x.target}</small>` : "<b>开阀</b><small>放完</small>";
   box.innerHTML = `${live && !valve ? "" : `<div class="why">${why.map(([text, flex, a]) => `<span class="${a ? "a" : ""}" style="flex:${flex}">${text}</span>`).join("")}</div>`}
     <div class="cells ${many ? "tight" : ""}">${p.pours.map(x => `<div class="cell ${x.warm ?? (p.id === "46" && x.number < 3) ? "a" : ""}" style="flex:${wide(x)}">${cell(x)}<i></i></div>`).join("")}</div>
     <div class="times">${p.pours.map(x => `<span style="flex:${wide(x)}">${clock(x.start)}</span>`).join("")}</div>
-    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span></p><p class="key">${heatLine(p, state.roast)}</p>${p.id === "neo" && p.coffee < 20 ? '<p class="key">粕谷哲建议用 20 克粉，再少水流不好控制。</p>' : ""}`}`;
+    ${live ? "" : `<p class="key">${p.press ? `<span>每一步从几分几秒开始</span><span>${clock(p.finish)} 压完</span>` : `<span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span>`}</p><p class="key">${heatLine(p, state.roast)}</p>${p.id === "neo" && p.coffee < 20 ? '<p class="key">粕谷哲建议用 20 克粉，再少水流不好控制。</p>' : ""}${p.press ? '<p class="key">兑多少看口味。他用浅烘豆，30 克粉兑约 60 克。</p>' : ""}`}`;
 }
 const draft = () => { const v = parseCoffee(state.coffee), [low, high] = recipeOf(state.recipe).range; return v && v >= low && v <= high ? planFor(state.recipe, Math.round(v * 2) / 2, state) : null; };
 
@@ -1395,10 +1481,10 @@ function save() { try { const {recipe, coffee, taste, strength, roast, muted} = 
 let warm;
 function paintHome() {
   const p = draft(), r = recipeOf(state.recipe);
-  $("total").textContent = p ? `共注水 ${p.water} 克` + (p.ice ? `，冰 ${p.ice} 克` : "") : `请输入 ${r.range[0]} 到 ${r.range[1]} 之间的克数`;
+  $("total").textContent = p ? p.press ? `注水 ${p.water} 克，最后兑 ${p.extra} 克热水` : `共注水 ${p.water} 克` + (p.ice ? `，冰 ${p.ice} 克` : "") : `请输入 ${r.range[0]} 到 ${r.range[1]} 之间的克数`;
   $("recipe").innerHTML = `<b>${r.name}</b><span>${r.year} 年 · ${clock(r.finish)}</span><em>换配方</em>`;
   for (const key of ["taste", "strength", "roast"]) $("row-" + key).hidden = !r.opts.includes(key);
-  $("credit").textContent = `配方按粕谷哲的${r.credit || r.name}，粉和水 1 比 ${r.ratio}`;
+  $("credit").textContent = `配方按粕谷哲的${r.credit || r.name}，粉和水 1 比 ${r.ratio}` + (r.press ? "，再兑热水" : "");
   const told = NOTES.find(n => n.explains === r.id);
   $("why").hidden = !told; if (told) $("why").href = "#note-" + told.id;
   $("guide").disabled = $("direct").disabled = !p;
@@ -1417,7 +1503,7 @@ function paintMute() {
 }
 function paintPrep() {
   const s = steps[state.step];
-  $("pic").innerHTML = `<svg viewBox="0 0 120 120">${ICONS[state.step]}</svg>`;
+  $("pic").innerHTML = `<svg viewBox="0 0 120 120">${(plan.press && PRESS_ICONS[state.step]) || ICONS[state.step]}</svg>`;
   $("title").textContent = s.title; $("detail").textContent = s.detail; $("speech").textContent = s.speech; $("speech").classList.toggle("long", s.speech.length > 90);
   $("rail").innerHTML = steps.map((x, i) => `<span class="${i < state.step ? "past" : i === state.step ? "now" : ""}">${x.name}</span>`).join("");
   $("ready").textContent = state.step < steps.length - 1 ? "做好了，下一步" : "水温到了，开始冲";
@@ -1477,20 +1563,21 @@ function beat() {
 function paintBrew(t) {
   const set = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
   const now = plan.pours.findLast(p => p.start <= t), done = state.phase === "done";
-  const left = Math.max(1, Math.ceil((now ? now.end : 0) - t));
+  const left = Math.max(1, Math.ceil((now ? now.end : 0) - t)), unit = plan.press ? "步" : "段";
   $("brew").className = !done && now && left <= 5 ? "soon" : "";
   if (done) {
-    set("where", "冲好了"); set("order", "取下滤杯"); $("order").className = ""; set("scale", `用时 ${clock(plan.finish)}，共注水 ${plan.water} 克`);
+    set("where", plan.press ? `压完了，用时 ${clock(plan.finish)}` : "冲好了"); set("order", plan.press ? `兑 ${plan.extra} 克热水` : "取下滤杯"); $("order").className = "";
+    set("scale", plan.press ? "90°C 以上，多少看口味" : `用时 ${clock(plan.finish)}，共注水 ${plan.water} 克`);
     if (!$("count").firstElementChild) $("count").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.500 5.500 5.500L20 7"/></svg>';
     $("status").hidden = true; set("next", plan.ice ? "摇到冰化开，加冰喝" : "摇一摇，趁热喝"); set("stop", "再冲一杯"); $("stop").className = "main"; maySleep();
   } else {
-    set("where", now ? `第 ${now.number} 段，共 ${plan.pours.length} 段` : "准备，拿好水壶");
-    const first = plan.pours[0];
-    const [order, scale, , status] = now ? shown(now) : [`先注 ${first.amount} 克`, readyLine(plan), "", first.deg ? `第 1 段用 ${first.deg}°C 的水` : ""];
-    set("order", order); set("scale", scale); set("status", status); $("status").hidden = !status; $("order").className = order.length > 9 ? "long" : "";
+    set("where", now ? `第 ${now.number} ${unit}，共 ${plan.pours.length} ${unit}` : "准备，拿好水壶");
+    const first = plan.pours[0], deg = plan.press ? recipeOf(plan.id).deg : first.deg;
+    const [order, scale, , status] = now ? shown(now) : [`先注 ${first.amount} 克`, readyLine(plan), "", deg ? `第 1 ${unit}用 ${deg}°C 的水` : ""];
+    set("order", order); set("scale", scale); set("status", status); $("status").hidden = !status; $("order").className = order.length > 9 || (plan.press && order.includes("，")) ? "long" : "";
     set("count", String(left)); $("count").className = left > 99 ? "three" : "";
     const next = now && plan.pours[now.number];
-    set("next", !now ? "秒后开始注水" : next ? shown(next)[2] : "秒后取下滤杯");
+    set("next", !now ? "秒后开始注水" : next ? shown(next)[2] : plan.press ? "秒后压到底，停" : "秒后取下滤杯");
   }
   paintArt(t, now, done);
   /* 水面跟着秤上的克数走，跟画里注水的快慢一样 */
@@ -1511,8 +1598,8 @@ $("opts").addEventListener("change", e => { state[e.target.name] = e.target.valu
 $("recipe").onclick = () => {
   const card = r => `<button class="card" type="button" data-id="${r.id}" aria-pressed="${r.id === state.recipe}"><span><b>${r.name}</b><small>${r.year} 年 · ${clock(r.finish)}</small></span><i>${r.about}</i></button>`;
   $("book").innerHTML = `<header><h2 id="book-name" tabindex="-1" autofocus>选配方</h2><button type="button" data-close>关闭</button></header>` +
-    [["普通滤杯", "普通滤杯，比如 V60"], ["带阀门的滤杯", "带阀门的滤杯，比如 Switch、带开关的聪明杯"]].map(([kind, name]) => `<h3>${name}</h3>${RECIPES.filter(r => r.kind === kind).map(card).join("")}`).join("") +
-    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，别的克数按比例换算。带阀门的几个，他用的是 Switch；带开关的聪明杯用法一样。</p>";
+    [["普通滤杯", "普通滤杯，比如 V60"], ["带阀门的滤杯", "带阀门的滤杯，比如 Switch、带开关的聪明杯"], ["爱乐压", "爱乐压"]].map(([kind, name]) => `<h3>${name}</h3>${RECIPES.filter(r => r.kind === kind).map(card).join("")}`).join("") +
+    "<p>都是粕谷哲公布的配方。他给的是 20 克粉的用量，爱乐压是 30 克，别的克数按比例换算。带阀门的几个，他用的是 Switch；带开关的聪明杯用法一样。</p>";
   $("book").showModal();
 };
 $("book").onclick = e => {
