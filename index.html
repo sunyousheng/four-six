@@ -310,6 +310,24 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .p-push{animation:p-push 6s linear infinite}@keyframes p-push{0%,8%{transform:none}80%,100%{transform:translateY(79px)}}
 .order.two>div{grid-template-columns:repeat(2,1fr)}.order.two>div+div i:nth-child(2){background:#6d5f55}
 #text table.when th{font-weight:700;color:var(--water);white-space:nowrap}#text table.when col:first-child{width:64px}
+.g-level{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.8;transform:translateY(12px)}.g-in{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:10;stroke-linecap:round;opacity:0}.gush-slow .g-in{stroke-width:3}
+.g-cup{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.85)}
+.gush-all .g-level{animation:g-all 12s linear infinite}.gush-all .g-in{animation:g-in 12s step-end infinite}.gush-all .g-out{animation:g-out 12s step-end infinite}.g-cup{animation:g-cup 12s linear infinite}
+.gush-fast .g-level{animation:g-fast 7s linear -1s infinite}.gush-fast .g-in{animation:g-in 7s step-end -1s infinite}.gush-fast .g-out{animation:g-out 7s step-end -1s infinite}
+.gush-slow .g-level{animation:g-slow 7s linear -1s infinite}.gush-slow .g-in{animation:g-long 7s step-end -1s infinite}.gush-slow .g-out{animation:g-out 7s step-end -1s infinite}
+@keyframes g-all{0%{transform:translateY(48px)}12.5%{transform:translateY(3px)}40%{transform:translateY(24px)}66%,100%{transform:translateY(48px)}}
+@keyframes g-fast{0%{transform:translateY(48px)}12.5%{transform:translateY(3px)}45%{transform:translateY(25px)}74%,100%{transform:translateY(48px)}}
+@keyframes g-slow{0%{transform:translateY(48px)}12%,62%{transform:translateY(39px)}74%,100%{transform:translateY(48px)}}
+@keyframes g-in{0%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes g-long{0%{opacity:1}62%,100%{opacity:0}}
+@keyframes g-out{0%{opacity:0}4%{opacity:1}75%,100%{opacity:0}}
+@keyframes g-cup{0%,4%{transform:scaleY(0)}75%,99.9%{transform:scaleY(.85)}100%{transform:scaleY(0)}}
+.a-steps.three>div{grid-template-columns:repeat(3,1fr)}.a-steps.three>div+div{animation:one-now 12s step-end infinite}
+@keyframes one-now{0%{clip-path:inset(0 66.6% 0 0)}12.5%{clip-path:inset(0 33.3% 0 33.3%)}75%,100%{clip-path:inset(0 0 0 66.6%)}}
+.gauge{position:relative;margin:14px 0 6px}.gauge>div{display:flex;border-radius:12px;overflow:hidden}
+.gauge i{font-style:normal;font-size:14px;font-weight:700;line-height:1;padding:15px 0;height:44px;text-align:center;white-space:nowrap;background:#bd4f28;color:#fff}.gauge i:empty{background:light-dark(#e6ecee,#26343a)}.gauge .ok{background:var(--water);color:var(--on);font-size:17px;padding-top:13px}
+.gauge u{position:absolute;top:-5px;height:54px;left:50%;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink);--to:50%;animation:stopat 6s linear -2.5s infinite}
+.gauge p{position:relative;height:22px;margin:5px 0 0}.gauge span{position:absolute;transform:translateX(-50%);font-size:13px;line-height:22px;color:var(--soft);white-space:nowrap}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -338,7 +356,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.a-steps>div,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -855,6 +873,33 @@ RAW.aero = `这套爱乐压（AeroPress）冠军配方源自粕谷哲在 2015 �
 * 听到“噗嗤”排气声后立即停止，并将推杆微微向上回拉以防滴漏。
 5. 旁路兑水（Bypass）
 * 向萃取出的浓缩咖啡液中加入 90℃ 以上的热水稀释即可享用（演示中针对浅烘豆兑入了约 60g 热水，总出杯量约 180g，实际加水量可根据豆子与个人口味调整）。`;
+RAW.one = `这种被称为**“一投式”（One-Pour Method）、在海外也常被戏称为“树懒冲煮法”（Lazy Method）**的手冲方案，是粕谷哲在烘焙所工作时意外发现的极简冲煮配方。
+
+一、 核心内容
+* 极简无门槛的“懒人”配方：整套冲煮流程没有独立的闷蒸步骤，也不需要复杂的分段注水或控流技巧，只需将咖啡粉放入滤杯、一次性倒完热水即可完成。日本冲煮大赛冠军畠山（Hatakeyama）在预赛中也曾使用过这种冲煮方式。
+* 干净明亮的风味表现：尽管操作极其简单、几乎不会失败，成品依然能展现出丰富的风味层次、甜感与干净明亮的后味，且没有杂味。
+* 唯一的缺点：为了保证单次快速注水下的浓度与萃取效果，粉水比采用了较高的 25g 粉对 300g 水（相当于平时约 2 杯的用粉量），比经典 4:6 法（20g 粉对 300g 水）每次多消耗约 5g 咖啡豆。
+
+二、 技术原理
+1. 与 4:6 法的底层逻辑相通
+* 粕谷哲指出，一投式与 4:6 法在本质上做的是同一件事。4:6 法使用粗研磨，因此需要分成 5 次注水并拉长萃取时间；而一投式则将研磨度改细（中细研磨），从而只需 1 次注水就能完成同等充分的萃取。
+2. 靠“瞬间抬高水位”在萃取中完成闷蒸
+* 一投式省去了专门的闷蒸环节，其核心机制在于短时间内一口气注入全部热水。如果注水过慢，热水会边倒边从底部漏出；只有快速注水瞬间抬高滤杯内的水位，咖啡粉才会在之后自然下降的水柱中同步完成闷蒸与萃取。
+3. 以总滴滤时间反向校准研磨度
+* 整杯咖啡的风味浓度高度依赖滴滤时间，理想完成时间为 1 分 30 秒（1 分 15 秒～1 分 45 秒）。若超过 2 分钟仍未滴完说明研磨过细，不到 1 分钟就流完则说明研磨过粗。其中，1 分半左右完成口感会略微偏浓，1 分 15 秒左右则偏向适中。
+4. 滤杯差异与 Hario 无限（Mugen）滤杯的适配
+* 该手法原本基于普通的 V60 滤杯设计。而 Hario 推出的专用滤杯**“无限”（Mugen / インフィニティ）**几乎没有导流肋骨，能让滤纸紧贴杯壁，大幅减缓水流下渗速度，使水位自然停留在上方，从而在滴滤过程中更充分地完成闷蒸。
+* 若在无限滤杯上直接沿用与 V60 相同的研磨度与粉量，总耗时容易接近 2 分钟，导致风味清晰度略微下降；因此使用无限滤杯时建议将研磨度适当调粗（或减少粉量），同样以 1 分半前后滴完为目标。
+
+三、 详细操作步骤（标准 V60 版）
+1. 称粉与研磨
+* 称取 25g 咖啡豆，采用中细研磨（以 EK43 磨豆机为例大约在 4 号刻度左右，粗细度可参考制作冰咖啡时的研磨度）。
+2. 一次性快速注水（15 秒内）
+* 将咖啡粉倒入滤杯，准备 300g 热水（粉水比 1:12）。
+* 无需闷蒸，启动计时器后在 15 秒以内将 300g 热水一口气全部注入滤杯，迅速抬高水位。
+3. 静待滴滤完成
+* 倒完水后不再进行任何额外操作，让咖啡液自然滴落。
+* 观察总耗时是否落在 1 分 15 秒～1 分 45 秒之间（约 1 分半最佳）。若使用无限滤杯且发现流速过慢，可在大约 2 分钟时直接移开滤杯结束萃取。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -970,9 +1015,47 @@ const pressArt = () => `<svg class="press" viewBox="0 0 200 150" aria-hidden="tr
     <path d="M118 40.500H130M118 80H130M118 119.500H130" stroke="var(--soft)" stroke-width="2"/>
     <g fill="var(--ink)" font-size="15" font-weight="700"><text x="136" y="46">开始压</text><text x="136" y="85">10 秒</text><text x="136" y="125">20 秒</text></g>
   </svg>`;
+/* 一次倒完的滤杯剖面，水位上下走。all 是整杯快放（1 秒当 10 秒，带壶），fast、slow 是快倒和慢倒 */
+function gushArt(kind) {
+  const id = "gush" + ++cones, all = kind === "all", grit = [], jug = "M34 118H86L94 156a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
+  for (let y = 69, row = 0; y < 106; y += 5, row++) for (let x = 30 + row % 2 * 2.8; x < 92; x += 5.6) grit.push(`<circle cx="${x.toFixed(1)}" cy="${y}" r="2.400"/>`);
+  return `<svg class="gush-${kind}" viewBox="0 0 120 ${all ? 170 : 142}" aria-hidden="true">
+    <clipPath id="${id}"><path d="M9 19H111L88 66H32Z"/></clipPath><clipPath id="${id}b"><path d="M32 66H88L70 104H50Z"/></clipPath><clipPath id="${id}j"><path d="${jug}"/></clipPath>
+    <path d="M5 14H115L73 108H47Z" fill="var(--paper)"/><g clip-path="url(#${id}b)"><path d="M20 60H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    <g clip-path="url(#${id})"><path class="g-level" d="M0 19H120V67H0Z"/></g><path class="g-in" d="M60 -4V62"/>
+    <g class="g-out">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 108c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>
+    ${all ? `<g clip-path="url(#${id}j)"><path class="g-cup" d="M20 118H100V164H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>` : ""}
+  </svg>`;
+}
+const oneSteps = [["0:00", "一口气倒完"], ["0:15", "别再动它"], ["1:30", "滴完"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const oneShow = () => `<div class="show">${gushArt("all")}<div class="a-steps three"><div>${oneSteps}</div><div aria-hidden="true">${oneSteps}</div></div></div>`;
+const gushPair = () => `<div class="pair"><div>${gushArt("slow")}<p>慢慢倒<small>边倒边漏，水位上不来</small></p></div><div>${gushArt("fast")}<p>一口气倒<small>水位一下抬高，粉都泡着</small></p></div></div>`;
+const samePair = () => `<div class="pair"><div>${grindArt(10, "mid")}<p>四六法<small>磨得粗，注 5 次，3 分半</small></p></div><div>${grindArt(4.8, "mid")}<p>一投式<small>磨得细一些，注 1 次，1 分半</small></p></div></div>`;
+/* 从 45 秒到 2 分 15 秒的一条尺子，看滴完的时间落在哪一段 */
+const timeGauge = () => `<div class="gauge" aria-hidden="true"><div><i style="flex:15">磨粗了</i><i style="flex:15"></i><i class="ok" style="flex:30">正好</i><i style="flex:15"></i><i style="flex:15">磨细了</i></div><u></u><p>${[["1 分", 16.7], ["1:15", 33.3], ["1:45", 66.7], ["2 分", 83.3]].map(([t, x]) => `<span style="left:${x}%">${t}</span>`).join("")}</p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "one", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "一投式：水一口气倒完", art: gushPair,
+    brief: "25 克粉，300 克水 15 秒倒完，不闷蒸、不分段，1 分半滴完。",
+    html: () => `<p class="lead">300 克水一口气倒完，不闷蒸、不分段，等它自己滴完，1 分半就好。步骤最少，也不容易冲坏。</p>
+      ${oneShow()}
+      <p class="small">国外也叫它懒人冲法，是粕谷哲在烘焙所干活时碰巧发现的。小程序里还没有一投式的配方，冲的时候自己看秒表。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>25 克，磨到中细，跟做冰咖啡差不多，EK43 大约 4 号</li><li><b>水：</b>300 克，15 秒以内全倒进去</li><li><b>倒完：</b>什么都别做，等它滴完</li><li><b>水温：</b>他这段没说</li></ul>
+      <h2>为什么要倒得快</h2>
+      ${gushPair()}
+      <p>水位一下抬高，粉全泡在水里，往下滴的时候就把闷蒸也做了，所以不用单独闷蒸。平时闷蒸是为了什么，见<a href="#note-bloom">闷蒸：水量和水温</a>。</p>
+      <h2>跟四六法是一回事</h2>
+      ${samePair()}
+      <p>粉粗，味道出得慢，要多注几次、多等一会儿。粉磨细了，注一次就够。</p>
+      <h2>看时间，调研磨</h2>
+      ${timeGauge()}
+      <p>不到 1 分钟就流完，是磨粗了；过了 2 分钟还没滴完，是磨细了。1 分 15 秒左右浓淡适中，1 分半会稍浓一点。</p>
+      <h2>用「无限」滤杯的话</h2>
+      <p>上面说的是普通的 V60。Hario 的「无限」（Mugen）里面几乎没有棱，滤纸贴着杯壁，水下得慢。粉要磨粗一点，或者少放一点，还是照 1 分半滴完。到 2 分钟还没滴完，直接把滤杯拿开。</p>
+      <h2>好处和短处</h2>
+      <ul><li><b>好处：</b>层次和甜味都有，干净，没有杂味。</li><li><b>短处：</b>费粉，同样 300 克水，比四六法多用 5 克。</li></ul>`},
   {id: "aero", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", art: cleanPair,
     brief: "30 克粉磨到极粗，82°C 的水泡到 1 分 10 秒，20 秒压完，再兑热水。",
     html: () => `<p class="lead">粉多、磨得极粗、水不烫、时间短。四样都是故意让味道少出一点，只要最先出来的干净味道。</p>
