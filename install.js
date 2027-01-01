@@ -24,6 +24,19 @@
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; if (saved) guide(); });
   addEventListener("appinstalled", () => tell("已放到手机桌面，以后点图标就开，没网也行。"));
 
+  /* 自动换新版：打开时、从后台回来时都查一次（刚回来网可能还没连上，没查成过 4 秒再查一次）。
+     新版存好后，人在首页或看笔记、没在填东西，就换上；正在冲煮就等回到首页 */
+  const keepFresh = reg => {
+    const check = again => { reg.update().catch(() => { if (again) setTimeout(check, 4000, false); }); };
+    const idle = () => document.getElementById("app").classList.contains("home") && !document.querySelector("dialog[open]") && !document.hidden
+      && !document.activeElement?.matches("input:not([type=radio]),textarea") && !document.getElementById("find").value;
+    let stale = false, had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { stale = had; had = true; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(true); });
+    setInterval(() => { if (!idle()) return; if (stale) { stale = false; location.reload(); } else reg.waiting?.postMessage("swap"); }, 500);
+    check(true);
+  };
+
   let saved = false;
   (async () => {
     if (!("serviceWorker" in navigator)) return tell("这个浏览器存不下离线版，请复制网址，用手机自带的浏览器打开。");
@@ -37,7 +50,7 @@
         sw.addEventListener("statechange", look); look();
       });
       saved = true;
-      reg.update().catch(() => {});   /* 连着网就顺便看有没有新版，下次打开换上；没网就算了 */
+      keepFresh(reg);
       try { navigator.storage?.persist?.(); } catch {}
       guide();
     } catch { if (!navigator.serviceWorker.controller) tell("没存成。请连着网，再打开一次这个页面。"); else { saved = true; guide(); } }
