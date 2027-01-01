@@ -93,7 +93,8 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .main.sure{background:var(--warm);color:var(--on);box-shadow:none}
 .side{display:flex;justify-content:space-between}
 .side button{height:46px;padding:0 10px;color:var(--water);font-weight:600}
-.side button:only-child{margin:0 auto}
+.side button:only-child,.side button:has(+[hidden]){margin:0 auto}
+.side a{height:46px;padding:0 10px;display:grid;place-items:center;color:var(--water);font-weight:600;text-decoration:none}
 .side button:disabled{opacity:.35}
 .tip{text-wrap:balance;font-size:14px;color:var(--soft);text-align:center;padding-bottom:10px}
 
@@ -119,9 +120,10 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #order.long{font-size:min(38px,9.6vw)}
 #scale{font-size:23px;font-weight:700;color:var(--water)}
 #status{font-size:17px;font-weight:600;margin-top:4px}
-#count{font-size:min(168px,24vh);line-height:1;font-weight:700;color:var(--water);margin:auto 0 0;font-variant-numeric:tabular-nums}
+#count{font-size:min(132px,21vh,34vw);min-width:1.26em;line-height:1;font-weight:700;color:var(--water);font-variant-numeric:tabular-nums}
+#count.three{font-size:min(86px,15vh,22vw);min-width:1.92em}
 #count svg{width:.75em;height:.75em}
-#next{font-size:17px;font-weight:600;margin-bottom:auto;text-wrap:balance}
+#next{font-size:17px;font-weight:600;padding-top:10px;margin-bottom:auto;text-wrap:balance}
 .soon #count,.soon #next{color:var(--warm)}
 #said{min-height:50px;font-size:16px;line-height:1.5;padding-top:10px;text-wrap:balance}
 #brew .strip{text-align:left;padding-top:8px}
@@ -129,6 +131,39 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #brew .cell.now{box-shadow:inset 0 0 0 2px var(--water)}#brew .cell.a.now{box-shadow:inset 0 0 0 2px var(--warm)}
 #brew .quiet{background:light-dark(#ffffffb0,#10181b90);box-shadow:inset 0 0 0 2px light-dark(#a9c4cd,#3f5a64)}
 #brew .cell.done b{opacity:.45}
+
+/* 冲煮时的滤杯 */
+#mid{display:flex;align-items:center;justify-content:center;gap:10px;margin:auto 0 0}
+#art svg{display:block;height:clamp(110px,50vh - 168px,194px);width:auto;overflow:visible}
+.falling,.beat{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-linecap:round}
+.spout{fill:none;stroke:var(--soft);stroke-width:8;stroke-linecap:round}
+.kettle{opacity:0}.pouring .kettle{opacity:1}
+.pouring .falling,.pouring .spout{animation:circle 2.4s ease-in-out infinite;--w:17px}.edge .falling,.edge .spout{--w:25px}
+.falling{opacity:0}.pouring .falling{opacity:1}
+.lake{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.75}.brewed,.bead{fill:var(--bean)}
+.thread{fill:none;stroke:var(--bean);stroke-width:3.5;opacity:0;transition:opacity .3s}.run .thread{opacity:1}
+.bead{opacity:0}.slow .bead{animation:bead 1.8s ease-in calc(var(--n)*-.6s) infinite}.quick .bead{animation:bead .9s ease-in calc(var(--n)*-.3s) infinite}
+.puff{fill:var(--crema);opacity:0;transform-box:fill-box;transform-origin:center}.blooming .puff{animation:puff 2.2s ease-out calc(var(--n)*-.7s) infinite}
+.ice rect{fill:light-dark(#e9f8fd,#cfeaf3);stroke:light-dark(#8fc6d8,#6fa9bb);stroke-width:1.5;opacity:.85}
+.tap circle{fill:var(--water)}.tap path{stroke:var(--on);stroke-width:4;stroke-linecap:round;transform:rotate(90deg);transform-origin:75px 121px}
+.shut .tap circle{fill:var(--warm)}.shut .tap path{transform:none}
+.tap-word{font-size:15px;font-weight:700;fill:var(--water)}.shut .tap-word{fill:var(--warm)}
+.cone{transition:transform .8s,opacity .8s}.over .cone{transform:translateY(-16px);opacity:.25}
+@keyframes circle{0%,100%{transform:translateX(calc(var(--w)*-1))}50%{transform:translateX(var(--w))}}
+@keyframes bead{0%{transform:none;opacity:0}20%{opacity:1}85%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes puff{0%{transform:scale(.2);opacity:0}45%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}
+/* 准备六步的图 */
+#pic .f0,#pic .f1,#pic .f2,#pic .f3,#pic .f4,#pic .f5{transform-box:fill-box}
+#pic .f0{transform-origin:bottom;animation:flame .5s ease-in-out infinite alternate}
+#pic .f1{animation:drop-in 2.6s ease-out infinite}#pic .f2,#pic .f4{animation:sift 1.3s linear infinite}#pic .f3{animation:sift 1.6s linear infinite}
+#pic .crank{transform-origin:60px 16px;animation:crank 1.1s ease-in-out infinite alternate}
+#pic .f5{animation:rise 3.2s ease-out infinite}
+@keyframes flame{from{transform:scaleY(.75)}to{transform:scaleY(1.08)}}
+@keyframes drop-in{0%{transform:translateY(-16px);opacity:0}30%,88%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes sift{0%{transform:translateY(-7px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes crank{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+@keyframes rise{0%{clip-path:inset(62% 0 0 0)}65%,100%{clip-path:inset(0)}}
+@media(max-height:520px){#art{display:none}}
 
 /* 笔记页签 */
 #tabs{display:none;flex:1;margin-left:-12px}
@@ -164,7 +199,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
 .pair svg{display:block;width:100%;max-width:180px;height:auto;margin:0 auto}
 .pair p{font-weight:700;font-size:17px;line-height:1.3}
-.pair p small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.pair p small{display:block;font-size:14px;font-weight:400;color:var(--soft);text-wrap:balance}
 .stream{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:5;stroke-linecap:round;stroke-dasharray:480;animation:pour 4.5s linear -2.2s infinite}
 .jet{fill:light-dark(#2fa9cb,#7fdcf3)}
 .ring{fill:none;stroke:light-dark(#7fd0e6,#a9e9f8);stroke-width:2.5;animation:ring 1.5s ease-out infinite;transform-origin:80px 74px}
@@ -201,6 +236,22 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes soakslow{0%,5%{transform:scaleY(0);opacity:1}85%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @keyframes swell{0%,15%{transform:scaleY(0)}40%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 @keyframes bub{0%,38%{transform:scale(.2);opacity:0}48%{transform:scale(1);opacity:1}58%{transform:scale(1.5);opacity:0}62%{transform:scale(.2);opacity:0}72%{transform:scale(1);opacity:1}82%,100%{transform:scale(1.5);opacity:0}}
+#text .show{text-align:center;margin:16px 0 14px}
+.show svg{display:block;height:210px;margin:0 auto}
+.show p{font-weight:700;font-size:17px;line-height:1.3}.show small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+/* 一圈 14 秒，1 秒当 15 秒：第 0、2、3……10 秒各注一次 */
+.beats{animation:beats 14s step-end infinite}.beat{stroke-dasharray:100;animation:beat 1s linear infinite}.beat.out{stroke:var(--bean);stroke-dasharray:52;animation:beatout 1s linear infinite}
+.cupful{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;animation:cupful 14s linear infinite}
+.dots{position:relative;width:200px;height:12px;margin:8px auto 10px}
+.dots i{position:absolute;inset:0;background:radial-gradient(circle,var(--line) 5.5px,#0000 6px) 0 0/20px 12px}
+.dots i+i{background-image:radial-gradient(circle,var(--water) 5.5px,#0000 6px);animation:dots 14s infinite}
+@keyframes beats{0%{opacity:1}7.143%{opacity:0}14.286%{opacity:1}78.572%,100%{opacity:0}}
+@keyframes beat{0%{stroke-dashoffset:100}25%,40%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:-100}}
+@keyframes beatout{0%,35%{stroke-dashoffset:52}55%,70%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:-52}}
+@keyframes cupful{0%{transform:scaleY(0)}7.143%,14.286%{transform:scaleY(.07)}78.572%,96%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
+@keyframes dots{0%{clip-path:inset(0 90% 0 0);animation-timing-function:step-end}14.286%{clip-path:inset(0 80% 0 0);animation-timing-function:steps(8)}71.429%,100%{clip-path:inset(0)}}
+.seep{fill:light-dark(#2fa9cb,#7fdcf3);animation:seep 1.2s linear infinite}.seep.slow{animation-duration:4.2s}
+@keyframes seep{0%{transform:none;opacity:0}12%,85%{opacity:1}100%{transform:translateY(88px);opacity:0}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -229,7 +280,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub{animation:none!important}.drop{opacity:1}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful{transform:scaleY(.82)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -254,7 +305,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
     <p class="wrap key" id="credit" hidden></p>
     <div class="wrap acts">
       <button class="main" id="guide" type="button">咖啡师带我冲</button>
-      <div class="side"><button id="direct" type="button">都准备好了，直接冲</button></div>
+      <div class="side"><button id="direct" type="button">都准备好了，直接冲</button><a id="why">看讲解</a></div>
     </div>
   </section>
 
@@ -307,7 +358,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
       <h1 id="order"></h1>
       <p id="scale"></p>
       <p id="status" hidden></p>
-      <div id="count"></div>
+      <div id="mid"><div id="art" aria-hidden="true"></div><div id="count"></div></div>
       <p id="next"></p>
       <p id="said" aria-live="polite"></p>
       <div class="strip" id="live"></div>
@@ -571,6 +622,22 @@ function readyLine(plan) {
   if (!valved(r)) return "滤杯放好，电子秤归零";
   return `阀门${shut ? "关上" : "打开"}，电子秤归零`;
 }
+/* 冲煮画面上那个滤杯：水走到哪了，按秒估算，只画示意，不报数。一秒注 6 克左右；粉先吸饱两倍重的水；
+   阀门开着就往下漏，积得越多漏得越快，十次注水磨得粗，漏得快一倍多。每次都从头算，跳着走、黑屏回来都对得上 */
+const pourSecs = p => Math.min(30, Math.max(5, Math.min(p.amount / 6, p.end - p.start - 5)));
+function waterAt(plan, t) {
+  const full = plan.coffee * 2, lag = plan.id === "neo" ? 4 : 9, d = .25;
+  let i = -1, bed = 0, pool = 0, cup = 0, flow = 0;
+  for (let s = 0; s < t; s += d) {
+    while (plan.pours[i + 1]?.start <= s) i++;
+    const p = plan.pours[i], add = p.amount && s < p.start + pourSecs(p) ? p.amount / pourSecs(p) * d : 0, drink = Math.min(add * .85, full - bed);
+    bed += drink; pool += add - drink;
+    const out = p.open === false ? 0 : pool * d / lag;
+    pool -= out; cup += out; flow = out / d;
+  }
+  const p = plan.pours.findLast(x => x.start <= t);
+  return {bed: bed / full, pool, cup, flow: p?.open === false ? 0 : flow, pouring: !!p?.amount && t >= 0 && t < p.start + pourSecs(p)};
+}
 /*新配方结束*/
 </script>
 <script>
@@ -612,6 +679,27 @@ RAW.bloom = `这段由世界冲煮大赛冠军粕谷哲（Tetsu Kasuya）主讲�
 3. 按烘焙度调整水温（核心细节）
 * 深烘豆（低温闷蒸，约 85℃）：深烘豆质地干燥疏松，水分渗透极快。若用 95℃ 等过高水温，水流会瞬间浸透并带出过多涩味等负面物质，因此建议用 85℃ 左右的较低水温进行闷蒸。
 * 浅烘豆（高温闷蒸，90℃ 以上）：浅烘豆组织较硬、渗透慢且成分难溶出。由于萃取顺序是先出酸味、后出甜味，若水温过低导致闷蒸不充分，后续甜味出不来，咖啡就会发酸。因此浅烘豆需使用 90℃ 以上的热水配合 2～2.5 倍水量进行充分闷蒸。`;
+RAW.ten = `这项被粕谷哲称为夺冠十周年里程碑的最新式冲煮方案（内部暂称 Multi-Pour Recipe 或 Neo Brew），打破了近年来追求极细研磨与快速萃取的行业潮流，转而采用**“极粗研磨 + 长时间萃取 + 十段式注水”**的组合。
+
+核心内容
+* 逆向风味哲学（做加法而非做减法）：近年来世界冲煮大赛流行“2～3段注水、细研磨、1.5～2分钟内完成”的快冲法，虽然能有效规避杂味，但同时也牺牲了咖啡的正面风味。粕谷哲认为好咖啡不能只靠“没有负面风味”，更需要通过时间来充分释放复杂成分与正面风味。
+* 核心平衡逻辑：为了在延长萃取时间（约 3分30秒）的同时避免过度萃取产生杂味，必须将研磨度大幅调粗。再配合高水温与高频分段注水，在极粗研磨下依然能达到接近 1.3% 的理想浓度（TDS）。
+* 口感与风味特征：水流反复穿透粉层 10 次，能显著增强咖啡的醇厚度（Body）、黏稠感与甜感，冷却后甚至会呈现类似“果冻”般的质感。由于甜感非常突出，酸质的锐利度会有所减弱，因此尤其适合本身风味丰富、但醇厚度通常偏轻的浅烘豆。
+
+主要技术手法
+1. 粉水比与推荐粉量（1:15）
+* 标准粉水比为 1:15，推荐以 20g 咖啡粉搭配 300g 热水。不建议使用 15g 粉，因为分成 10 段后每次仅注水 22.5g，不仅难以计数，水流也极难控制。
+2. 极粗研磨度
+* 使用 Comandante C40 磨豆机时，刻度设定在罕见的 40～45 格（clicks），颗粒粗到几乎像是“磨豆机快散架”的程度。
+3. 高水温萃取（95～96℃）
+* 由于研磨极粗，必须使用 95～96℃ 的高温热水来确保足够的萃取效率；这一高温设定也使其不太适合深烘豆，而更契合浅烘豆。
+4. 十段式高频注水（核心手法）
+* 分段与水量：将 300g 水均分为 10 次，每次仅注水 30g。
+* 时间节奏：首次注水 30g 进行闷蒸，等待 30 秒；之后每隔 15 秒注水 30g，直至 2 分 30 秒完成第 10 次注水（总计 300g），约 3 分 30 秒结束滴滤。
+* 控水原则：每次注水都不要让水在滤杯中积聚，而是让水流直接穿透粉层流下。
+5. 滤杯选择与微调技巧
+* 该手法在 V60 与 Hario Neo 滤杯上均适用（尚未测试平底滤杯）。由于每次 30g 的极少水量很难均匀淋湿 20g 咖啡粉，而 Neo 滤杯的导流肋骨能自然将少量水流均匀分散，因此与这套手法尤为契合。
+* 若觉得浓度偏低，可适当调细研磨刻度，或在冲煮中轻柔晃动分享壶来促进萃取；即便减少至 7～8 次注水，也能明显感受到口感的提升。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -644,9 +732,49 @@ function coneArt({dry = "--dry", wet = "--bean", part, pool, pace = ""}) {
 }
 const bloomTrio = () => `<div class="pair trio"><div>${coneArt({part: true})}<p>太少<small>有干粉，味道模糊</small></p></div><div>${coneArt({})}<p>2～2.5 倍<small>全湿透，味道均衡</small></p></div><div>${coneArt({pool: true})}<p>太多<small>酸味明显</small></p></div></div>`;
 const bloomHeat = () => `<div class="pair"><div>${coneArt({dry: "--dark-dry", wet: "--dark-wet", pace: "fast"})}<p>深烘，85°C 左右<small>粉又干又松，水渗得快</small></p></div><div>${coneArt({dry: "--light-dry", wet: "--light-wet", pace: "slow"})}<p>浅烘，90°C 以上<small>粉硬，水渗得慢</small></p></div></div>`;
+/* 十次注水的快放：1 秒当 15 秒，第一次后面空一拍，十个点跟着亮 */
+function tenArt() {
+  const grit = [];
+  for (let y = 53, row = 0; y < 106; y += 11.5, row++) for (let x = 22 + row % 2 * 6.5; x < 100; x += 13) grit.push(`<circle cx="${x}" cy="${y}" r="5.600"/>`);
+  return `<svg viewBox="0 0 120 170" aria-hidden="true">
+    <clipPath id="ten${++cones}"><path d="M34 118H86L94 156a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z"/></clipPath>
+    <path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><clipPath id="bed${cones}"><path d="M22 46H98L70 104H50Z"/></clipPath><g clip-path="url(#bed${cones})"><path d="M20 44H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    <g class="beats"><path class="beat" d="M60 0V100"/><path class="beat out" d="M60 108V160"/></g>
+    <g clip-path="url(#ten${cones})"><path class="cupful" d="M20 118H100V164H20Z"/></g><path d="M34 118H86L94 156a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z" fill="none" stroke="var(--soft)" stroke-width="2"/>
+  </svg>`;
+}
+const tenShow = () => `<div class="show">${tenArt()}<div class="dots" aria-hidden="true"><i></i><i></i></div><p>每次 30 克，一共十次<small>水直接穿过去，不在滤杯里积着</small></p></div>`;
+/* 粉多粗、注几次：细粉一层压一层，粗粉中间全是空，水从缝里走 */
+function grindArt(coarse) {
+  const id = "grit" + ++cones, step = coarse ? 13 : 4.6, dots = [];
+  for (let y = 50, row = 0; y < 106; y += step * .88, row++) for (let x = 22 + row % 2 * step / 2; x < 100; x += step) dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(step * .43).toFixed(1)}"/>`);
+  return `<svg viewBox="0 0 120 130" aria-hidden="true">
+    <clipPath id="${id}"><path d="M22 46H98L70 104H50Z"/></clipPath><path d="M7 16H113L73 108H47Z" fill="var(--paper)"/>
+    <g clip-path="url(#${id})"><path d="M20 44H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)">${dots.join("")}</g></g>
+    ${(coarse ? [48, 60, 72] : [60]).map((x, i) => `<path class="seep ${coarse ? "" : "slow"}" style="animation-delay:${-i * .4}s" d="M${x} 26c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z"/>`).join("")}
+  </svg>`;
+}
+const grindPair = () => `<div class="pair"><div>${grindArt(false)}<p>流行的快冲法<small>磨得细，注 2～3 次，1 分半到 2 分钟</small></p></div><div>${grindArt(true)}<p>十次注水<small>磨到最粗，注 10 次，3 分半</small></p></div></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "ten", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "十次注水：为什么磨最粗、注十次", recipe: "neo", explains: "neo", art: grindPair,
+    brief: "粉磨到最粗，水烧到 95～96°C，每次只注 30 克。又甜又厚，适合浅烘。",
+    html: () => `<p class="lead">磨得最粗，就不容易冲出杂味，可以慢慢冲三分半，把好味道都放出来。每次只注 30 克，水从粉里穿过十次，又甜又厚。</p>
+      ${tenShow()}
+      <h2>时间表</h2>
+      <table><colgroup><col><col><col style="width:5.2em"></colgroup><thead><tr><th scope="col">什么时候</th><th scope="col">做什么</th><th scope="col">秤上</th></tr></thead><tbody>
+        <tr><td>0:00</td><td>注 30 克，等 30 秒</td><td>30 克</td></tr><tr><td>0:30 起</td><td>每 15 秒注 30 克</td><td>加 30 克</td></tr><tr><td>2:30</td><td>第十次，注完</td><td>300 克</td></tr><tr><td>3:30</td><td>滴完，取滤杯</td><td></td></tr></tbody></table>
+      <p class="small">按 20 克粉、300 克水算。小程序里的「十次注水」就是照这个报时的。</p>
+      <h2>跟流行的冲法反着来</h2>
+      ${grindPair()}
+      <p>快冲法杂味少，好味道也跟着少了。粕谷哲说，好咖啡不能只靠没有杂味，要给时间让味道出来。</p>
+      <ul><li><b>磨粗：</b>冲得久也不容易出杂味</li><li><b>水够热、注十次：</b>补上粗粉提得少的不足，浓度还能接近 1.3%</li></ul>
+      <h2>要点</h2>
+      <ul><li><b>粉：</b>用 20 克。15 克不合适，每次只有 22.5 克水，水流难控制。</li><li><b>研磨：</b>C40 磨豆机 40～45 格。</li><li><b>水温：</b>95～96°C，所以适合浅烘，不太适合深烘。</li><li><b>注水：</b>别让水在滤杯里积起来。</li><li><b>滤杯：</b>V60 可以用。HARIO NEO 的棱能把这一点水分匀，更合适。平底的他还没试过。</li></ul>
+      <h2>喝着淡怎么办</h2>
+      <ul><li>下次磨细一点，或者冲的时候轻轻晃一晃壶。</li><li>嫌十次麻烦，注 7～8 次也能喝出更厚。</li></ul>
+      <p class="small">小程序里这个配方的数字，出自${link("https://www.youtube.com/watch?v=k0nsShguOsU", "粕谷哲 2026 年 5 月的视频")}。</p>`},
   {id: "bloom", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "闷蒸：水量和水温", recipe: "46", art: bloomTrio,
     brief: "水量用粉的 2～2.5 倍。深烘用 85°C 左右，浅烘要 90°C 以上。",
     html: () => `<p class="lead">闷蒸是冲之前的热身：先用一点热水把粉泡软，后面味道才顺利出来。水量用粉的 2～2.5 倍，从 2 倍试起。</p>
@@ -674,7 +802,7 @@ const NOTES = [
       <p class="small">对比时都是 15 克粉、225 克水，前两段条件一样，用 VST 的浓度计（TDS）测。两杯差约 0.08%；视频里说，差到 0.1% 味道就截然不同。</p>
       <h2>比赛选手常用：前半绕圈，后半中心</h2>
       <div class="cells"><div class="cell a" style="flex:1"><b>前半段绕圈</b><small>把味道充分提出来</small></div><div class="cell" style="flex:1"><b>后半段中心</b><small>收住，不带出杂味</small></div></div>`},
-  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46",
+  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46", explains: "46",
     brief: "前四成的水定酸甜，后六成定浓淡。第一段少就偏甜，后面分得越多越浓。",
     html: () => `<p class="lead">前四成的水分两次注，定酸甜。后六成的水分几次注，定浓淡。</p>
       <h2>前两段：第一段少，就偏甜</h2>
@@ -852,14 +980,43 @@ function maySleep() { try { lock?.release(); } catch {} lock = undefined; }
 
 /* ---------- 画面 ---------- */
 const ICONS = [
-  '<path class="f" d="M42 48h42l8 44H34z"/><path d="M42 48h42l8 44H34zM52 48c0-8 22-8 22 0M63 41v-5M36 82C20 80 26 56 10 52M88 56c20-2 22 26 4 28"/><path class="o" d="M47 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM63 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM79 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12z"/>',
-  '<path class="f" d="M34 38h52l-6 40H40z"/><path d="M34 38h52l-6 40H40zM22 78h76M18 84h84a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V90a6 6 0 0 1 6-6z"/><path d="M48 97h24"/><g class="s"><ellipse cx="50" cy="28" rx="9" ry="6" transform="rotate(-25 50 28)"/><ellipse cx="68" cy="24" rx="9" ry="6" transform="rotate(20 68 24)"/><ellipse cx="60" cy="12" rx="9" ry="6"/></g>',
-  '<path class="f" d="M42 40h36v44H42z"/><path d="M42 40h36v44H42zM42 54h36M46 40c0-12 28-12 28 0M60 30V16M60 16h34M94 16v12"/><circle class="s" cx="94" cy="30" r="6"/><g class="o"><circle cx="46" cy="98" r="4.500"/><circle cx="60" cy="96" r="5"/><circle cx="74" cy="99" r="4.500"/><circle cx="52" cy="109" r="5"/><circle cx="67" cy="110" r="4.500"/></g>',
-  '<path class="f" d="M20 42h80L66 96H54z"/><path d="M20 42h80L66 96H54zM84 42 60 90M50 100h20"/><path class="s" d="M42 32c-7-6 0-13 0-18 1 5 8 12 0 18zM60 28c-7-6 0-13 0-18 1 5 8 12 0 18zM78 32c-7-6 0-13 0-18 1 5 8 12 0 18z"/>',
-  '<path class="f" d="M40 58h40l8 32H32z"/><path d="M28 14h64L70 48H50zM42 50h36M40 58h40l8 32H32zM16 98h88v14H16zM88 64c14 0 14 18 1 18"/><path class="o" d="M36 22h48l-8 12H44z"/><path d="M52 105h16"/>',
-  '<path class="f" d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z"/><path d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0zM82 26h12M82 40h8M82 54h12M82 68h8"/><path class="o" d="M56 36h8v40a13 13 0 1 1-8 0z"/>'];
+  '<path class="f" d="M42 48h42l8 44H34z"/><path d="M42 48h42l8 44H34zM52 48c0-8 22-8 22 0M63 41v-5M36 82C20 80 26 56 10 52M88 56c20-2 22 26 4 28"/><path class="o f0" d="M47 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM63 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12zM79 98c5 5 7 9 7 12a7 7 0 0 1-14 0c0-5 6-6 7-12z"/>',
+  '<path class="f" d="M34 38h52l-6 40H40z"/><path d="M34 38h52l-6 40H40zM22 78h76M18 84h84a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V90a6 6 0 0 1 6-6z"/><path d="M48 97h24"/><g class="s f1"><ellipse cx="50" cy="28" rx="9" ry="6" transform="rotate(-25 50 28)"/><ellipse cx="68" cy="24" rx="9" ry="6" transform="rotate(20 68 24)"/><ellipse cx="60" cy="12" rx="9" ry="6"/></g>',
+  '<path class="f" d="M42 40h36v44H42z"/><path d="M42 40h36v44H42zM42 54h36M46 40c0-12 28-12 28 0M60 30V16"/><g class="crank"><path d="M60 16h34M94 16v12"/><circle class="s" cx="94" cy="30" r="6"/></g><g class="o f2"><circle cx="46" cy="98" r="4.500"/><circle cx="60" cy="96" r="5"/><circle cx="74" cy="99" r="4.500"/><circle cx="52" cy="109" r="5"/><circle cx="67" cy="110" r="4.500"/></g>',
+  '<path class="f" d="M20 42h80L66 96H54z"/><path d="M20 42h80L66 96H54zM84 42 60 90M50 100h20"/><path class="s f3" d="M42 32c-7-6 0-13 0-18 1 5 8 12 0 18zM60 28c-7-6 0-13 0-18 1 5 8 12 0 18zM78 32c-7-6 0-13 0-18 1 5 8 12 0 18z"/>',
+  '<path class="f" d="M40 58h40l8 32H32z"/><path d="M28 14h64L70 48H50zM42 50h36M40 58h40l8 32H32zM16 98h88v14H16zM88 64c14 0 14 18 1 18"/><path class="o f4" d="M36 22h48l-8 12H44z"/><path d="M52 105h16"/>',
+  '<path class="f" d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z"/><path d="M50 20a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0zM82 26h12M82 40h8M82 54h12M82 68h8"/><path class="o f5" d="M56 36h8v40a13 13 0 1 1-8 0z"/>'];
 const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="m17 9.500 5 5M22 9.500l-5 5"/>'}</svg>`;
 
+/* 冲煮时的滤杯：从侧面剖开看。高低每拍算一次（paintArt），晃动和水滴交给 CSS */
+function brewArt(p) {
+  const valve = p.pours[0].open !== undefined, size = p.id === "neo" ? 10 : 4.6, dots = [];
+  for (let y = 75, row = 0; y < 110; y += size * .9, row++) for (let x = 42 + row % 2 * size / 2; x < 108; x += size) dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(size * .36).toFixed(1)}"/>`);
+  const jug = "M46 138H104L115 182a8 8 0 0 1-8 9H43a8 8 0 0 1-8-9Z";
+  return `<svg viewBox="0 0 150 194">
+    <clipPath id="c-cone"><path d="M24 38H126L86 108H64Z"/></clipPath><clipPath id="c-bed"><path d="M43.400 72H106.600L86 108H64Z"/></clipPath><clipPath id="c-jug"><path d="${jug}"/></clipPath>
+    <path d="${jug}" fill="light-dark(#ffffffb0,#ffffff18)"/><path class="thread" d="M75 ${valve ? 131 : 118}V188"/>
+    ${[0, 1, 2].map(i => `<path class="bead" style="--n:${i}" d="M75 ${valve ? 128 : 116}c3.500 4 4.500 5.500 4.500 7.500a4.500 4.500 0 0 1-9 0c0-2 1-3.500 4.500-7.500z"/>`).join("")}
+    <g clip-path="url(#c-jug)"><rect class="brewed" x="30" width="90" height="60" y="192"/>${p.ice ? '<g class="ice"><rect x="44" y="172" width="16" height="16" rx="3" transform="rotate(-8 52 180)"/><rect x="66" y="174" width="15" height="15" rx="3" transform="rotate(10 73 181)"/><rect x="88" y="172" width="16" height="16" rx="3" transform="rotate(-4 96 180)"/><rect x="56" y="157" width="15" height="15" rx="3" transform="rotate(14 63 164)"/><rect x="78" y="158" width="15" height="15" rx="3" transform="rotate(-12 85 165)"/></g>' : ""}</g>
+    <path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>
+    <g class="cone"><path d="M14 32H136L90 113H60Z" fill="var(--paper)"/><path d="M52 112H98V118H52Z" fill="var(--paper)"/>
+      <g clip-path="url(#c-bed)"><rect x="40" y="72" width="70" height="40" fill="var(--dry)"/><rect class="soaked" x="40" y="72" width="70" height="0" fill="var(--bean)"/><g fill="var(--crema)" opacity=".4">${dots.join("")}</g></g>
+      <g clip-path="url(#c-cone)"><rect class="lake" x="20" width="110" y="72" height="0"/></g>
+      ${[[60, 71, 3], [75, 70, 4], [91, 71, 3]].map(([x, y, r], i) => `<circle class="puff" style="--n:${i}" cx="${x}" cy="${y}" r="${r}"/>`).join("")}
+      ${valve ? '<g class="tap"><circle cx="75" cy="121" r="9"/><path d="M68.500 121h13"/></g><text class="tap-word" x="90" y="130"></text>' : ""}</g>
+    <g class="kettle"><path class="spout" d="M150 -6C118 -10 92 -8 76 9"/><path class="falling" d="M75 12V72"/></g>
+  </svg>`;
+}
+let shape;
+function paintArt(t, now, done) {
+  const art = $("art"), w = waterAt(plan, t), put = (q, k, v) => art.querySelector(q)?.setAttribute(k, v), deep = 30 * Math.min(1, (w.pool / (plan.coffee * 11)) ** .6), high = 46 * w.cup / plan.water;
+  put(".soaked", "height", (38 * w.bed).toFixed(1));
+  put(".lake", "y", (72 - deep).toFixed(1)); put(".lake", "height", deep.toFixed(1));
+  put(".brewed", "y", (191 - high).toFixed(1)); put(".falling", "d", `M75 12V${(73 - deep).toFixed(1)}`);
+  const shut = (now ?? plan.pours[0]).open === false, edge = plan.id === "soak" && now?.number === 2;
+  const next = ["art", w.pouring && !done ? "pouring" : "", edge ? "edge" : "", done || w.flow < .12 ? "" : w.flow < 1.5 ? "slow" : w.flow < 4 ? "quick" : "run", shut ? "shut" : "", now?.number === 1 && t > 6 && t < 30 ? "blooming" : "", done ? "over" : ""].filter(Boolean).join(" ");
+  if (next !== shape) { art.className = shape = next; const word = art.querySelector(".tap-word"); if (word) word.textContent = shut ? "关着" : "开着"; }
+}
 function strip(box, p, live) {
   const many = p.pours.length > 7, wide = x => many ? 1 : x.end - x.start, valve = p.pours.some(x => x.valve);
   const why = p.why || [["前四成定酸甜", 90, 1], ["后六成定浓淡", 120, 0]];
@@ -867,7 +1024,7 @@ function strip(box, p, live) {
   box.innerHTML = `${live && !valve ? "" : `<div class="why">${why.map(([text, flex, a]) => `<span class="${a ? "a" : ""}" style="flex:${flex}">${text}</span>`).join("")}</div>`}
     <div class="cells ${many ? "tight" : ""}">${p.pours.map(x => `<div class="cell ${x.warm ?? (p.id === "46" && x.number < 3) ? "a" : ""}" style="flex:${wide(x)}">${cell(x)}<i></i></div>`).join("")}</div>
     <div class="times">${p.pours.map(x => `<span style="flex:${wide(x)}">${clock(x.start)}</span>`).join("")}</div>
-    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span></p><p class="key">${heatLine(p, state.roast)}</p>`}`;
+    ${live ? "" : `<p class="key"><span>大字是每段注几克，小字是秤上到几克</span><span>${clock(p.finish)} 取滤杯</span></p><p class="key">${heatLine(p, state.roast)}</p>${p.id === "neo" && p.coffee < 20 ? '<p class="key">粕谷哲建议用 20 克粉，再少水流不好控制。</p>' : ""}`}`;
 }
 const draft = () => { const v = parseCoffee(state.coffee), [low, high] = recipeOf(state.recipe).range; return v && v >= low && v <= high ? planFor(state.recipe, Math.round(v * 2) / 2, state) : null; };
 
@@ -880,6 +1037,8 @@ function paintHome() {
   $("recipe").innerHTML = `<b>${r.name}</b><span>${r.year} 年 · ${clock(r.finish)}</span><em>换配方</em>`;
   for (const key of ["taste", "strength", "roast"]) $("row-" + key).hidden = !r.opts.includes(key);
   $("credit").textContent = `配方按粕谷哲的${r.credit || r.name}，粉和水 1 比 ${r.ratio}`;
+  const told = NOTES.find(n => n.explains === r.id);
+  $("why").hidden = !told; if (told) $("why").href = "#note-" + told.id;
   $("guide").disabled = $("direct").disabled = !p;
   $("plan").style.opacity = p ? 1 : 0.3;
   if (p) {
@@ -933,7 +1092,7 @@ function brew(coached) {
 }
 function run() {
   cues = cuesFor(plan, state.coached);
-  strip($("live"), plan, true);
+  strip($("live"), plan, true); $("art").innerHTML = brewArt(plan); shape = "";
   $("said").textContent = ""; $("stop").textContent = "停止"; $("stop").className = "main quiet"; sure = 0;
   show("brew");
   clearInterval(timer); timer = setInterval(beat, 50); beat();
@@ -967,12 +1126,13 @@ function paintBrew(t) {
     const first = plan.pours[0];
     const [order, scale, , status] = now ? shown(now) : [`先注 ${first.amount} 克`, readyLine(plan), "", first.deg ? `第 1 段用 ${first.deg}°C 的水` : ""];
     set("order", order); set("scale", scale); set("status", status); $("status").hidden = !status; $("order").className = order.length > 9 ? "long" : "";
-    set("count", String(left));
+    set("count", String(left)); $("count").className = left > 99 ? "three" : "";
     const next = now && plan.pours[now.number];
     set("next", !now ? "秒后开始注水" : next ? shown(next)[2] : "秒后取下滤杯");
   }
-  /* 水面跟着秤上的克数走：每段开头约 10 秒涨到位 */
-  const grams = now ? (now.sum ?? now.target) - now.amount * (1 - Math.min(1, (t - now.start) / 10)) : 0;
+  paintArt(t, now, done);
+  /* 水面跟着秤上的克数走，跟画里注水的快慢一样 */
+  const grams = now ? (now.sum ?? now.target) - now.amount * (1 - Math.min(1, (t - now.start) / pourSecs(now))) : 0;
   $("fill").style.height = grams / plan.water * 72 + "%";
   [...$("live").querySelectorAll(".cell")].forEach((c, i) => {
     const p = plan.pours[i], part = Math.min(1, Math.max(0, (t - p.start) / (p.end - p.start)));
