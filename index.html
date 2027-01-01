@@ -250,7 +250,28 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes beatout{0%,35%{stroke-dashoffset:52}55%,70%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:-52}}
 @keyframes cupful{0%{transform:scaleY(0)}7.143%,14.286%{transform:scaleY(.07)}78.572%,96%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
 @keyframes dots{0%{clip-path:inset(0 90% 0 0);animation-timing-function:step-end}14.286%{clip-path:inset(0 80% 0 0);animation-timing-function:steps(8)}71.429%,100%{clip-path:inset(0)}}
-.seep{fill:light-dark(#2fa9cb,#7fdcf3);animation:seep 1.2s linear infinite}.seep.slow{animation-duration:4.2s}
+.seep{fill:light-dark(#2fa9cb,#7fdcf3);animation:seep 1.2s linear infinite}.seep.slow{animation-duration:4.2s}.seep.mid{animation-duration:2.2s}.still{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.7}
+/* 四六法快放，一圈也是 14 秒 */
+.tide{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.75;transform-box:fill-box;transform-origin:bottom;animation:tide 14s linear infinite}
+.spurt{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-linecap:round;animation:spurt 14s step-end infinite}
+.trickle{animation:trickle 14s step-end infinite}
+.sixth{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;animation:sixth 14s linear infinite}
+.five{position:relative;max-width:300px;margin:12px auto 0;font-weight:700}
+.five>div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.five span{border-radius:8px;padding:5px 0;font-size:16px;line-height:1.3;background:light-dark(#edf2f3,#1b272b);color:var(--soft)}
+.five>div+div{position:absolute;inset:0;animation:five 14s step-end infinite}.five>div+div span{background:var(--water);color:var(--on)}.five>div+div .a{background:var(--warm)}
+.five-key{display:grid;grid-template-columns:2fr 3fr;gap:4px;max-width:300px;margin:4px auto 10px;font-size:13px;line-height:1.4;font-weight:600;color:var(--water)}.five-key span:first-child{color:var(--warm)}
+@keyframes tide{0%,21.4%,42.8%,64.2%,78.5%{transform:scaleY(0)}5%,26.4%,47.9%,69.3%,83.6%{transform:scaleY(.8)}18.6%,40%,61.4%,77.5%,97%,100%{transform:scaleY(0)}}
+@keyframes spurt{0%,21.43%,42.86%,64.29%,78.57%{opacity:1}5%,26.4%,47.9%,69.3%,83.6%,100%{opacity:0}}
+@keyframes trickle{0%,20%,41.5%,63%,98%,100%{opacity:0}3%,23%,44.5%,66%{opacity:1}}
+@keyframes sixth{0%{transform:scaleY(0)}18.6%,21.4%{transform:scaleY(.16)}40%,42.8%{transform:scaleY(.33)}61.4%,64.2%{transform:scaleY(.5)}77.5%{transform:scaleY(.66)}97%,99.9%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
+@keyframes five{0%{clip-path:inset(0 80.5% 0 0)}21.43%{clip-path:inset(0 60.5% 0 0)}42.86%{clip-path:inset(0 40.5% 0 0)}64.29%{clip-path:inset(0 20% 0 0)}78.57%,100%{clip-path:inset(0)}}
+.glass{width:72px;height:112px;margin:4px auto 10px;padding:3px;border:2px solid var(--soft);border-top:0;border-radius:3px 3px 12px 12px}
+.glass>div{height:100%;display:flex;flex-direction:column-reverse;gap:2px;border-radius:0 0 7px 7px;overflow:hidden;animation:7s linear -4s infinite}
+.glass i{display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:700;line-height:1}
+.glass .up1{animation-name:up1}.glass .up2{animation-name:up2}.glass .up3{animation-name:up3}
+@keyframes up1{0%{clip-path:inset(100% 0 0 0)}35%,100%{clip-path:inset(0)}}
+@keyframes up2{0%{clip-path:inset(100% 0 0 0)}14%,26%{clip-path:inset(var(--s) 0 0 0)}40%,100%{clip-path:inset(0)}}
+@keyframes up3{0%{clip-path:inset(100% 0 0 0)}10%,18%{clip-path:inset(66.6% 0 0 0)}28%,36%{clip-path:inset(33.3% 0 0 0)}46%,100%{clip-path:inset(0)}}
 @keyframes seep{0%{transform:none;opacity:0}12%,85%{opacity:1}100%{transform:translateY(88px);opacity:0}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
@@ -280,7 +301,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful{transform:scaleY(.82)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -700,6 +721,37 @@ RAW.ten = `这项被粕谷哲称为夺冠十周年里程碑的最新式冲煮方
 5. 滤杯选择与微调技巧
 * 该手法在 V60 与 Hario Neo 滤杯上均适用（尚未测试平底滤杯）。由于每次 30g 的极少水量很难均匀淋湿 20g 咖啡粉，而 Neo 滤杯的导流肋骨能自然将少量水流均匀分散，因此与这套手法尤为契合。
 * 若觉得浓度偏低，可适当调细研磨刻度，或在冲煮中轻柔晃动分享壶来促进萃取；即便减少至 7～8 次注水，也能明显感受到口感的提升。`;
+RAW.six = `**4:6 法（4:6 Method）**是粕谷哲在 2016 年世界咖啡冲煮大赛（World Brewers Cup） 夺冠时发表的手冲方案，其核心理念是剥离对“玄学手法”的依赖，通过简单的数字与分段比例来科学控制风味与浓度。
+
+一、 核心内容
+* 去技术化的普适配方：传统手冲常强调难以模仿的“专业注水技巧”，而 4:6 法只需要掌握正确的水量分配与节奏，任何人都能稳定冲出好喝的咖啡。它并非“唯一完美”的终点，而是一个帮助饮用者摸索个人偏好风味的基础平台。
+* 清晰透明的风味取向：该方法整体采用粗研磨，冲煮出的咖啡具有极高的透明感，能更丰富、有层次地呈现咖啡豆原本的风味特征（但不太适合追求极致浓稠厚重口感的人群）。
+
+二、 技术原理
+1. “4:6”水量分工机制
+先确定总注水量（如 300g），将其划分为前 40% 和后 60%，分别控制不同维度：
+* 前 40%（第 1、2 注）决定“酸甜平衡”：前两次注水合计占总水量的 40%，仅靠调整这两次的水量分配就能改变酸甜走向。减少第 1 注水量（增加第 2 注）会凸显甜感；增加第 1 注水量（减少第 2 注）则会使酸质更明亮清爽。
+* 后 60%（浓度调节区）决定“浓淡程度”：通过改变剩余 60% 水量的分段次数来控制萃取浓度。分 3 次注水口感最浓（基础推荐）；分 2 次会略微变淡；若 1 次直接注完，则会接近美式咖啡的清爽浓度。
+2. 核心创新：“滴干后再注水”
+与以往连续注水的习惯不同，4:6 法要求每次注水后必须等滤杯中的水完全滴干，再进行下一次注水。这一机制让粗研磨的咖啡粉也能充分萃取，从而兼具高透明感与足够的浓度。
+3. 以总耗时反向校准研磨度
+家用冲煮失败的主因通常是浓度失衡（过浓导致尖酸，或过淡导致风味模糊）。该方法以 3 分 30 秒（最晚不超过约 4 分钟）完成滴滤作为基准，若超过 3 分 30 秒仍大量积水说明研磨过细，若不到 3 分钟就快速流完则说明研磨过粗。
+
+三、 操作手法（基础标准版：20g 粉 / 300g 水）
+1. 冲煮准备
+* 研磨与称粉：选用粗研磨，研磨后用电子秤精确称取 20g 咖啡粉（因磨豆机存在残粉损耗，建议磨完后再复称粉重），倒入滤杯并轻轻拍平粉床。
+* 按烘焙度设水温：浅烘豆使用较高水温（93～94℃）；中烘豆约 87～88℃；深烘豆由于排气多且易萃取，需大幅降温至 83℃ 左右。
+* 温杯与润湿：先用热水充分打湿滤纸并温热分享壶（如介意纸味，可另用热水单独温杯），避免咖啡液出杯后迅速降温而损失香气。
+2. 五段式注水流程
+基础版采用“粉重 3 倍水量 × 5 次”的节奏，即每次注入 60g 热水，总计 300g：
+* 第 1 注（闷蒸）：启动计时器，均匀注入 60g 热水浸湿全部咖啡粉。
+* 第 2 注：待第 1 注的水完全滴干后，再次注入 60g 水（此时累计 120g，完成前 40% 的风味定调）。
+* 第 3～5 注：每次均等待前一次水流完全滴干后，依次注入 60g、60g、60g（累计 300g，完成后 60% 的浓度控制）。
+* 结束标准：约在 3 分 30 秒 左右滴滤完成即可享用。
+3. 个性化风味微调（以 300g 总水量为例）
+* 想要更甜：将前 40%（120g）调整为 50g + 70g。
+* 想要更酸爽：将前 40%（120g）调整为 70g + 50g。
+* 想要调淡或调浓：将后 60%（180g）分别改为 1 次注完（180g，最淡）、分 2 次（90g + 90g，适中偏淡） 或 分 3 次（60g × 3，较浓）。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -744,20 +796,57 @@ function tenArt() {
   </svg>`;
 }
 const tenShow = () => `<div class="show">${tenArt()}<div class="dots" aria-hidden="true"><i></i><i></i></div><p>每次 30 克，一共十次<small>水直接穿过去，不在滤杯里积着</small></p></div>`;
-/* 粉多粗、注几次：细粉一层压一层，粗粉中间全是空，水从缝里走 */
-function grindArt(coarse) {
-  const id = "grit" + ++cones, step = coarse ? 13 : 4.6, dots = [];
+/* 粉多粗、水走多快：细粉一层压一层，粗粉中间全是空，水从缝里走。step 是一粒多大，pool 上面积着水 */
+function grindArt(step, pace = "", pool) {
+  const id = "grit" + ++cones, dots = [];
   for (let y = 50, row = 0; y < 106; y += step * .88, row++) for (let x = 22 + row % 2 * step / 2; x < 100; x += step) dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(step * .43).toFixed(1)}"/>`);
   return `<svg viewBox="0 0 120 130" aria-hidden="true">
     <clipPath id="${id}"><path d="M22 46H98L70 104H50Z"/></clipPath><path d="M7 16H113L73 108H47Z" fill="var(--paper)"/>
     <g clip-path="url(#${id})"><path d="M20 44H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)">${dots.join("")}</g></g>
-    ${(coarse ? [48, 60, 72] : [60]).map((x, i) => `<path class="seep ${coarse ? "" : "slow"}" style="animation-delay:${-i * .4}s" d="M${x} 26c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z"/>`).join("")}
+    ${pool ? '<path class="still" d="M13 27H107L98 46H22Z"/>' : ""}
+    ${(step > 10 ? [48, 60, 72] : step > 6 ? [54, 66] : [60]).map((x, i) => `<path class="seep ${pace}" style="animation-delay:${-i * .4}s" d="M${x} 26c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z"/>`).join("")}
   </svg>`;
 }
-const grindPair = () => `<div class="pair"><div>${grindArt(false)}<p>流行的快冲法<small>磨得细，注 2～3 次，1 分半到 2 分钟</small></p></div><div>${grindArt(true)}<p>十次注水<small>磨到最粗，注 10 次，3 分半</small></p></div></div>`;
+const grindPair = () => `<div class="pair"><div>${grindArt(4.6, "slow")}<p>流行的快冲法<small>磨得细，注 2～3 次，1 分半到 2 分钟</small></p></div><div>${grindArt(13)}<p>十次注水<small>磨到最粗，注 10 次，3 分半</small></p></div></div>`;
+/* 四六法的快放：1 秒当 15 秒，第 0、3、6、9、11 秒各注一次，滴干了才注下一次；下面五格跟着亮，前两格定酸甜，后三格定浓淡 */
+function sixArt() {
+  const id = "six" + ++cones, grit = [], jug = "M34 118H86L94 156a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
+  for (let y = 52, row = 0; y < 106; y += 7.5, row++) for (let x = 22 + row % 2 * 4.25; x < 100; x += 8.5) grit.push(`<circle cx="${x}" cy="${y}" r="3.700"/>`);
+  return `<svg viewBox="0 0 120 170" aria-hidden="true">
+    <clipPath id="${id}"><path d="${jug}"/></clipPath><clipPath id="${id}b"><path d="M22 46H98L70 104H50Z"/></clipPath>
+    <path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><g clip-path="url(#${id}b)"><path d="M20 44H100V106H20Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    <path class="tide" d="M12 25H108L98 46H22Z"/><path class="spurt" d="M60 0V44"/>
+    <g class="trickle">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 108c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>
+    <g clip-path="url(#${id})"><path class="sixth" d="M20 118H100V164H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>
+  </svg>`;
+}
+const five = '<span class="a">60</span><span class="a">60</span><span>60</span><span>60</span><span>60</span>';
+const sixShow = () => `<div class="show fast">${sixArt()}<div class="five" aria-hidden="true"><div>${five}</div><div>${five}</div></div><div class="five-key"><span>前四成定酸甜</span><span>后六成定浓淡</span></div><p>滴干了，再注下一次<small>每次 60 克，一共五次</small></p></div>`;
+/* 一杯水分几次倒进去，从下往上涨，数字是每次几克 */
+const glass = (parts, mix) => `<div class="glass" aria-hidden="true"><div class="up${parts.length}" style="--s:${Math.round(100 - parts[0] / parts.reduce((a, b) => a + b) * 100)}%">${parts.map((n, i) => `<i style="flex:${n};${mix(i)}">${n}</i>`).join("")}</div></div>`;
+const tasteTrio = () => `<div class="pair trio">${[[[50, 70], "偏甜", "第一次少"], [[60, 60], "均衡", "两次一样"], [[70, 50], "偏酸", "第一次多"]].map(([g, name, why]) => `<div>${glass(g, i => i ? "background:light-dark(#5bbfda,#7fdcf3);color:#10242c" : "background:var(--warm);color:var(--on)")}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+const strongTrio = () => `<div class="pair trio">${[[[180], "最淡", "一次注完", 60], [[90, 90], "淡一点", "分 2 次", 80], [[60, 60, 60], "浓", "分 3 次", 100]].map(([g, name, why, deep]) => `<div>${glass(g, () => `background:color-mix(in srgb,var(--bean) ${deep}%,var(--crema));color:#fff`)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+const timeTrio = () => `<div class="pair trio"><div>${grindArt(13)}<p>不到 3 分钟<small>磨粗了，下次磨细</small></p></div><div>${grindArt(8, "mid")}<p>3 分半左右<small>正好</small></p></div><div>${grindArt(4.6, "slow", true)}<p>3 分半还有水<small>磨细了，下次磨粗</small></p></div></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "six", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法：分五次注，滴干再注", recipe: "46", explains: "46", art: tasteTrio,
+    brief: "不讲究手法，只看每次注多少。前四成的水定酸甜，后六成定浓淡。",
+    html: () => `<p class="lead">四六法不讲究手法，只看每次注多少、什么时候注，谁都能冲稳。前四成的水定酸甜，后六成的水定浓淡。</p>
+      ${sixShow()}
+      <p>每次都等滤杯里的水滴干，再注下一次。这样粉磨得粗，味道也出得够，喝着又透亮。</p>
+      <h2>前四成：定酸甜</h2>
+      ${tasteTrio()}
+      <p class="small">按 300 克水算，前四成是 120 克，分两次注。下面那层是第一次。</p>
+      <h2>后六成：定浓淡</h2>
+      ${strongTrio()}
+      <p class="small">后六成是 180 克。小程序里「淡」分 2 次，「标准」分 3 次，还有一档「浓」分 4 次，出自 Pull & Pour；他在这段里最多说到 3 次。</p>
+      <h2>看时间，调研磨</h2>
+      ${timeTrio()}
+      <p class="small">3 分半左右滴完最好，最晚别超过 4 分钟。</p>
+      <h2>要点</h2>
+      <ul><li><b>粉和水：</b>20 克粉，300 克水。磨豆机里会留一点粉，磨完再称一次。</li><li><b>水温：</b>浅烘 93～94°C，中烘 87～88°C，深烘 83°C 左右。</li><li><b>开冲前：</b>热水把滤纸冲湿、把壶烫热，咖啡不容易凉，香气留得住。</li><li><b>味道：</b>透亮、有层次。喜欢特别浓厚的，不太合适。</li></ul>
+      <p class="small">各档的克数，见<a href="#note-flavor">四六法怎么调酸甜和浓淡</a>。</p>`},
   {id: "ten", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "十次注水：为什么磨最粗、注十次", recipe: "neo", explains: "neo", art: grindPair,
     brief: "粉磨到最粗，水烧到 95～96°C，每次只注 30 克。又甜又厚，适合浅烘。",
     html: () => `<p class="lead">磨得最粗，就不容易冲出杂味，可以慢慢冲三分半，把好味道都放出来。每次只注 30 克，水从粉里穿过十次，又甜又厚。</p>
@@ -802,13 +891,13 @@ const NOTES = [
       <p class="small">对比时都是 15 克粉、225 克水，前两段条件一样，用 VST 的浓度计（TDS）测。两杯差约 0.08%；视频里说，差到 0.1% 味道就截然不同。</p>
       <h2>比赛选手常用：前半绕圈，后半中心</h2>
       <div class="cells"><div class="cell a" style="flex:1"><b>前半段绕圈</b><small>把味道充分提出来</small></div><div class="cell" style="flex:1"><b>后半段中心</b><small>收住，不带出杂味</small></div></div>`},
-  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46", explains: "46",
+  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46",
     brief: "前四成的水定酸甜，后六成定浓淡。第一段少就偏甜，后面分得越多越浓。",
     html: () => `<p class="lead">前四成的水分两次注，定酸甜。后六成的水分几次注，定浓淡。</p>
       <h2>前两段：第一段少，就偏甜</h2>
       <table><thead><tr><th scope="col">想要</th><th scope="col">第一段</th><th scope="col">第二段</th></tr></thead><tbody>
         <tr><td>偏甜</td><td>50 克</td><td>70 克</td></tr><tr><td>均衡</td><td>60 克</td><td>60 克</td></tr><tr><td>偏酸</td><td>70 克</td><td>50 克</td></tr></tbody></table>
-      <p class="small">按 20 克粉、300 克水算。偏酸这一档，公开资料只说第一段多、第二段少，克数是照偏甜反过来定的。</p>
+      <p class="small">按 20 克粉、300 克水算。三档的克数，他自己讲过。</p>
       <h2>后面几段：分得越多，越浓</h2>
       <ul><li><b>淡：</b>分 2 段</li><li><b>标准：</b>分 3 段</li><li><b>浓：</b>分 4 段</li></ul>
       <p class="small">出处：${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}、${link("https://hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya", "HARIO 对他的采访")}、${link("https://pullandpourcoffee.com/v60-4-to-6-method-pour-over/", "Pull & Pour")}</p>`},
