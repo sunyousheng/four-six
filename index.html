@@ -185,7 +185,22 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #text h3{font-size:18px;line-height:1.4;margin:18px 0 6px}
 #text ul{padding-left:1.15em}#text li{margin-bottom:6px}#text li::marker{color:var(--water)}
 #text .lead{font-size:20px;line-height:1.55;font-weight:600;text-wrap:pretty}
-#text .pair{margin:16px 0 6px}
+#text .pair{margin:16px 0 14px}
+:root{--dry:light-dark(#b98d62,#c79a6d);--dark-dry:light-dark(#6a4630,#80583f);--dark-wet:light-dark(#2f1a10,#3b2317);--light-dry:light-dark(#d3a877,#d9b083);--light-wet:light-dark(#94602f,#a06b38)}
+.trio{grid-template-columns:repeat(3,1fr);gap:8px}
+.trio p{font-size:16px}.trio p small{font-size:13px;line-height:1.35;text-wrap:balance}
+.pourin{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:4;stroke-dasharray:46;animation:pourin 6s linear -2.7s infinite}
+.pool{fill:light-dark(#2fa9cb,#7fdcf3);opacity:.7;transform-box:fill-box;transform-origin:bottom;animation:swell 6s ease-out -2.7s infinite}
+.wet,.dome{transform-box:fill-box;transform-origin:top;animation:soak 6s ease-out -2.7s infinite}
+.wet.fast{animation-name:soakfast}.wet.slow{animation-name:soakslow;animation-timing-function:linear}
+.dome{transform-origin:bottom;animation-name:swell}
+.bub{fill:var(--crema);transform-box:fill-box;transform-origin:center;animation:bub 6s ease-out infinite}
+@keyframes pourin{0%{stroke-dashoffset:46}5%,24%{stroke-dashoffset:0}29%,100%{stroke-dashoffset:-46}}
+@keyframes soak{0%,5%{transform:scaleY(0);opacity:1}45%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes soakfast{0%,5%{transform:scaleY(0);opacity:1}18%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes soakslow{0%,5%{transform:scaleY(0);opacity:1}85%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes swell{0%,15%{transform:scaleY(0)}40%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes bub{0%,38%{transform:scale(.2);opacity:0}48%{transform:scale(1);opacity:1}58%{transform:scale(1.5);opacity:0}62%{transform:scale(.2);opacity:0}72%{transform:scale(1);opacity:1}82%,100%{transform:scale(1.5);opacity:0}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -214,7 +229,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop{animation:none}.drop{opacity:1}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub{animation:none!important}.drop{opacity:1}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
@@ -577,9 +592,39 @@ function pourArt(circle) {
   </svg>`;
 }
 const pourPair = () => `<div class="pair"><div>${pourArt(true)}<p>绕圈注水<small>搅动大，下水慢</small></p></div><div>${pourArt(false)}<p>中心注水<small>搅动小，下水快</small></p></div></div>`;
+/* 从侧面剖开滤杯看闷蒸：水往下渗，湿的粉颜色变深。part 只湿了一部分，pool 水太多积在上面，pace 渗得快慢 */
+let cones = 0;
+function coneArt({dry = "--dry", wet = "--bean", part, pool, pace = ""}) {
+  const id = "cone" + ++cones, late = s => `style="animation-delay:${s - 2.7}s"`;
+  const bubbles = part ? "" : [[44, 43, 3.2, 0], [60, 40, 4.2, .5], [75, 43, 3, .25]].map(([x, y, r, s]) => `<circle class="bub" ${late(s)} cx="${x}" cy="${y}" r="${r}"/>`).join("");
+  return `<svg viewBox="0 0 120 130" aria-hidden="true">
+    <clipPath id="${id}"><path d="M22 46H98L70 104H50Z"/></clipPath>
+    <path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><path d="M22 46H98L70 104H50Z" fill="var(${dry})"/>
+    <g clip-path="url(#${id})"><path class="wet ${pace}" d="${part ? "M20 44H100V54Q90 62 80 57Q72 54 66 66Q60 78 53 66Q47 54 39 57Q30 62 20 54Z" : "M20 44H100V106H20Z"}" fill="var(${wet})"/></g>
+    ${part ? "" : `<path class="dome" d="M22 46.500Q60 33 98 46.500Z" fill="var(${wet})"/>`}${bubbles}
+    ${pool ? '<path class="pool" d="M14 30H106L98 47Q60 33 22 47Z"/>' : ""}<path class="pourin" d="M60 0V${part ? 46 : 39}"/>
+    ${pool ? [1, 2, 3].map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 106c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("") : ""}
+  </svg>`;
+}
+const bloomTrio = () => `<div class="pair trio"><div>${coneArt({part: true})}<p>太少<small>有干粉，味道模糊</small></p></div><div>${coneArt({})}<p>2～2.5 倍<small>全湿透，味道均衡</small></p></div><div>${coneArt({pool: true})}<p>太多<small>酸味明显</small></p></div></div>`;
+const bloomHeat = () => `<div class="pair"><div>${coneArt({dry: "--dark-dry", wet: "--dark-wet", pace: "fast"})}<p>深烘，85°C 左右<small>粉又干又松，水渗得快</small></p></div><div>${coneArt({dry: "--light-dry", wet: "--light-wet", pace: "slow"})}<p>浅烘，90°C 以上<small>粉硬，水渗得慢</small></p></div></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "bloom", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "闷蒸：水量和水温", recipe: "46", art: bloomTrio,
+    brief: "水量用粉的 2～2.5 倍。深烘用 85°C 左右，浅烘要 90°C 以上。",
+    html: () => `<p class="lead">闷蒸是冲之前的热身：先用一点热水把粉泡软，后面味道才顺利出来。水量用粉的 2～2.5 倍，从 2 倍试起。</p>
+      ${bloomTrio()}
+      <h2>水量：少一点更甜，多一点更酸</h2>
+      <table><thead><tr><th scope="col">咖啡粉</th><th scope="col">2 倍</th><th scope="col">2.5 倍</th></tr></thead><tbody>
+        <tr><td>10 克</td><td>20 克</td><td>25 克</td></tr><tr><td>15 克</td><td>30 克</td><td>约 38 克</td></tr><tr><td>20 克</td><td>40 克</td><td>50 克</td></tr></tbody></table>
+      <p class="small">粕谷哲自己喜欢控制在 2 倍以内。也别太少：有的粉沾不到水，后面味道出不来，喝着就模糊。</p>
+      <h2>水温：深烘低一点，浅烘高一点</h2>
+      ${bloomHeat()}
+      <ul><li><b>深烘：</b>水太烫，比如 95°C，会一下子浸透，带出涩味。</li><li><b>浅烘：</b>酸味先出来，甜味后出来。水不够热就闷不透，甜味出不来，咖啡发酸。</li></ul>
+      <h2>怎么注</h2>
+      <ul><li>水流要轻，均匀浇透所有的粉。</li><li>这一步不求冲出多少味道，全部湿透就行。</li><li>喝着明显偏酸，先看是不是闷蒸的水多了。</li></ul>
+      <p class="small">跟小程序里的配方比一比，第一段的水是粉的几倍：新混合法 2.25 倍，四六法偏甜 2.5 倍、均衡 3 倍，十次注水 1.5 倍。这几个数是按配方算的，不是他在这段里说的。</p>`},
   {id: "pour", kind: "注水", at: "2027-01-01", from: "视频笔记", title: "注水技法：绕圈还是中心", recipe: "46", art: pourPair,
     brief: "绕圈搅动大、更浓；中心搅动小、杂味少。也可以前半绕圈、后半中心。",
     html: () => `<p class="lead">绕圈注水搅动大，味道提得多、更浓。中心注水搅动小，提得少、杂味也少。没有对错，看你想要什么味道。</p>
@@ -628,7 +673,7 @@ const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 function tidy(text) {
   let html = "", list = false;
   const end = () => { if (list) html += "</ul>"; list = false; };
-  const bold = t => esc(t).replace(/^([^：:。，]{1,24})([：:])(?!\/\/)/, "<b>$1$2</b>");
+  const bold = t => { const x = esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); return x.startsWith("<b>") ? x : x.replace(/^([^：:。，]{1,24})([：:])(?!\/\/)/, "<b>$1$2</b>"); };
   const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   const short = x => !!x && x.length <= 20 && !/[。，；！？.,;!?：:]$/.test(x) && !/\d/.test(x) && !/^[*\-•·]/.test(x);
   for (const [i, line] of lines.entries()) {
