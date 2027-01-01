@@ -129,13 +129,99 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #brew .cell.now{box-shadow:inset 0 0 0 2px var(--water)}#brew .cell.a.now{box-shadow:inset 0 0 0 2px var(--warm)}
 #brew .quiet{background:light-dark(#ffffffb0,#10181b90);box-shadow:inset 0 0 0 2px light-dark(#a9c4cd,#3f5a64)}
 #brew .cell.done b{opacity:.45}
+
+/* 笔记页签 */
+#tabs{display:none;flex:1;margin-left:-12px}
+.home #tabs{display:flex}.home #bar b{display:none}
+#tabs a{position:relative;height:44px;padding:0 12px;display:grid;place-items:center;font-size:17px;font-weight:600;color:#ffffffd0;text-decoration:none}
+#tabs a[aria-current]{color:#fff;font-weight:700}
+#tabs a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:#fff}
+#tabs a:focus-visible{outline-color:#fff;outline-offset:-4px;border-radius:10px}
+.notes #mute{visibility:hidden}
+.home #bar{padding-left:max(16px,calc(50% - 264px));padding-right:max(8px,calc(50% - 272px))}
+:root{--bean:light-dark(#6f4326,#8a5936);--crema:light-dark(#c8976a,#c99a6e);--paper:light-dark(#f4ece2,#d9cdbd);--mud:light-dark(#8d5c38,#a06d46)}
+.seek{display:flex;gap:10px;padding-top:12px;padding-bottom:8px}
+#find{flex:1;height:48px;border:0;border-radius:14px;padding:0 14px;background:#ffffff26;color:#fff;font-size:17px;-webkit-appearance:none;appearance:none}
+#find::placeholder{color:#ffffffd0}
+#find:focus-visible,#jot:focus-visible,#up:focus-visible{outline-color:#fff}
+#jot{height:48px;padding:0 16px;border-radius:14px;background:#fff;color:#0b6e8a;font-weight:700;white-space:nowrap}
+#kinds{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;padding-bottom:14px}
+#kinds button{height:44px;padding:0 10px;font-size:15px;border-radius:12px;background:light-dark(#edf2f3,#1b272b)}
+#kinds button small{font-size:13px;color:var(--soft);margin-left:4px}
+#kinds button[aria-pressed=true]{background:var(--water);color:var(--on);font-weight:600}
+#kinds button[aria-pressed=true] small{color:inherit}
+#list{display:grid;gap:10px;padding-bottom:16px}
+.leaf{display:block;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);color:inherit;text-decoration:none;overflow:hidden}
+.leaf:active{background:var(--later)}
+.leaf b{display:block;font-size:19px;line-height:1.35;text-wrap:pretty}
+.leaf span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:15px;color:var(--soft)}
+.leaf small{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+.leaf small em{font-style:normal;font-weight:600;color:var(--water);margin-right:8px}
+.leaf .pair{margin:-14px -16px 12px;padding:14px 16px 10px;background:var(--later)}
+.none{text-align:center;color:var(--soft);padding:36px 0}
+.aside{font-size:13px;color:var(--soft);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.pair svg{display:block;width:100%;max-width:180px;height:auto;margin:0 auto}
+.pair p{font-weight:700;font-size:17px;line-height:1.3}
+.pair p small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.stream{fill:none;stroke:light-dark(#2fa9cb,#7fdcf3);stroke-width:5;stroke-linecap:round;stroke-dasharray:480;animation:pour 4.5s linear -2.2s infinite}
+.jet{fill:light-dark(#2fa9cb,#7fdcf3)}
+.ring{fill:none;stroke:light-dark(#7fd0e6,#a9e9f8);stroke-width:2.5;animation:ring 1.5s ease-out infinite;transform-origin:80px 74px}
+.drop{fill:var(--bean);animation:fall 2.400s ease-in infinite}
+.fast .drop{animation-duration:.8s}
+@keyframes pour{from{stroke-dashoffset:480}80%,to{stroke-dashoffset:0}}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+@keyframes fall{from{transform:translateY(0);opacity:0}25%{opacity:1}to{transform:translateY(30px);opacity:0}}
+
+#note .hero{text-align:left}
+#up{height:44px;padding:0 12px 0 0;color:#fff;font-weight:600}
+#note h1{font-size:30px;line-height:1.22;text-wrap:balance}
+#when{margin-top:6px;font-size:15px;color:#ffffffe0}
+#text,#name,.leaf{overflow-wrap:anywhere}
+#text{padding-top:14px;font-size:17px;line-height:1.7}
+#text>*{margin:0 0 12px}
+#text h2{font-size:21px;line-height:1.35;margin:26px 0 8px;text-wrap:balance}
+#text h3{font-size:18px;line-height:1.4;margin:18px 0 6px}
+#text ul{padding-left:1.15em}#text li{margin-bottom:6px}#text li::marker{color:var(--water)}
+#text .lead{font-size:20px;line-height:1.55;font-weight:600;text-wrap:pretty}
+#text .pair{margin:16px 0 6px}
+#text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
+#text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+#text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
+#text tbody th{width:5.2em;padding-left:0;font-weight:400;color:var(--soft)}
+#text col:first-child{width:5.2em}
+#text .big{font-size:28px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+#text .small{font-size:14px;line-height:1.55;color:var(--soft)}
+#text .cell{padding:12px 8px}#text .cell b{font-size:18px}#text .cell small{font-size:14px}
+#text a{color:var(--water)}
+#text details{border-top:1px solid var(--line);padding-top:4px;margin-top:20px}
+#text summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--water);font-weight:600;list-style:none}
+#text summary::-webkit-details-marker{display:none}
+#text details>div{font-size:15px;line-height:1.65}#text details h2{font-size:17px;margin:16px 0 6px}#text details h3{font-size:16px}
+#note .acts{padding-top:10px}
+
+#pad{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;max-height:94vh;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overscroll-behavior:contain}
+#pad::backdrop{background:#0008}
+#pad form{display:grid;gap:12px;padding:0 16px max(16px,env(safe-area-inset-bottom))}
+#pad header{display:flex;align-items:center;margin:8px -10px -4px 0}
+#pad h2{flex:1;margin:0;font-size:20px}
+#pad header button{height:44px;padding:0 12px;color:var(--water);font-weight:600}
+#pad label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+#pad input:not([type=radio]),#pad textarea{width:100%;border:0;border-radius:12px;background:light-dark(#edf2f3,#1b272b);color:var(--ink);font:inherit;font-size:17px;padding:11px 14px}
+#pad textarea{height:min(34vh,260px);resize:vertical;line-height:1.55}
+#pad ::placeholder{color:var(--soft);opacity:1}
+#pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
+#pad p{font-size:14px;color:var(--warm)}
+@media(min-width:600px){#pad{margin:auto;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop{animation:none}.drop{opacity:1}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill{transition:none}}
 </style>
 </head>
 <body>
 <div id="app" class="home">
-  <header id="bar"><b>四六冲煮</b><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
+  <header id="bar"><b>四六冲煮</b><nav id="tabs" aria-label="页签"><a href="#recipes" id="tab-recipes">配方</a><a href="#notes" id="tab-notes">笔记</a></nav><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
 
   <section id="home">
     <div class="hero">
@@ -154,6 +240,31 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
     <div class="wrap acts">
       <button class="main" id="guide" type="button">咖啡师带我冲</button>
       <div class="side"><button id="direct" type="button">都准备好了，直接冲</button></div>
+    </div>
+  </section>
+
+  <section id="shelf" hidden>
+    <div class="hero">
+      <div class="wrap seek"><input id="find" type="search" autocomplete="off" placeholder="搜笔记" aria-label="搜笔记"><button id="jot" type="button">记一条</button></div>
+      <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
+    </div>
+    <div class="wrap" id="kinds" role="group" aria-label="按类别看"></div>
+    <div class="wrap" id="list"></div>
+    <p class="wrap aside">自己记的只存在这台设备上，换一台看不到，清掉浏览器数据也会没。</p>
+  </section>
+
+  <section id="note" hidden>
+    <div class="hero"><div class="wrap">
+      <button id="up" type="button">‹ 全部笔记</button>
+      <h1 id="name"></h1>
+      <p id="when"></p></div>
+      <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
+    </div>
+    <div class="wrap" id="text"></div>
+    <div class="wrap acts">
+      <p class="tip" id="unsaved" role="alert" hidden>这台设备不让存笔记，关掉页面就没了。先把内容复制到别处。</p>
+      <button class="main" id="try" type="button"></button>
+      <div class="side" id="own"><button id="fix" type="button">修改</button><button id="drop" type="button">删掉</button></div>
     </div>
   </section>
 
@@ -190,6 +301,15 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
   </section>
 
   <dialog id="book" aria-labelledby="book-name"></dialog>
+  <dialog id="pad" aria-labelledby="pad-name"><form id="pad-form" novalidate>
+    <header><h2 id="pad-name">记一条</h2><button type="button" id="pad-close">关闭</button></header>
+    <label for="pad-text">内容<textarea id="pad-text" placeholder="把看到的资料整段粘贴进来，小标题和要点会自动排好"></textarea></label>
+    <label for="pad-title">标题<input id="pad-title" autocomplete="off" placeholder="不填就用第一行"></label>
+    <div class="seg" id="pad-kinds" role="radiogroup" aria-label="类别"></div>
+    <label for="pad-from">出处<input id="pad-from" autocomplete="off" placeholder="网址，或者在哪看到的（可不填）"></label>
+    <p id="pad-hint" role="alert" hidden>还没有内容，先粘贴或写一段。</p>
+    <button class="main" type="submit">存下来</button>
+  </form></dialog>
 </div>
 
 <script>
@@ -439,6 +559,94 @@ function readyLine(plan) {
 /*新配方结束*/
 </script>
 <script>
+/*笔记开始：整理好的笔记写在 NOTES 里，新的放最前面；在页面上「记一条」的只存在那台设备上。怎么加见 README*/
+const KINDS = ["注水", "水温", "研磨", "调味", "豆子", "其他"];
+const RAW = {};
+
+/* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
+function pourArt(circle) {
+  const spin = Array.from({length: 73}, (_, i) => { const a = i / 72 * Math.PI * 6, r = 5 + i / 72 * 38; return `${(80 + r * Math.cos(a)).toFixed(1)} ${(74 + r * Math.sin(a)).toFixed(1)}`; });
+  const ribs = Array.from({length: 24}, (_, i) => { const a = i / 12 * Math.PI, c = Math.cos(a), s = Math.sin(a); return `M${(80 + 57 * c).toFixed(1)} ${(74 + 57 * s).toFixed(1)}L${(80 + 68 * c).toFixed(1)} ${(74 + 68 * s).toFixed(1)}`; }).join("");
+  const grit = Array.from({length: 46}, (_, i) => { const a = i * 2.4, r = 20 + 32 * Math.sqrt(i / 46); return `<circle cx="${(80 + r * Math.cos(a)).toFixed(1)}" cy="${(74 + r * Math.sin(a)).toFixed(1)}" r="${1.6 + i % 3 * .6}"/>`; }).join("");
+  return `<svg viewBox="0 0 160 186" aria-hidden="true" class="${circle ? "" : "fast"}">
+    <circle cx="80" cy="74" r="71" fill="var(--paper)"/><path d="${ribs}" stroke="#00000022" stroke-width="1.500"/>
+    <circle cx="80" cy="74" r="55" fill="var(${circle ? "--mud" : "--bean"})"/>
+    ${circle ? `<circle cx="80" cy="74" r="47" fill="var(--crema)" opacity=".45"/><path class="stream" d="M${spin.join("L")}"/>`
+      : `<g fill="var(--crema)" opacity=".55">${grit}</g><circle class="ring" cx="80" cy="74" r="15"/><circle class="jet" cx="80" cy="74" r="9"/>`}
+    ${(circle ? [3.5] : [1, 2, 3]).map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M80 146c5 6 6 8 6 10a6 6 0 0 1-12 0c0-2 1-4 6-10z"/>`).join("")}
+  </svg>`;
+}
+const pourPair = () => `<div class="pair"><div>${pourArt(true)}<p>绕圈注水<small>搅动大，下水慢</small></p></div><div>${pourArt(false)}<p>中心注水<small>搅动小，下水快</small></p></div></div>`;
+const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+
+const NOTES = [
+  {id: "pour", kind: "注水", at: "2027-01-01", from: "视频笔记", title: "注水技法：绕圈还是中心", recipe: "46", art: pourPair,
+    brief: "绕圈搅动大、更浓；中心搅动小、杂味少。也可以前半绕圈、后半中心。",
+    html: () => `<p class="lead">绕圈注水搅动大，味道提得多、更浓。中心注水搅动小，提得少、杂味也少。没有对错，看你想要什么味道。</p>
+      ${pourPair()}
+      <table><colgroup><col><col><col></colgroup><thead><tr><td></td><th scope="col">绕圈</th><th scope="col">中心</th></tr></thead><tbody>
+        <tr><th scope="row">浓度</th><td class="big">1.77%</td><td class="big">1.69%</td></tr>
+        <tr><th scope="row">粉床</th><td>微粉扬起来，表面像泥</td><td>水直接穿过去，表面粗糙</td></tr>
+        <tr><th scope="row">配研磨</th><td>粗研磨，补上粗粉提得少的不足</td><td>细研磨，免得提过头</td></tr>
+        <tr><th scope="row">什么时候</th><td>想多提出些味道</td><td>喝着有不舒服的味道</td></tr>
+        <tr><th scope="row">谁这么冲</th><td>粕谷哲，四六法</td><td>Chad Wang，世界冠军</td></tr></tbody></table>
+      <p class="small">对比时都是 15 克粉、225 克水，前两段条件一样，用 VST 的浓度计（TDS）测。两杯差约 0.08%；视频里说，差到 0.1% 味道就截然不同。</p>
+      <h2>比赛选手常用：前半绕圈，后半中心</h2>
+      <div class="cells"><div class="cell a" style="flex:1"><b>前半段绕圈</b><small>把味道充分提出来</small></div><div class="cell" style="flex:1"><b>后半段中心</b><small>收住，不带出杂味</small></div></div>`},
+  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46",
+    brief: "前四成的水定酸甜，后六成定浓淡。第一段少就偏甜，后面分得越多越浓。",
+    html: () => `<p class="lead">前四成的水分两次注，定酸甜。后六成的水分几次注，定浓淡。</p>
+      <h2>前两段：第一段少，就偏甜</h2>
+      <table><thead><tr><th scope="col">想要</th><th scope="col">第一段</th><th scope="col">第二段</th></tr></thead><tbody>
+        <tr><td>偏甜</td><td>50 克</td><td>70 克</td></tr><tr><td>均衡</td><td>60 克</td><td>60 克</td></tr><tr><td>偏酸</td><td>70 克</td><td>50 克</td></tr></tbody></table>
+      <p class="small">按 20 克粉、300 克水算。偏酸这一档，公开资料只说第一段多、第二段少，克数是照偏甜反过来定的。</p>
+      <h2>后面几段：分得越多，越浓</h2>
+      <ul><li><b>淡：</b>分 2 段</li><li><b>标准：</b>分 3 段</li><li><b>浓：</b>分 4 段</li></ul>
+      <p class="small">出处：${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}、${link("https://hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya", "HARIO 对他的采访")}、${link("https://pullandpourcoffee.com/v60-4-to-6-method-pour-over/", "Pull & Pour")}</p>`},
+  {id: "heat", kind: "水温", at: "2026-12-31", from: "粕谷哲的店和他的视频", title: "水温：豆子烘得越浅，水越热", recipe: "46",
+    brief: "四六法浅烘 93°C、中烘 88°C、深烘 83°C。带阀门的混合法，后半段要降温。",
+    html: () => `<p class="lead">四六法看豆子分三档。别的配方各有各的温度，带降温的后半段要兑凉水。</p>
+      <h2>四六法</h2>
+      <table><thead><tr><th scope="col">浅烘</th><th scope="col">中烘</th><th scope="col">深烘</th></tr></thead><tbody><tr><td class="big">93°C</td><td class="big">88°C</td><td class="big">83°C</td></tr></tbody></table>
+      <h2>别的配方</h2>
+      <table><thead><tr><th scope="col">配方</th><th scope="col">开头</th><th scope="col">后半段</th></tr></thead><tbody>
+        <tr><td>十次注水</td><td>95～96°C</td><td>不变</td></tr><tr><td>四六冰咖啡</td><td>90°C</td><td>不变</td></tr><tr><td>浸泡补水法</td><td>93°C，暂定</td><td>不变</td></tr>
+        <tr><td>恶魔混合法</td><td>93°C</td><td>70～75°C</td></tr><tr><td>新混合法</td><td>90°C</td><td>70～80°C</td></tr><tr><td>混合冰咖啡</td><td>93°C</td><td>约 70°C</td></tr></tbody></table>
+      <p class="small">浸泡补水法的视频里没报水温，这里按他常用的 93°C。四六法的温度出自${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}。</p>`},
+  {id: "grind", kind: "研磨", at: "2026-12-31", from: "粕谷哲各个配方的说明", title: "每个配方磨多粗", recipe: "neo",
+    brief: "十次注水最粗，像粗海盐；四六法像粗砂糖；恶魔混合法要细，像细砂糖。",
+    html: () => `<p class="lead">十次注水磨得最粗。恶魔混合法和混合冰咖啡要比平常手冲细一点。</p>
+      <table><thead><tr><th scope="col">配方</th><th scope="col">多粗</th><th scope="col">磨豆机</th></tr></thead><tbody>
+        <tr><td>十次注水</td><td>像粗海盐</td><td>C40 约 40～45 格</td></tr><tr><td>四六法</td><td>像粗砂糖</td><td></td></tr><tr><td>新混合法</td><td>比平常手冲粗一点</td><td>C40 约 28 格</td></tr>
+        <tr><td>浸泡补水法</td><td>中细</td><td></td></tr><tr><td>四六冰咖啡</td><td>中细</td><td></td></tr><tr><td>恶魔混合法</td><td>像细砂糖</td><td>C40 约 20 格</td></tr><tr><td>混合冰咖啡</td><td>像细砂糖</td><td>泰摩 C2 约 18 格</td></tr></tbody></table>
+      <h2>喝了以后怎么调</h2>
+      <ul><li><b>喝着淡：</b>下次磨细一点</li><li><b>太浓、发苦：</b>下次磨粗一点</li><li><b>水下得特别慢：</b>磨细了，下次调粗</li></ul>`},
+];
+
+const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* 把粘贴进来的文字排好：* 和 - 开头的是要点，1. 开头的是小标题，后面跟着正文的单独一行短句也当标题 */
+function tidy(text) {
+  let html = "", list = false;
+  const end = () => { if (list) html += "</ul>"; list = false; };
+  const bold = t => esc(t).replace(/^([^：:。，]{1,24})([：:])(?!\/\/)/, "<b>$1$2</b>");
+  const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const short = x => !!x && x.length <= 20 && !/[。，；！？.,;!?：:]$/.test(x) && !/\d/.test(x) && !/^[*\-•·]/.test(x);
+  for (const [i, line] of lines.entries()) {
+    const point = line.match(/^[*\-•·]\s+(.+)/), step = line.match(/^\d{1,2}[.、．]\s*(\D.*)/), head = line.match(/^#{1,4}\s+(.+)/);
+    if (!/[\p{L}\p{N}]/u.test(line)) { end(); continue; }
+    if (point) { html += (list ? "" : "<ul>") + `<li>${bold(point[1])}</li>`; list = true; continue; }
+    end();
+    if (head) html += `<h2>${esc(head[1])}</h2>`;
+    else if (step) html += step[1].length <= 40 ? `<h3>${esc(step[1])}</h3>` : `<p>${bold(line)}</p>`;
+    else if (short(line) && lines[i + 1] && !short(lines[i + 1])) html += `<h2>${esc(line)}</h2>`;
+    else html += `<p>${bold(line)}</p>`;
+  }
+  end();
+  return html;
+}
+/*笔记结束*/
+</script>
+<script>
 {
 const $ = id => document.getElementById(id);
 const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -446,7 +654,7 @@ const KEY = "four-six";
 /* true：放录好的「月」，只能自己用。false：分享版，用打开页面的人手机自带的声音。分享版由 ./build.sh share 生成，别手改 */
 const RECORDED = false;
 const state = {recipe: "46", coffee: "20", taste: "balanced", strength: "standard", roast: "light", muted: false,
-  phase: "home", step: 0, coached: false, zero: 0, cue: 0};
+  phase: "home", tab: "recipes", open: "", step: 0, coached: false, zero: 0, cue: 0};
 let plan, steps, cues, timer, sure = 0;
 
 /* ---------- 声音：嘀和叮现场合成，说话用录好的「月」，没有录音就用手机自带的 ---------- */
@@ -615,8 +823,10 @@ function paintPrep() {
 }
 function show(phase) {
   state.phase = phase;
-  $("app").className = phase;
-  for (const id of ["home", "prep", "brew"]) $(id).hidden = id !== (phase === "done" ? "brew" : phase);
+  const page = phase === "done" ? "brew" : phase !== "home" || state.tab !== "notes" ? phase : state.open ? "note" : "shelf";
+  $("app").className = phase + (page === "shelf" || page === "note" ? " notes" : "");
+  for (const id of ["home", "prep", "brew", "shelf", "note"]) $(id).hidden = id !== page;
+  for (const id of ["recipes", "notes"]) $("tab-" + id)[id === state.tab ? "setAttribute" : "removeAttribute"]("aria-current", "page");
   scrollTo(0, 0);
 }
 
@@ -730,7 +940,8 @@ $("stop").onclick = () => {
 };
 $("mute").onclick = () => { state.muted = !state.muted; if (state.muted) hush(); else wakeAudio(); save(); paintMute(); };
 addEventListener("keydown", e => {
-  if (e.isComposing || e.keyCode === 229 || $("book").open) return;
+  if (e.isComposing || e.keyCode === 229 || $("book").open || $("pad").open) return;
+  if (state.phase === "home" && state.tab === "notes") { if (e.key === "Escape" && state.open) location.hash = "notes"; return; }
   if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
     e.preventDefault();
     if (state.phase === "home") begin(true); else if (state.phase === "prep") go(state.step + 1); else if (state.phase === "done") home();
@@ -743,6 +954,108 @@ document.addEventListener("visibilitychange", () => {
   stayAwake();
 });
 addEventListener("pointerdown", () => { if (state.phase !== "home") wakeAudio(); });
+
+/* ---------- 笔记页签 ---------- */
+const SHELF = "four-six-notes", DRAFT = "four-six-draft";
+let mine = [], kind = "全部", editing = "", dropAt = 0, stuck = false;
+const allNotes = () => [...mine, ...NOTES];
+const day = at => { const [y, m, d] = at.split("-").map(Number); return `${y} 年 ${m} 月 ${d} 日`; };
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, "0")).join("-"); };
+const plainText = n => n.text ?? [n.brief, n.html().replace(/<[^>]+>/g, " "), RAW[n.id]].join(" ");
+const padKind = () => document.querySelector("#pad-kinds :checked")?.value || "其他";
+const padNow = () => ({on: $("pad").open, editing, text: $("pad-text").value, title: $("pad-title").value, from: $("pad-from").value, kind: padKind()});
+/* 存之前先读一遍：另一个窗口刚记的不能盖掉。这台设备不让存（stuck）就只留在眼前这一页，并说清楚 */
+function readMine() { if (stuck) return; try { const old = JSON.parse(localStorage.getItem(SHELF)); if (Array.isArray(old)) mine = old; } catch {} }
+function keepMine() {
+  try { localStorage.setItem(SHELF, JSON.stringify(mine)); stuck = false; } catch { stuck = true; }
+  try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+}
+function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch {} }
+function keepDraft(p) { try { if (p?.text || p?.title || p?.from) localStorage.setItem(DRAFT, JSON.stringify(p)); else localStorage.removeItem(DRAFT); } catch {} }
+addEventListener("storage", e => { if (e.key === SHELF) { readMine(); if (state.phase === "home" && state.tab === "notes" && !$("pad").open) route({}); } });
+
+function paintShelf() {
+  const list = allNotes(), words = $("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const kinds = KINDS.filter(k => list.some(n => n.kind === k));
+  if (kind !== "全部" && !kinds.includes(kind)) kind = "全部";
+  $("kinds").innerHTML = ["全部", ...kinds].map(k => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${k}<small>${k === "全部" ? list.length : list.filter(n => n.kind === k).length}</small></button>`).join("");
+  const found = list.filter(n => (kind === "全部" || n.kind === kind) && words.every(w => (n.title + n.kind + (n.from || "") + plainText(n)).toLowerCase().includes(w)));
+  $("list").innerHTML = found.map(n => `<a class="leaf" href="#note-${esc(n.id)}">${n.art && !words.length ? n.art() : ""}<b>${esc(n.title)}</b><span>${esc(n.brief ?? n.text.replace(/(^|\n)\s*[*\-•·#]+\s*/g, "$1").replace(/\s+/g, " ").trim().slice(0, 120))}</span><small><em>${esc(n.kind)}</em>${day(n.at)}</small></a>`).join("")
+    || `<p class="none">没有找到。换个词，或者点「全部」再看。</p>`;
+}
+function paintNote() {
+  const n = allNotes().find(x => x.id === state.open);
+  if (!n) { state.open = ""; return; }
+  $("name").textContent = n.title;
+  $("when").textContent = `${n.kind}，${day(n.at)}收的`;
+  const web = /^https?:\/\/\S+$/.test(n.from || "");
+  $("text").innerHTML = (n.html ? n.html() : tidy(n.text)) + (n.from ? `<p class="small">${n.html ? "来自" : "出处"}：${web ? link(esc(n.from), esc(n.from)) : esc(n.from)}</p>` : "")
+    + (RAW[n.id] ? `<details><summary>看原文</summary><div>${tidy(RAW[n.id])}</div></details>` : "");
+  $("try").hidden = !n.recipe; $("own").hidden = !!n.html; $("unsaved").hidden = !stuck || !!n.html;
+  if (n.recipe) $("try").textContent = `用${recipeOf(n.recipe).name}冲一杯`;
+  $("drop").textContent = "删掉"; dropAt = 0;
+}
+/* 页签和每篇笔记都有自己的地址，手机上往回划就能退回列表 */
+function route(e) {
+  if (state.phase !== "home") return;
+  const at = location.hash.slice(1);
+  if (at || e) { state.tab = /^note/.test(at) ? "notes" : "recipes"; state.open = at.startsWith("note-") ? at.slice(5) : ""; }
+  if (state.tab === "notes") { paintShelf(); if (state.open) paintNote(); }
+  show("home");
+}
+addEventListener("hashchange", route);
+/* 地址没变时浏览器不报信（比如冲煮中误触过返回），点页签自己走一遍 */
+$("tabs").onclick = e => { const a = e.target.closest("a"); if (a && a.hash === location.hash) route({}); };
+function loadNotes(kept) {
+  readMine();
+  $("pad-kinds").innerHTML = KINDS.map(k => `<label><input type="radio" name="pad-kind" value="${k}">${k}</label>`).join("");
+  fillPad(kept?.pad || readDraft()); editing = kept?.pad?.editing || "";
+  if (kept?.pad?.on) openPad();
+}
+function fillPad(p) {
+  $("pad-text").value = p?.text || ""; $("pad-title").value = p?.title || ""; $("pad-from").value = p?.from || "";
+  document.querySelectorAll("#pad-kinds input").forEach(x => x.checked = x.value === (p?.kind || "其他"));
+}
+function openPad() { $("pad-name").textContent = editing ? "修改笔记" : "记一条"; $("pad-close").textContent = editing ? "不改了" : "关闭"; $("pad-hint").hidden = true; if (!$("pad").open) $("pad").showModal(); $("pad-text").focus(); }
+/* 改完或不改了，把没写完的那条新笔记放回来。浏览器的 close 要等画下一帧才报，页面在后台就一直不来，所以自己关的当场就清；它只管按 Esc 关的 */
+function closePad() { if ($("pad").open) $("pad").close(); if (editing) { editing = ""; fillPad(readDraft()); } }
+$("pad").addEventListener("close", () => { if (!$("pad").open) closePad(); });
+
+$("find").addEventListener("input", paintShelf);
+$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { kind = b.dataset.kind; paintShelf(); } };
+$("up").onclick = () => { location.hash = "notes"; };
+$("jot").onclick = () => openPad();
+$("pad-close").onclick = closePad;
+$("pad").addEventListener("input", () => { $("pad-hint").hidden = true; if (!editing) keepDraft(padNow()); });
+$("pad-form").onsubmit = e => {
+  e.preventDefault();
+  const p = padNow(), lines = p.text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!lines.length) { $("pad-hint").hidden = false; $("pad-text").focus(); return; }
+  const first = lines[0].replace(/^[#*\-•·\s]+/, ""), title = p.title.trim() || (first.length > 40 ? first.slice(0, 40) + "…" : first);
+  /* 标题就是第一行时，正文里不再重复一遍 */
+  const text = !p.title.trim() && lines.length > 1 && first.length <= 40 ? p.text.replace(/^\s*[^\n]*\n/, "") : p.text;
+  readMine();
+  const old = mine.find(n => n.id === editing), id = old?.id || "my" + Date.now().toString(36);
+  const fresh = {id, kind: p.kind, at: old?.at || today(), from: p.from.trim(), title, text};
+  mine = old ? mine.map(n => n === old ? fresh : n) : [fresh, ...mine];
+  keepMine();
+  if (!editing) { keepDraft(); fillPad(); }
+  closePad();
+  kind = "全部"; $("find").value = "";
+  if (location.hash === "#note-" + id) route({}); else location.hash = "note-" + id;
+};
+$("fix").onclick = () => { const n = mine.find(x => x.id === state.open); if (n) { fillPad(n); editing = n.id; openPad(); } };
+$("drop").onclick = () => {
+  if (Date.now() - dropAt > 3000) { dropAt = Date.now(); $("drop").textContent = "再点一下，删掉这条"; setTimeout(() => { if (Date.now() - dropAt >= 3000) $("drop").textContent = "删掉"; }, 3050); return; }
+  readMine(); mine = mine.filter(n => n.id !== state.open); keepMine(); location.hash = "notes";
+};
+/* 从笔记去冲：换到那个配方，回配方页签 */
+$("try").onclick = () => {
+  const n = allNotes().find(x => x.id === state.open); if (!n?.recipe) return;
+  const [low, high] = recipeOf(state.recipe = n.recipe).range, v = parseCoffee(state.coffee) ?? 20;
+  state.coffee = $("coffee").value = String(Math.min(high, Math.max(low, v))); save(); paintHome();
+  location.hash = "recipes";
+};
 
 /* ---------- 开机：接上次的设置；页面更新时正在冲也接着冲 ---------- */
 function start(kept) {
@@ -760,9 +1073,10 @@ function start(kept) {
   if (plan && state.phase === "prep") { steps = stepsFor(plan, state.roast); show("prep"); paintPrep(); }
   else if (plan && state.phase === "brew") run();
   else show("home");
+  loadNotes(kept); route();
 }
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({...state}));
+hot?.snapshot?.(() => ({...state, pad: padNow()}));
 if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
 }
 </script>
