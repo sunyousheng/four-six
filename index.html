@@ -357,6 +357,13 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .t-down{animation:t-fall 1.8s ease-in calc(var(--n)*-.3s) infinite}.t-rise{animation:t-lift 7s ease-in-out calc(var(--n)*-3s) infinite}
 @keyframes t-fall{0%{transform:none;opacity:0}12%{opacity:1}55%{transform:translate(var(--x),var(--y))}90%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 34px));opacity:0}}
 @keyframes t-lift{0%,15%{transform:none;opacity:1}75%{transform:translateY(-26px);opacity:1}90%{transform:translateY(-28px);opacity:0}91%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.panel{display:flex;justify-content:space-around;width:230px;margin:-2px auto 10px;padding:7px 10px;border-radius:6px 6px 14px 14px;background:#10242c;color:#8fe3f7;font-size:25px;font-weight:700;line-height:34px;font-variant-numeric:tabular-nums}
+.roll{height:34px;overflow:hidden}.roll span{display:block;height:34px;white-space:nowrap}.roll>div{transform:translateY(-80%);animation:roll 14s step-end infinite}
+@keyframes roll{0%{transform:none}21.43%{transform:translateY(-20%)}42.86%{transform:translateY(-40%)}64.29%{transform:translateY(-60%)}78.57%,100%{transform:translateY(-80%)}}
+.swirl{animation:swirl 1.8s linear calc(var(--n)*-.3s) infinite}@keyframes swirl{0%,100%{transform:none}25%{transform:translate(calc(var(--d)*7px),-8px)}50%{transform:translate(calc(var(--d)*14px),1px)}75%{transform:translate(calc(var(--d)*7px),9px)}}
+.gauge.grams u{animation:grams 5s ease-in-out infinite alternate}@keyframes grams{from{left:27%}to{left:73%}}
+#text .show svg.mixed-jug{height:130px;overflow:visible}.m-jug{transform-origin:60px 100px;animation:m-jug 6s ease-in-out infinite}.m-even{opacity:0;animation:m-even 6s linear infinite}
+@keyframes m-jug{0%,20%,62%,100%{transform:none}26%,40%,54%{transform:rotate(9deg)}33%,47%{transform:rotate(-9deg)}}@keyframes m-even{0%,24%{opacity:0}58%,97%{opacity:1}100%{opacity:0}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -385,7 +392,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.t-down,.t-rise,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1020,6 +1027,33 @@ RAW.devil = `这套使用 Hario Switch（聪明杯） 的冲煮方案被粕谷�
 * 在约 1 分 45 秒时打开阀门，让咖啡液自然滤出。
 7. 结束萃取（约 3:00）
 * 理想状态下约在 3 分钟左右滴滤完成。若达到 3 分钟时杯内仍有积水，无需再等可直接移开滤杯结束萃取（若因此觉得成品偏浓，事后适量兑入热水即可）。`;
+RAW.start = `这期面向初学者的讲解还原了粕谷哲在世界咖啡冲煮大赛夺冠时所用的**“4:6 法”基础配方**，重点在于用简单的知识替代高难度技巧，让任何人都能在家稳定冲出美味的咖啡。
+
+一、 核心摘要
+* “知识大于技巧”的冠军理念：粕谷哲认为冲出好咖啡靠的不是高超手法，而是正确的知识，这也是他能在不到三年内夺得世界冠军的原因。
+* 三大核心要素：整套方法围绕粗研磨与精准的注水时机展开，并高度依赖带计时器的电子秤来精确控制重量与时间，从而让普通人也能完全复刻冠军味道。
+* 极高的容错率与风味表现：由于采用粗研磨，哪怕注水时略有失误也不会明显影响风味；同时粗研磨能让咖啡复杂的风味层次更容易被捕捉到。
+
+二、 技术原理
+1. 首注“松弛细胞”：第 1 次注水时将全部咖啡粉一次性浸湿，目的是让咖啡细胞舒缓松弛，使其处于更容易释放风味成分的状态。
+2. “滴干再注水”实现粗粉高浓度萃取：每次必须等滤杯中的热水几乎完全滴落至分享壶后，再进行下一次注水。这一机制让粗研磨的咖啡粉也能萃取出足够的浓度与醇厚感。
+3. 大水流搅拌与抬高水位：后段采用相对有力、甚至猛烈的水流注水，利用水流搅拌滤杯内的咖啡粉并抬高水位，从而在粗研磨条件下依然保证均匀萃取与扎实浓度。
+4. 宽松的重量误差容忍度：注水过程中即使比目标多或少 ±5g 左右，也完全不必担心，对成品风味几乎没有负面影响。
+
+三、 详细步骤
+1. 所需道具与准备
+* 核心器具：滤杯、分享壶（或直接用杯子）、滤纸、手冲壶（若使用细口壶会更容易控水），以及最关键的带计时器电子秤（也可用厨房秤搭配独立计时器代替）。
+* 磨豆与粗细：使用电动或手动磨豆机在冲煮前现磨最佳；若让咖啡店代磨，可请店家**“磨得稍微粗一点”**。
+* 温杯与润纸：用热水充分打湿滤纸以去除纸味，同时温热滤杯与分享壶；倒入咖啡粉后将粉床表面轻轻拍平。
+2. 五段式注水流程（总计 300g 水）
+* 0:00（第 1 注：50g）：启动计时器，向全体咖啡粉均匀且一次性注入 50g 热水，充分浸湿粉层。
+* 0:40（第 2 注：+70g，累计 120g）：等待至 40 秒时，较为有力地注水至电子秤显示 120g。随后等待滤杯中的水几乎全部滴入分享壶后再进行下一注。
+* 1:30（第 3 注：+60g，累计 180g）：在 1 分 30 秒时注入 60g 热水，使累计水量达到 180g。
+* 2:10（第 4 注：+60g，累计 240g）：在 2 分 10 秒时继续注入 60g 热水，注水时稍微用力，想象让水流充分搅拌滤杯内的咖啡粉。
+* 2:40（第 5 注：+60g，累计 300g）：在 2 分 40 秒时用力注入最后的 60g 热水，抬高水位以完成均匀萃取。
+3. 完成与摇匀
+* 约在 3 分 30 秒时所有咖啡液滴滤完成。
+* 移开滤杯后，充分晃动分享壶，消除壶内上下层的浓度差，使其均匀后再倒入咖啡杯中享用。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1184,9 +1218,63 @@ const gushPair = () => `<div class="pair"><div>${gushArt("slow")}<p>慢慢倒<sm
 const samePair = () => `<div class="pair"><div>${grindArt(10, "mid")}<p>四六法<small>磨得粗，注 5 次，3 分半</small></p></div><div>${grindArt(4.8, "mid")}<p>一投式<small>磨得细一些，注 1 次，1 分半</small></p></div></div>`;
 /* 从 45 秒到 2 分 15 秒的一条尺子，看滴完的时间落在哪一段 */
 const timeGauge = () => `<div class="gauge" aria-hidden="true"><div><i style="flex:15">磨粗了</i><i style="flex:15"></i><i class="ok" style="flex:30">正好</i><i style="flex:15"></i><i style="flex:15">磨细了</i></div><u></u><p>${[["1 分", 16.7], ["1:15", 33.3], ["1:45", 66.7], ["2 分", 83.3]].map(([t, x]) => `<span style="left:${x}%">${t}</span>`).join("")}</p></div>`;
+/* 四六法入门：滤杯坐在秤上，秤上的时间和克数跟着每次注水跳 */
+const startTimes = [["0:00", 50], ["0:40", 120], ["1:30", 180], ["2:10", 240], ["2:40", 300]];
+const startShow = () => `<div class="show fast">${sixArt()}<div class="panel" aria-hidden="true">${[0, 1].map(k => `<div class="roll"><div>${startTimes.map(x => `<span>${x[k]}${k ? " 克" : ""}</span>`).join("")}</div></div>`).join("")}</div><p>一路只看两个数<small>几分几秒了，秤上到几克了</small></p></div>`;
+/* 水流大，粉被冲得翻起来，水位也高；水流小，粉不怎么动 */
+function stirArt(strong) {
+  const id = "st" + ++cones, grit = [], top = strong ? 78 : 56, lake = strong ? 24 : 48;
+  for (let y = top + 3, row = 0; y < 106; y += 6.3, row++) for (let x = 22 + row % 2 * 3.5; x < 100; x += 7) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3"/>`);
+  const loose = strong ? [[30, 42], [40, 54], [48, 66], [34, 48], [44, 40], [50, 52], [90, 42], [80, 54], [72, 66], [86, 48], [76, 40], [70, 52]] : [];
+  return `<svg viewBox="0 0 120 152" aria-hidden="true">
+    <clipPath id="${id}"><path d="M13 22H107L70 105H50Z"/></clipPath><path d="M7 12H113L73 108H47Z" fill="var(--paper)"/>
+    <g clip-path="url(#${id})"><path class="still" d="M0 ${lake}H120V106H0Z"/><path d="M0 ${top}H120V108H0Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    <path d="M60 0V${strong ? 74 : 50}" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="${strong ? 10 : 3}" stroke-linecap="round"/>
+    <g fill="var(--bean)">${loose.map(([x, y], i) => `<circle class="swirl" style="--d:${x < 60 ? 1 : -1};--n:${i % 6}" cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+    ${[1, 2, 3].slice(strong ? 0 : 2).map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 106c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}
+  </svg>`;
+}
+const stirPair = () => `<div class="pair"><div>${stirArt()}<p>水流小<small>粉不怎么动，水位低</small></p></div><div>${stirArt(true)}<p>水流大<small>粉翻起来，水位高，出得匀</small></p></div></div>`;
+/* 秤上差 5 克以内都算对 */
+const gramGauge = () => `<div class="gauge grams" aria-hidden="true"><div><i style="flex:20">少了</i><i class="ok" style="flex:60">都行</i><i style="flex:20">多了</i></div><u></u><p>${[["115 克", 20], ["要注到 120 克", 50], ["125 克", 80]].map(([t, x]) => `<span style="left:${x}%">${t}</span>`).join("")}</p></div>`;
+/* 壶里上下浓淡不一样，晃一晃就匀了 */
+function mixArt() {
+  const id = "mx" + ++cones, jug = "M34 12H86L98 86a10 10 0 0 1-10 11H32a10 10 0 0 1-10-11Z";
+  return `<svg class="mixed-jug" viewBox="0 0 120 106" aria-hidden="true"><clipPath id="${id}"><path d="${jug}"/></clipPath>
+    <g class="m-jug"><g clip-path="url(#${id})"><path d="M0 40H120V62H0Z" fill="#b98556"/><path d="M0 60H120V80H0Z" fill="#8a5733"/><path d="M0 78H120V100H0Z" fill="#4a2815"/><path class="m-even" d="M0 40H120V100H0Z" fill="#7d4c2c"/></g>
+    <path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2.500"/></g></svg>`;
+}
+const mixShow = () => `<div class="show">${mixArt()}<p>晃一晃，上下一样浓<small>刚滴完时，壶里上面和下面浓淡不一样</small></p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "start", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法入门：会看秤和表就行", recipe: "46", art: stirPair,
+    brief: "不靠手法，靠一台带计时的秤。水流大一点，差 5 克以内都没关系。",
+    html: () => `<p class="lead">冲好咖啡靠的是知识，不是手法。有一台带计时的秤，到点注水，看着克数停，第一次也能冲稳。</p>
+      ${startShow()}
+      <p class="small">这是粕谷哲拿世界冠军用的基础配方。他说自己不到三年就拿了冠军，靠的就是懂道理，不是手巧。</p>
+      <h2>要备什么</h2>
+      <ul><li><b>带计时的秤：</b>最要紧。没有的话，厨房秤加一个计时器也行。</li><li><b>滤杯、滤纸、壶：</b>没有分享壶，直接滴进杯子里也行。</li><li><b>手冲壶：</b>壶嘴细的更好控制。</li><li><b>豆子：</b>冲之前现磨最好。让店里磨，就说「磨得稍微粗一点」。</li></ul>
+      <h2>怎么冲</h2>
+      <p>先用热水把滤纸冲湿，滤杯和壶也就烫热了。倒进咖啡粉，轻轻拍平。一共注 300 克水，按四六法配 20 克粉。</p>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>注 50 克，把粉全浇湿</td></tr>
+        <tr><th scope="row">0:40</th><td>用点力，注到 120 克</td></tr>
+        <tr><th scope="row">1:30</th><td>注到 180 克</td></tr>
+        <tr><th scope="row">2:10</th><td>用点力，注到 240 克，让水把粉搅起来</td></tr>
+        <tr><th scope="row">2:40</th><td>用力注到 300 克，把水位抬高</td></tr>
+        <tr><th scope="row">3:30</th><td>滴完了，拿开滤杯</td></tr></tbody></table>
+      <p class="small">克数就是小程序里口味选「偏甜」那一档。小程序照他店里公布的时间，第 2、4、5 次各晚 5 秒。差这几秒不要紧，等水差不多滴完再注就对。</p>
+      <h2>水流要大一点</h2>
+      ${stirPair()}
+      <p>粉磨得粗，味道出得慢。水冲得有力，粉就翻起来，水位也高，味道出得匀、出得够。</p>
+      <h2>差几克没关系</h2>
+      ${gramGauge()}
+      <p>粉磨得粗，就不怕小失误。多注或者少注 5 克左右，几乎喝不出来，接着往下冲就行。</p>
+      <h2>为什么要分次注</h2>
+      <ul><li><b>第一次：</b>把粉全浇湿，粉松开了，味道才容易出来。见<a href="#note-bloom">闷蒸：水量和水温</a>。</li><li><b>后面几次：</b>等水差不多滴完再注，粗粉也能冲得够浓。见<a href="#note-six">四六法：分五次注，滴干再注</a>。</li></ul>
+      <h2>倒之前，把壶晃匀</h2>
+      ${mixShow()}`},
   {id: "devil", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "恶魔混合法：先开着滴，再关上泡", recipe: "devil", explains: "devil", art: devilPair,
     brief: "前 120 克用 93°C 的水开着滴，1 分 15 秒关上阀门，改用约 75°C 的水泡 30 秒。",
     html: () => `<p class="lead">平常用 Switch 是先关上泡、再打开滴，这个正好反过来：先开着滴，再关上泡。前面水要烫，后面水要降下来。</p>
