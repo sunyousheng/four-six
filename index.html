@@ -383,6 +383,22 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes o-drip{0%{opacity:0}5%{opacity:1}21%{opacity:0}27%{opacity:1}90%,100%{opacity:0}}
 @keyframes o-cup{0%,5%{transform:scaleY(0)}21%,27%{transform:scaleY(.12)}50%{transform:scaleY(.4)}90%,98%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
 .a-steps.three.og>div+div{animation-name:o-now}@keyframes o-now{0%{clip-path:inset(0 66.6% 0 0)}25%{clip-path:inset(0 33.3% 0 33.3%)}50%,100%{clip-path:inset(0 0 0 66.6%)}}
+/* 恶魔手法改良版：图还是恶魔混合法那张，时间换一套 */
+.rik .d-lake{animation-name:r-lake}.rik .d-hot{animation-name:r-hot}.rik .d-cool{animation-name:r-cool}.rik .d-run{animation-name:r-run}.rik .d-drip{animation-name:r-drip}.rik .d-cup{animation-name:r-cup}
+.rik .d-tap circle{animation-name:r-tap}.rik .d-tap path{animation-name:r-bar}.devil.rik .d-open{animation-name:r-open}.devil.rik .d-shut{animation-name:r-shut}.a-steps.devil.rik>div+div{animation-name:r-now}
+@keyframes r-lake{0%{transform:translateY(42px)}5.3%{transform:translateY(33px)}14%,26.7%{transform:translateY(42px)}34.7%{transform:translateY(26px)}46.7%{transform:translateY(40px)}61%,66.7%{transform:none}70%{transform:translateY(14px)}75%{transform:translateY(25px)}82%{transform:translateY(34px)}93%,100%{transform:translateY(42px)}}
+@keyframes r-hot{0%{opacity:1}5.3%{opacity:0}26.7%{opacity:1}34.7%,100%{opacity:0}}@keyframes r-cool{0%{opacity:0}46.7%{opacity:1}61%,100%{opacity:0}}
+@keyframes r-run{0%{opacity:0}66.7%{opacity:1}75%,100%{opacity:0}}@keyframes r-drip{0%{opacity:0}3%{opacity:1}14%{opacity:0}28.5%{opacity:1}46.7%{opacity:0}75%{opacity:1}93%,100%{opacity:0}}
+@keyframes r-tap{0%{fill:var(--water)}46.7%{fill:var(--warm)}66.7%,100%{fill:var(--water)}}@keyframes r-bar{0%{transform:rotate(90deg)}46.7%{transform:none}66.7%,100%{transform:rotate(90deg)}}
+@keyframes r-open{0%{opacity:1}46.7%{opacity:0}66.7%,100%{opacity:1}}@keyframes r-shut{0%{opacity:0}46.7%{opacity:1}66.7%,100%{opacity:0}}
+@keyframes r-cup{0%,3%{transform:scaleY(0)}14%,28.5%{transform:scaleY(.04)}46.7%,66.7%{transform:scaleY(.23)}70%{transform:scaleY(.48)}75%{transform:scaleY(.66)}82%{transform:scaleY(.78)}93%,98.5%{transform:scaleY(.85)}100%{transform:scaleY(0)}}
+@keyframes r-now{0%{clip-path:inset(0 75% 0 0)}26.7%{clip-path:inset(0 50% 0 25%)}46.7%{clip-path:inset(0 25% 0 50%)}66.7%,100%{clip-path:inset(0 0 0 75%)}}
+.r-dive{transform:translateY(calc(var(--n)*13px));animation:r-dive 1.5s linear calc(var(--n)*-.5s) infinite}@keyframes r-dive{0%{transform:translateY(-20px);opacity:0}15%,85%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.r-swing{animation:r-swing 1.3s ease-in-out infinite alternate}@keyframes r-swing{from{transform:translateX(-28px)}to{transform:translateX(28px)}}
+.r-time{max-width:150px;height:12px;margin:8px auto;border-radius:6px;background:light-dark(#e6ecee,#26343a);overflow:hidden}.r-time i{display:block;width:40%;height:100%;border-radius:6px;background:var(--water);animation:r-short 6s linear infinite}.r-time.long i{width:85%;animation-name:r-long}
+@keyframes r-short{0%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0)}}@keyframes r-long{0%{clip-path:inset(0 100% 0 0)}64%,100%{clip-path:inset(0)}}
+.r-bud,.r-thin,.r-full{transform-origin:60px 48px;animation:r-full 5s ease-in-out infinite}.r-bud{transform:scale(.5);animation-name:r-bud}
+@keyframes r-full{0%,8%{transform:scale(.4)}45%,92%{transform:none}100%{transform:scale(.4)}}@keyframes r-bud{0%,100%{transform:scale(.46)}50%{transform:scale(.52)}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -411,7 +427,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1107,6 +1123,36 @@ RAW.origami = `ORIGAMI DRIPPER（折纸滤杯）由 TRUNK COFFEE 创始人铃木
 * 最后两注（中心注水）：最后两次注水改用中心注水，尽量不搅动粉层、降低后期萃取率，仅用来调节浓度并防止析出杂味，最后等待完全滴干。
 3. 出杯与混匀
 * 萃取结束后，仅靠摇晃分享壶很难让壶内上下层的浓度完全均匀；若是多人分享，建议使用勺子将上下层彻底搅拌均匀（或倒入另一个容器混匀）后再分杯享用。`;
+RAW.rikuto = `这段内容记录了世界冲煮冠军粕谷哲团队（Philocoffea）的首席咖啡师 Rikuto 受邀来台客座时，现场演示并解析其门店最新的手冲方案——“恶魔手法（聪明杯 Switch 配方）改良版”。
+
+一、 核心摘要
+* “恶魔手法”的实战改良版：Rikuto 带来了他们团队最新在使用的 Switch（聪明杯）改良配方。不同于固定不变的死板参数，他强调这只是一个可根据实际情况灵活控制的基础框架（Recipe, not a rule）。
+* 跨门店的环境适配与调参：面对新门店不同的磨豆机、水质和吧台环境，咖啡师必须重新校准所有参数。品评与调试的核心在于观察咖啡的余韵（Aftertaste）长度、口感是否圆润不干涩，以及第一口进入口腔时风味能否**“开花（绽放）”**，而非在舌头上显得尖锐刺激。
+* 极致的冲前细节：日本咖啡师在操作中非常注重手选挑豆（Picking）以及预热注水壶管路等细节，以确保风味的纯净度与闷蒸温度的稳定。
+
+二、 技术原理
+1. “研磨度 × 萃取时间”的动态平衡
+* 细研磨配短时间，粗研磨配长时间：如果磨豆机研磨偏细，就需要缩短冲煮与浸泡时间；若研磨较粗，则可相应拉长萃取时间。
+* 风味诊断与修正：当喝起来觉得风味发闷、暗沉且“没有开花”时，说明研磨偏细，需要向粗调整；当风味已经明亮但口感显得单薄时，则通过拉长萃取时间来增加饱满度。
+2. 按烘焙度设定水温
+* 浅烘至中浅烘的咖啡豆设定在 90℃ 左右；总体原则是烘焙度越浅，水温越高，烘焙度越深，水温越低。
+3. 前段“深刺中心” + 后段“关闭浸泡”
+* 前段阀门开启：注水重心放在非常深入的中心注水（Center very deep），让水流直接穿透至咖啡粉床底部，仅辅以少量绕圈来混匀，避免过度搅动带来杂味。
+* 后段阀门关闭：在 1 分 10 秒时关闭 Switch 阀门转为浸泡式萃取，于 1 分 40 秒开启阀门滤出，藉此平衡醇厚度与风味融合度。
+4. 防降温与去瑕疵处理
+* 预热壶嘴/管路：闷蒸阶段水量本就很少，若壶嘴温度偏低会导致热水明显降温；因此正式注水前先倒出少许热水温热壶管，能稳定闷蒸水温。
+* 挑除瑕疵豆：尤其是拼配豆（Blend）中容易混入颜色过深、过浅、虫蛀或破碎的豆子，冲前挑除并重新称重，能显著提升干净度。
+
+三、 具体操作步骤（改良版 Switch 配方）
+1. 冲前准备
+* 手选挑豆与复称：检查豆貌与烘焙色泽，挑除过深、过浅、虫蛀或破碎的瑕疵豆后，重新称量确认粉重。
+* 润湿滤纸与温壶：先用热水打湿滤纸（确保滤纸贴合杯壁并形成支撑结构），同时温热下壶；倒入咖啡粉后将粉床轻轻拍平（Flat）。
+* 控温与预热管路：将水温设定在 90℃（针对浅至中浅烘豆），并在正式注水前先让壶嘴流出一点热水以预热管路。
+2. 分段注水流程（总水量 300g）
+* 第 1 注（0:00 闷蒸，阀门开启）：从中心开始注水，针对风味极其明亮的豆子注入 50g 热水（常规传统豆可用 40g），等待 40 秒完成闷蒸。
+* 第 2 注（0:40 后，阀门开启）：先向中心注水，接着画 1 圈充分混匀，随后持续深注中心直至水流穿透粉床底部，将总水量注至 120g。
+* 第 3 注（1:10 关闭 Switch 阀门）：在 1 分 10 秒时关闭阀门，在“中心注水”与“绕圈注水”之间交替（绕约两圈后回到中心），持续注水至总水量 300g。
+* 开阀滤出（1:40 开启阀门）：在 1 分 40 秒时打开聪明杯阀门，静待咖啡液完全滴滤结束即可。（注：若采用更粗的研磨度，时间节奏可调整为各 40 秒的配方，总耗时约在 2 分 20 秒左右完成。）`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1180,14 +1226,14 @@ const sixShow = () => `<div class="show fast">${sixArt()}<div class="five" aria-
 /* 一杯水分几次倒进去，从下往上涨，数字是每次几克 */
 const glass = (parts, mix) => `<div class="glass" aria-hidden="true"><div class="up${parts.length}" style="--s:${Math.round(100 - parts[0] / parts.reduce((a, b) => a + b) * 100)}%">${parts.map((n, i) => `<i style="flex:${n};${mix(i)}">${n}</i>`).join("")}</div></div>`;
 /* 恶魔混合法的快放：一圈 14 秒，1% 是 2 秒。开着阀门注两次 93°C 的水，1:15 关上注 75°C 的泡着，1:45 打开放完；水位照配方算的走 */
-function devilArt() {
+function devilArt(hot = "93°C", cool = "75°C", kind = "") {
   const id = "dv" + ++cones, grit = [], jug = "M34 132H86L94 168a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
   for (let y = 69, row = 0; y < 106; y += 5.4, row++) for (let x = 32 + row % 2 * 3; x < 90; x += 6) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.500"/>`);
-  return `<svg class="devil" viewBox="0 -24 120 202" aria-hidden="true">
+  return `<svg class="devil${kind}" viewBox="0 -24 120 202" aria-hidden="true">
     <clipPath id="${id}"><path d="${jug}"/></clipPath><clipPath id="${id}b"><path d="M32 66H88L70 104H50Z"/></clipPath><clipPath id="${id}c"><path d="M15 26H105L88 67H32Z"/></clipPath>
     <path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><g clip-path="url(#${id}b)"><path d="M30 64H90V106H30Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
     <g clip-path="url(#${id}c)"><path class="d-lake" d="M10 25H110V68H10Z"/></g>
-    <g class="d-hot"><path d="M60 -22V64"/><text x="68" y="-8">93°C</text></g><g class="d-cool"><path d="M60 -22V64"/><text x="68" y="-8">75°C</text></g>
+    <g class="d-hot"><path d="M60 -22V64"/><text x="68" y="-8">${hot}</text></g><g class="d-cool"><path d="M60 -22V64"/><text x="68" y="-8">${cool}</text></g>
     <path class="d-run" d="M60 122V172"/><g class="d-drip">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .27}s" d="M60 122c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>
     <path d="M42 106H78V113H42Z" fill="var(--soft)"/><g class="d-tap"><circle cx="60" cy="117" r="9"/><path d="M53.500 117h13"/></g><text class="d-open" x="75" y="127">开着</text><text class="d-shut" x="75" y="127">关着</text>
     <g clip-path="url(#${id})"><path class="d-cup" d="M20 130H100V176H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>
@@ -1334,9 +1380,73 @@ const foldPair = () => `<div class="pair"><div>${foldArt(true, "way")}<p>波浪�
 const dentPair = () => `<div class="pair"><div>${foldArt(true, "dent")}<p>波浪：点个小窝<small>当记号，水往这儿注</small></p></div><div>${foldArt(false, "dent")}<p>锥形：挖成漏斗<small>粉堆得深，让底下也早点湿</small></p></div></div>`;
 const waveSteps = [["0:00", "注 60 克"], ["0:30", "注到 150"], ["接着", "注到 240"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
 const waveShow = () => `<div class="show">${foldArt(true, "pour")}<div class="a-steps three og"><div>${waveSteps}</div><div aria-hidden="true">${waveSteps}</div></div></div>`;
+/* 恶魔手法改良版的快放，跟恶魔混合法同一张图，换一套走法（样式里的 .rik）：一圈 14 秒，1% 是 1.5 秒，水温一直 90°C */
+const rikSteps = [["0:00", "注到 50"], ["0:40", "注到 120"], ["1:10", "关上，泡"], ["1:40", "打开，放完"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const rikShow = () => `<div class="show">${devilArt("90°C", "90°C", " rik")}<div class="a-steps devil rik"><div>${rikSteps}</div><div aria-hidden="true">${rikSteps}</div></div></div>`;
+/* 往中心深注，水穿到粉底下，旁边的粉不怎么动；一直绕大圈，粉全翻起来 */
+function deepArt(deep) {
+  const id = "dp" + ++cones, grit = [], blue = "light-dark(#2fa9cb,#7fdcf3)";
+  for (let y = deep ? 53 : 72, row = 0; y < 106; y += 6.3, row++) for (let x = 22 + row % 2 * 3.5; x < 100; x += 7) if (!deep || Math.abs(x - 60) > 7) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3"/>`);
+  const loose = deep ? [] : [[30, 42], [40, 54], [48, 64], [34, 50], [44, 40], [52, 50], [90, 42], [80, 54], [72, 64], [86, 50], [76, 40], [68, 50]];
+  return `<svg viewBox="0 0 120 152" aria-hidden="true">
+    <clipPath id="${id}"><path d="M13 22H107L70 105H50Z"/></clipPath><path d="M7 12H113L73 108H47Z" fill="var(--paper)"/>
+    <g clip-path="url(#${id})"><path class="still" d="M0 32H120V106H0Z"/><path d="M0 ${deep ? 50 : 69}H120V108H0Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
+    ${deep ? `<path d="M60 0V98" fill="none" stroke="${blue}" stroke-width="7" stroke-linecap="round"/>${[0, 1, 2].map(i => `<path class="r-dive" style="--n:${i}" d="M56 58L60 63L64 58" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}`
+      : `<g class="r-swing"><path d="M60 0V44" fill="none" stroke="${blue}" stroke-width="7" stroke-linecap="round"/></g>`}
+    <g fill="var(--bean)">${loose.map(([x, y], i) => `<circle class="swirl" style="--d:${x < 60 ? 1 : -1};--n:${i % 6}" cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+    ${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .8}s" d="M60 106c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}
+  </svg>`;
+}
+const deepPair = () => `<div class="pair"><div>${deepArt(true)}<p>往中心深注<small>水穿到底，旁边的粉不乱动</small></p></div><div>${deepArt()}<p>一直绕大圈<small>粉全翻起来，容易带出杂味</small></p></div></div>`;
+/* 磨得细就短一点，磨得粗就长一点：下面那条是时间 */
+const lengthPair = () => `<div class="pair">${[[4.6, "slow", "", "磨得细", "时间短一点"], [13, "mid", " long", "磨得粗", "时间长一点"]].map(([step, pace, long, name, why]) => `<div>${grindArt(step, pace)}<div class="r-time${long}" aria-hidden="true"><i></i></div><p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+/* 第一口味道散没散开：花苞、单薄的花、开满的花 */
+function flowerArt(kind) {
+  const [n, rx, ry, fill] = {bud: [6, 11, 19, "#8b7350"], thin: [6, 5.5, 21, "#f0d98a"], full: [8, 10, 22, "#f0c64a"]}[kind];
+  return `<svg viewBox="0 0 120 128" aria-hidden="true"><path d="M60 92V52" stroke="var(--soft)" stroke-width="3"/>
+    <g class="r-${kind}">${Array.from({length: n}, (_, i) => `<ellipse cx="60" cy="28" rx="${rx}" ry="${ry}" transform="rotate(${360 / n * i} 60 48)" fill="${fill}" stroke="#7a5a10" stroke-width="1"/>`).join("")}<circle cx="60" cy="48" r="8" fill="var(--bean)"/></g>
+    <path d="M30 90H90L84 122H36Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2" stroke-linejoin="round"/><path d="M90 96c13-2 13 17-3 16" fill="none" stroke="var(--soft)" stroke-width="2.500"/></svg>`;
+}
+const flowerTrio = () => `<div class="pair trio">${[["bud", "发闷，没开", "磨细了，磨粗一点"], ["thin", "亮了，但是薄", "时间再长一点"], ["full", "开花了", "圆润，余味长"]].map(([k, name, why]) => `<div>${flowerArt(k)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "rikuto", kind: "注水", at: "2027-01-02", from: "Philocoffea 首席咖啡师 Rikuto 的演示", title: "恶魔手法改良版：先往中心深注，再关上泡", art: deepPair,
+    brief: "水温 90°C 左右。开着阀门往中心深注到 120 克，1 分 10 秒关上注到 300 克，1 分 40 秒打开。",
+    html: () => `<p class="lead">粕谷哲店里最近在用的 Switch 冲法，从恶魔混合法改来的：前面开着阀门，水往中心深深地注；后面关上阀门，到 1 分 40 秒再打开。</p>
+      ${rikShow()}
+      <p class="small">演示的人是 Rikuto，粕谷哲团队 Philocoffea 的首席咖啡师。他说这只是个底子，不是死规矩，可以看情况改。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>水：</b>一共 300 克</li><li><b>水温：</b>浅烘到中浅烘 90°C 左右。烘得越浅，水越热；烘得越深，水越凉</li><li><b>粉和研磨：</b>用几克、磨多粗，这段里没说</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>阀门开着，从中心注 50 克，等 40 秒</td></tr>
+        <tr><th scope="row">0:40</th><td>阀门还开着，先注中心，绕 1 圈，再回中心深注，注到 120 克</td></tr>
+        <tr><th scope="row">1:10</th><td>关上阀门，绕圈和中心换着注：绕两圈左右，再回中心，注到 300 克</td></tr>
+        <tr><th scope="row">1:40</th><td>打开阀门，等它滴完</td></tr></tbody></table>
+      <p class="small">第一次注 50 克，是给味道特别亮的豆子；一般的豆子注 40 克。小程序里 300 克水的配方都配 20 克粉，可以先照 20 克试；这个数是照小程序配的，不是他说的。</p>
+      <h2>跟原来的恶魔混合法比</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">原来的</th><th scope="col">改良版</th></tr></thead><tbody>
+        <tr><th scope="row">水</th><td>280 克</td><td>300 克</td></tr>
+        <tr><th scope="row">水温</th><td>前面 93°C，后面约 75°C</td><td>90°C 左右，没提要降温</td></tr>
+        <tr><th scope="row">第一次</th><td>60 克，等 30 秒</td><td>50 或 40 克，等 40 秒</td></tr>
+        <tr><th scope="row">关上</th><td>1:15</td><td>1:10</td></tr>
+        <tr><th scope="row">打开</th><td>1:45</td><td>1:40</td></tr></tbody></table>
+      <p>原来那版见<a href="#note-devil">恶魔混合法：先开着滴，再关上泡</a>。</p>
+      <h2>为什么往中心深注</h2>
+      ${deepPair()}
+      <p>水往中心扎下去，一直穿到粉的底下。绕圈只绕一点，混匀就停，搅多了会带出杂味。</p>
+      <h2>喝第一口，看开没开花</h2>
+      ${flowerTrio()}
+      <p>他说的「开花」，是第一口喝下去味道一下散开，不是在舌头上尖尖地扎一下。再看两样：口感圆润、不干涩，咽下去以后余味长。</p>
+      <h2>磨得细就短，磨得粗就长</h2>
+      ${lengthPair()}
+      <p>磨得更粗的话，他把每一段改成 40 秒，一共约 2 分 20 秒。</p>
+      <h2>冲之前的几件小事</h2>
+      <div class="show">${beansArt()}</div>
+      <ul><li><b>挑豆：</b>颜色太深、太浅的，虫咬的、碎的，都挑出去，拼配豆里最容易混进来。挑完再称一次。</li><li><b>热壶嘴：</b>先倒掉一点热水。第一次注的水少，壶嘴是凉的，水温一下就掉了。</li><li><b>滤纸：</b>用热水冲湿，贴好杯壁，下面的壶也就热了。倒进粉，轻轻拍平。</li></ul>
+      <h2>换个地方，要重新调</h2>
+      <p>磨豆机、水不一样，原来的数就不准了，得一杯一杯喝着重新调。怎么调，见<a href="#note-dial">新豆子怎么调：一次只改一样</a>。</p>
+      <p class="small">小程序里的恶魔混合法还是原来那版，还没有恶魔改良版的配方。照这个冲的时候，自己看秒表。</p>`},
   {id: "origami", kind: "器具", at: "2027-01-02", from: "TRUNK COFFEE 铃木康夫的讲解", title: "折纸滤杯：换张滤纸，味道就变", art: foldPair,
     brief: "波浪滤纸又甜又厚，好上手；锥形滤纸明亮，果酸鲜。粉粗细和注法要跟着换。",
     html: () => `<p class="lead">同一个滤杯，同样的豆子、15 克粉、一样的水温，只换滤纸和注法，冲出来像两种豆子。波浪滤纸又甜又厚，锥形滤纸明亮、果酸鲜。想省心，先用波浪滤纸。</p>
