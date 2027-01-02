@@ -191,11 +191,23 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #find::placeholder{color:#ffffffd0}
 #find:focus-visible,#jot:focus-visible,#up:focus-visible{outline-color:#fff}
 #jot{height:48px;padding:0 16px;border-radius:14px;background:#fff;color:#0b6e8a;font-weight:700;white-space:nowrap}
-#kinds{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;padding-bottom:14px}
-#kinds button{height:44px;padding:0 10px;font-size:15px;border-radius:12px;background:light-dark(#edf2f3,#1b272b)}
-#kinds button small{font-size:13px;color:var(--soft);margin-left:4px}
-#kinds button[aria-pressed=true]{background:var(--water);color:var(--on);font-weight:600}
-#kinds button[aria-pressed=true] small{color:inherit}
+#gears{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:0}
+#gears button{height:44px;padding:0 10px;font-size:15px;border-radius:12px;background:light-dark(#edf2f3,#1b272b)}
+#gears button small{font-size:13px;color:var(--soft);margin-left:4px}
+#gears button[aria-pressed=true]{background:light-dark(#d8ebf1,#24444f);font-weight:600}
+#parts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding-top:14px}
+#parts button{height:48px;border-radius:14px;font-size:18px;font-weight:600;background:light-dark(#edf2f3,#1b272b)}
+#parts button small{font-size:14px;font-weight:400;color:var(--soft);margin-left:6px}
+#parts button[aria-pressed=true]{background:var(--water);color:var(--on)}#parts button[aria-pressed=true] small{color:inherit}
+#list,#dishes{padding-top:14px}#dishes{display:grid;gap:10px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.up{display:inline-grid;align-items:center;height:44px;padding-right:12px;color:#fff;font-weight:600;text-decoration:none}.up:focus-visible{outline-color:#fff}
+#host .hero{text-align:left}#host h1{font-size:30px;line-height:1.22}#host-about{margin-top:4px;font-size:16px;line-height:1.5;color:#ffffffe8}
+.host{display:grid;grid-template-columns:52px 1fr;gap:2px 14px;align-items:start;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);color:inherit;text-decoration:none}
+.host:active{background:var(--later)}
+.host>i{grid-row:span 3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--water);color:var(--on);font-style:normal;font-size:24px;font-weight:700}
+.host b{font-size:20px;line-height:1.35}.host span{font-size:15px;line-height:1.5;color:var(--soft)}.host small{margin-top:4px;font-size:14px;color:var(--water);font-weight:600}
+#list h2{margin:14px 0 0;font-size:18px}
+.dish{padding-bottom:4px}.dish .side{margin:6px -10px 0;border-top:1px solid var(--line)}.dish .side a:only-child,.dish .side button:only-child{margin:0}
 #list{display:grid;gap:10px;padding-bottom:16px}
 .leaf{display:block;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);color:inherit;text-decoration:none;overflow:hidden}
 .leaf:active{background:var(--later)}
@@ -204,6 +216,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .leaf small{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
 .leaf small em{font-style:normal;font-weight:600;color:var(--water);margin-right:8px}
 .leaf .pair{margin:-14px -16px 12px;padding:14px 16px 10px;background:var(--later)}
+.leaf .show{margin:-14px -16px 12px;padding:24px 16px 14px;background:var(--later);text-align:center}.leaf .show svg{height:160px;width:auto;overflow:visible}.leaf .show .a-steps{display:none}.leaf .show svg.tall{margin-top:26px}
 .none{text-align:center;color:var(--soft);padding:36px 0}
 .aside{font-size:13px;color:var(--soft);padding-bottom:max(20px,env(safe-area-inset-bottom))}
 
@@ -224,7 +237,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #up{height:44px;padding:0 12px 0 0;color:#fff;font-weight:600}
 #note h1{font-size:30px;line-height:1.22;text-wrap:balance}
 #when{margin-top:6px;font-size:15px;color:#ffffffe0}
-#text,#name,.leaf{overflow-wrap:anywhere}#name{word-break:keep-all}
+#text,#name,.leaf{overflow-wrap:anywhere}#name,.leaf b{word-break:keep-all}
 #text{padding-top:14px;font-size:17px;line-height:1.7}
 #text>*{margin:0 0 12px}
 #text h2{font-size:21px;line-height:1.35;margin:26px 0 8px;text-wrap:balance}
@@ -449,6 +462,48 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes q-fine{0%,32%{opacity:0;transform:translateY(-12px)}46%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 .q-rise{transform-origin:80px 80px;animation:q-rise 6s ease-out infinite}@keyframes q-rise{0%,6%{transform:scale(.06)}62%,94%{transform:none}100%{transform:scale(.06)}}
 .q-ok{opacity:0;animation:q-ok 6s linear infinite}.q-bent{animation:q-bent 6s linear infinite}@keyframes q-ok{0%,22%{opacity:1}32%,97%{opacity:0}100%{opacity:1}}@keyframes q-bent{0%,22%{opacity:0}32%,97%{opacity:1}100%{opacity:0}}
+/* 川野优马的入门长视频那 14 篇：小图都带 .yo，动画名 y- 开头 */
+.pair.keep small{word-break:keep-all}
+#text .show svg.yo{height:190px;width:auto;max-width:100%;overflow:visible}#text .show svg.yo.tall{height:220px}#text .show svg.yo.tall:first-child{margin-top:20px}
+.y-sun{animation:y-turn 16s linear infinite}@keyframes y-turn{to{transform:rotate(360deg)}}
+.y-rock{transform-origin:60px 36px;animation:y-rock 3.6s ease-in-out infinite alternate}@keyframes y-rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.y-steam{animation:y-steam 3s ease-in-out infinite}@keyframes y-steam{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+.y-wash{animation:y-wash 3s linear infinite}.y-wash.late{animation-duration:2.2s}@keyframes y-wash{from{transform:none}to{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.y-in{animation:y-in 2.4s ease-in calc(var(--n)*-.6s) infinite}@keyframes y-in{0%{transform:none;opacity:0}25%{opacity:1}85%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+.y-gel{opacity:.8;animation:y-gel 2.6s ease-in-out infinite alternate}@keyframes y-gel{from{opacity:.55}to{opacity:1}}
+.y-ripe{animation:y-ripe 9s linear infinite}.y-ripe.long{animation-name:y-ripe2}@keyframes y-ripe{0%{opacity:0}28%,96%{opacity:1}100%{opacity:0}}@keyframes y-ripe2{0%{opacity:0}78%,96%{opacity:1}100%{opacity:0}}
+.y-taste{animation:y-taste 9s linear infinite}.y-taste.long{animation-name:y-taste2}@keyframes y-taste{0%,12%{opacity:0}30%,96%{opacity:1}100%{opacity:0}}@keyframes y-taste2{0%,20%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}
+.y-drop{animation:y-drop 3.4s ease-in infinite}@keyframes y-drop{0%{transform:translateY(-16px);opacity:0}20%{opacity:1}70%{transform:translateY(34px);opacity:1}85%,100%{transform:translateY(40px);opacity:0}}
+.y-pop{transform-box:fill-box;transform-origin:center;animation:y-pop 4.8s ease-in-out calc(var(--n)*1.2s - 4.8s) infinite}@keyframes y-pop{0%,25%,100%{transform:none}12%{transform:scale(1.1)}}
+.y-stop:not(:last-child){opacity:0}.y-stop{animation:y-stop 10s step-end calc(var(--n)*2s - 10s) infinite}@keyframes y-stop{0%{opacity:1}20%,100%{opacity:0}}
+.a-steps.y-five>div+div{animation:y-five 10s step-end infinite}@keyframes y-five{0%{clip-path:inset(0 80% 0 0)}20%{clip-path:inset(0 60% 0 20%)}40%{clip-path:inset(0 40% 0 40%)}60%{clip-path:inset(0 20% 0 60%)}80%,100%{clip-path:inset(0 0 0 80%)}}
+.y-gas{animation:y-gas 2.6s ease-out calc(var(--n)*-.37s) infinite}@keyframes y-gas{0%{transform:translateY(8px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-34px);opacity:0}}.y-gas{transform-box:fill-box;transform-origin:center}
+.y-squeeze{transform-origin:60px 114px;animation:y-squeeze 4s ease-in-out infinite}@keyframes y-squeeze{0%,15%,100%{transform:none}45%,85%{transform:scaleX(.86)}}
+.y-snow{animation:y-gel 1.8s ease-in-out infinite alternate}.y-smell{animation:y-smell 2.4s ease-in infinite}@keyframes y-smell{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(28px);opacity:0}}
+.y-tide{animation:y-tide 3.6s linear calc(var(--n)*-.8s) infinite}@keyframes y-tide{from{transform:translateX(-20px)}to{transform:translateX(40px)}}
+.y-thru{animation:y-thru 2.8s linear calc(var(--n)*-.7s) infinite}.y-stuck{animation:y-stuck 2.8s ease-in-out calc(var(--n)*-.7s) infinite alternate}@keyframes y-thru{0%{transform:translateY(-18px);opacity:0}15%,85%{opacity:1}100%{transform:translateY(66px);opacity:0}}@keyframes y-stuck{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+.y-full{animation:y-full 10s linear infinite}@keyframes y-full{0%{transform:translateY(64px);fill:light-dark(#2fa9cb,#7fdcf3)}14%{transform:none;fill:#a98a6a}55%,97%{transform:none;fill:var(--bean)}100%{transform:translateY(64px);fill:var(--bean)}}
+.y-bed{animation:y-bed 10s linear infinite}@keyframes y-bed{0%{transform:none}14%{transform:translateY(-58px)}60%,76%{transform:translateY(-52px)}90%,100%{transform:none}}
+.y-pour{opacity:0;animation:y-pour 10s step-end infinite}@keyframes y-pour{0%{opacity:1}13%,100%{opacity:0}}
+.y-push{transform:translateY(68px);animation:y-push 10s linear infinite}@keyframes y-push{0%,15%{transform:translateY(-16px);opacity:0}24%,76%{transform:none;opacity:1}90%,97%{transform:translateY(68px);opacity:1}100%{transform:translateY(68px);opacity:0}}
+.a-steps.y-plunge>div+div{animation:y-plunge 10s step-end infinite}@keyframes y-plunge{0%{clip-path:inset(0 66.6% 0 0)}15%{clip-path:inset(0 33.3% 0 33.3%)}76%,100%{clip-path:inset(0 0 0 66.6%)}}
+.bas .o-lake,.bas .o-pour,.bas .o-drip,.bas .o-cup{animation-duration:16s}.bas .o-lake{animation-name:y-lake}.bas .o-pour{animation-name:y-jet}.bas .o-drip{animation-name:y-drip}.bas .o-cup{animation-name:y-cup}.a-steps.bas>div+div{animation:y-bas 16s step-end infinite}
+@keyframes y-lake{0%{transform:translateY(18px)}4.2%{transform:translateY(12px)}11%,15.8%{transform:translateY(18px)}21%{transform:translateY(4px)}39.5%{transform:translateY(15px)}46%{transform:none}47.4%{transform:translateY(2px)}50.5%{transform:none}89.5%,100%{transform:translateY(18px)}}
+@keyframes y-jet{0%{opacity:1}4.2%{opacity:0}15.8%{opacity:1}21%{opacity:0}39.5%{opacity:1}46%{opacity:0}47.4%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes y-drip{0%{opacity:0}4%{opacity:1}12%{opacity:0}17%{opacity:1}89.5%,100%{opacity:0}}
+@keyframes y-cup{0%,4%{transform:scaleY(0)}12%,17%{transform:scaleY(.05)}39.5%{transform:scaleY(.3)}50.5%{transform:scaleY(.48)}89.5%,98%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
+@keyframes y-bas{0%{clip-path:inset(0 75% 0 0)}15.8%{clip-path:inset(0 50% 0 25%)}39.5%{clip-path:inset(0 25% 0 50%)}47.4%,100%{clip-path:inset(0 0 0 75%)}}
+.y-force{animation:y-force 1s ease-in-out infinite alternate}@keyframes y-force{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.y-run{animation:y-run 8s step-end infinite}@keyframes y-run{0%{opacity:0}40%{opacity:1}92%,100%{opacity:0}}
+.y-shot{transform-box:fill-box;transform-origin:bottom;animation:y-shot 8s linear infinite}@keyframes y-shot{0%,41%{transform:scaleY(0)}92%,98%{transform:none}100%{transform:scaleY(0)}}
+.a-steps.y-pull>div+div{animation:y-pull 8s step-end infinite}@keyframes y-pull{0%{clip-path:inset(0 66.6% 0 0)}20%{clip-path:inset(0 33.3% 0 33.3%)}40%,100%{clip-path:inset(0 0 0 66.6%)}}
+.y-base{animation:y-base 8s linear infinite}@keyframes y-base{0%,3%{transform:translateY(28px);opacity:1}22%,34%{transform:none;opacity:1}50%,100%{transform:none;opacity:0}}
+.y-milk{animation:y-milk 8s linear infinite}@keyframes y-milk{0%,33%{transform:translateY(74px)}72%,98%{transform:none}100%{transform:translateY(74px)}}
+.y-foam{animation:y-foam 8s linear infinite}@keyframes y-foam{0%,62%{opacity:0}76%,97%{opacity:1}100%{opacity:0}}
+.y-flow{opacity:0;animation:y-flow 8s step-end infinite}.y-flow.coffee{animation-name:y-flow2}@keyframes y-flow{0%{opacity:0}34%{opacity:1}72%,100%{opacity:0}}@keyframes y-flow2{0%{opacity:1}22%,100%{opacity:0}}
+.a-steps.y-mix>div+div{animation:y-mix 8s step-end infinite}@keyframes y-mix{0%{clip-path:inset(0 66.6% 0 0)}33%{clip-path:inset(0 33.3% 0 33.3%)}74%,100%{clip-path:inset(0 0 0 66.6%)}}
+.y-bub{transform-box:fill-box;transform-origin:center;animation:y-bub 1.6s ease-out calc(var(--n)*-.32s) infinite}@keyframes y-bub{0%{transform:translateY(-14px) scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.y-whirl{animation:y-turn 1.6s linear infinite}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -474,17 +529,17 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad input:not([type=radio]),#pad textarea{width:100%;border:0;border-radius:12px;background:light-dark(#edf2f3,#1b272b);color:var(--ink);font:inherit;font-size:17px;padding:11px 14px}
 #pad textarea{height:min(34vh,260px);resize:vertical;line-height:1.55}
 #pad ::placeholder{color:var(--soft);opacity:1}
-#pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
+#pad .seg{grid-template-columns:repeat(4,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.q-half,.q-full,.q-fine,.q-rise,.q-ok,.q-bent,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.yo *,.q-half,.q-full,.q-fine,.q-rise,.q-ok,.q-bent,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app" class="home">
-  <header id="bar"><b>粕谷哲配方</b><nav id="tabs" aria-label="页签"><a href="#recipes" id="tab-recipes">配方</a><a href="#notes" id="tab-notes">笔记</a></nav><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
+  <header id="bar"><b>粕谷哲配方</b><nav id="tabs" aria-label="页签"><a href="#recipes" id="tab-recipes">冲一杯</a><a href="#notes" id="tab-notes">咖啡师</a></nav><button id="mute" type="button" aria-pressed="false" aria-label="关掉声音"></button></header>
 
   <section id="home">
     <div class="hero">
@@ -508,17 +563,28 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 
   <section id="shelf" hidden>
     <div class="hero">
-      <div class="wrap seek"><input id="find" type="search" autocomplete="off" placeholder="搜笔记" aria-label="搜笔记"><button id="jot" type="button">记一条</button></div>
+      <div class="wrap seek"><input id="find" type="search" autocomplete="off" placeholder="搜菜单和科普" aria-label="搜菜单和科普"><button id="jot" type="button">记一条</button></div>
       <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
     </div>
-    <div class="wrap" id="kinds" role="group" aria-label="按类别看"></div>
     <div class="wrap" id="list"></div>
     <p class="wrap aside">自己记的只存在这台设备上，换一台看不到，清掉浏览器数据也会没。</p>
   </section>
 
+  <section id="host" hidden>
+    <div class="hero"><div class="wrap">
+      <a class="up" href="#notes">‹ 全部咖啡师</a>
+      <h1 id="host-name"></h1>
+      <p id="host-about"></p></div>
+      <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
+    </div>
+    <div class="wrap" id="parts" role="group" aria-label="看菜单还是科普"></div>
+    <div class="wrap" id="gears" role="group" aria-label="按器具看"></div>
+    <div class="wrap" id="dishes"></div>
+  </section>
+
   <section id="note" hidden>
     <div class="hero"><div class="wrap">
-      <button id="up" type="button">‹ 全部笔记</button>
+      <button id="up" type="button">‹ 全部咖啡师</button>
       <h1 id="name"></h1>
       <p id="when"></p></div>
       <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 10Q50 0 100 9T200 9T300 9T400 9V18H0Z"/></svg>
@@ -895,7 +961,24 @@ function waterAt(plan, t) {
 </script>
 <script>
 /*笔记开始：整理好的笔记写在 NOTES 里，新的放最前面；在页面上「记一条」的只存在那台设备上。怎么加见 README*/
-const KINDS = ["注水", "水温", "研磨", "调味", "豆子", "器具", "其他"];
+const KINDS = ["注水", "水温", "研磨", "调味", "豆子", "器具", "常识", "其他"];
+/* 频道按咖啡师分：每篇笔记写 by（是谁的，两个人的写成数组）、gear（用什么器具，跟器具无关就不写）；能照着冲的写 menu: true，进「菜单」，别的进「科普」。
+   RECIPES 里带计时的配方没写 by 就是粕谷哲的，器具看它的 kind。来了新咖啡师，在这儿加一行就有他的频道 */
+const HOSTS = [
+  {id: "kasuya", name: "粕谷哲", about: "2016 年世界咖啡冲煮大赛冠军，四六法就是他想出来的。"},
+  {id: "kawano", name: "川野优马", about: "东京咖啡店 LIGHT UP COFFEE 的创始人，自己选豆、烘豆，也拍视频讲咖啡。"},
+  {id: "suzuki", name: "铃木康夫", about: "TRUNK COFFEE 的创始人，折纸滤杯是他和陶瓷厂一起做出来的。"},
+  {id: "rikuto", name: "Rikuto", about: "粕谷哲团队 Philocoffea 的首席咖啡师。"},
+  {id: "nas", name: "Nas Jaafar", about: "2026 年世界咖啡冲煮大赛冠军，马来西亚人。"},
+  {id: "misc", name: "其他资料", mark: "…", about: "没说是谁讲的，或者不是一个人讲的。"},
+];
+const GEARS = ["普通滤杯", "带阀门的滤杯", "折纸滤杯", "Kalita 滤杯", "爱乐压", "法压壶", "意式咖啡机"];
+const listOf = x => x === undefined ? [] : [x].flat();
+/* 一个咖啡师名下的东西：菜单里先放带计时的配方，再放照着冲的笔记 */
+const dishesOf = id => ({
+  menu: [...RECIPES.filter(r => (r.by || "kasuya") === id).map(r => ({recipe: r, gear: [r.kind]})), ...NOTES.filter(n => n.menu && listOf(n.by).includes(id)).map(n => ({note: n, gear: listOf(n.gear)}))],
+  know: NOTES.filter(n => !n.menu && listOf(n.by).includes(id)).map(n => ({note: n, gear: listOf(n.gear)})),
+});
 const RAW = {};
 /*原文开始：公开的手机版也带，谁都能看到，别放私人的东西；分享版生成时会整段去掉*/
 RAW.pour = `咖啡注水技法：科学控制萃取浓度
@@ -1700,10 +1783,309 @@ function wetArt(side) {
   </svg>`;
 }
 const wetPair = () => `<div class="pair"><div>${wetArt()}<p>往正中间倒<small>水自己漫上来，褶子不塌</small></p></div><div>${wetArt(true)}<p>浇到旁边<small>褶子被冲塌，滤纸歪了</small></p></div></div>`;
+/* ---- 川野优马的入门长视频，拆成 14 篇用的小图。都带 class="yo"，动画名 y- 开头 ---- */
+const WATER = "light-dark(#2fa9cb,#7fdcf3)", CHERRY = "light-dark(#c23b3b,#d9605c)", yo = (box, body, cls = "") => `<svg class="yo${cls}" viewBox="${box}" aria-hidden="true">${body}</svg>`;
+const figs = (list, trio) => `<div class="pair keep${trio ? " trio" : ""}">${list.map(([art, name, why]) => `<div>${art}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+const stepShow = (art, cls, list) => { const cells = list.map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join(""); return `<div class="show">${art}<div class="a-steps ${list.length > 4 ? "fives" : list.length > 3 ? "" : "three"} ${cls}"><div>${cells}</div><div aria-hidden="true">${cells}</div></div></div>`; };
+const bean = (x, y, r, fill, turn = 20) => `<g transform="translate(${x} ${y}) rotate(${turn})"><ellipse rx="${r * .72}" ry="${r}" fill="${fill}"/><path d="M0 ${-r * .85}Q${r * .35} 0 0 ${r * .85}" fill="none" stroke="#00000055" stroke-width="${Math.max(1, r * .12)}"/></g>`;
+const mugOf = (x, y, w, h, fill, line = 3) => `<path d="M${x} ${y}H${x + w}L${x + w - 5} ${y + h}H${x + 5}Z" fill="${fill}" stroke="var(--soft)" stroke-width="${line}" stroke-linejoin="round"/><path d="M${x + w - 1} ${y + h * .2}q${w * .3} 0 ${w * .24} ${h * .3}t${-w * .3} ${h * .24}" fill="none" stroke="var(--soft)" stroke-width="${line}"/>`;
+const sun = (x, y, r) => `<g class="y-sun" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" fill="#f0b840"/><path d="${Array.from({length: 8}, (_, i) => { const a = i * Math.PI / 4; return `M${(x + Math.cos(a) * (r + 4)).toFixed(1)} ${(y + Math.sin(a) * (r + 4)).toFixed(1)}L${(x + Math.cos(a) * (r + 9)).toFixed(1)} ${(y + Math.sin(a) * (r + 9)).toFixed(1)}`; }).join("")}" stroke="#f0b840" stroke-width="3" stroke-linecap="round"/></g>`;
+/* 产区：开花是香，天平是匀，厚杯子是厚 */
+const placeTrio = () => figs([
+  [flowerArt("full"), "非洲", "花香、果味，一口就记住"],
+  [yo("0 0 120 128", `<path d="M60 34V112M38 114H82" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/><g class="y-rock"><path d="M18 36H102" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/><path d="M18 36L8 66H28ZM102 36L92 66H112Z" fill="none" stroke="var(--soft)" stroke-width="1.500"/><path d="M4 66H32Q28 78 18 78T4 66ZM88 66H116Q112 78 102 78T88 66Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="1.500"/><circle cx="18" cy="58" r="8" fill="${CHERRY}"/><rect x="95" y="52" width="14" height="14" rx="2" fill="#fff" stroke="var(--soft)"/></g>`), "中南美", "酸甜匀称，不出格"],
+  [yo("0 0 120 128", `<path class="y-steam" d="M44 42q-7-9 0-17t0-17M64 42q-7-9 0-17t0-17" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>${mugOf(20, 50, 66, 66, "var(--paper)", 6)}<path d="M26 62H80L77 110H30Z" fill="var(--dark-wet)"/>`), "亚洲", "口感厚，有劲"]], true);
+/* 处理法：水洗冲干净再晒，日晒整颗带着果肉晒，蜜处理留一层黏膜晒 */
+const washTrio = () => figs([
+  [yo("0 0 120 120", `<path d="M-20 62Q-5 54 10 62T40 62T70 62T100 62T130 62T160 62V112H-20Z" class="y-wash" fill="${WATER}" opacity=".55"/>${bean(60, 62, 26, "light-dark(#b9c19a,#a7b088)")}<path class="y-wash late" d="M-10 84Q5 76 20 84T50 84T80 84T110 84T140 84" fill="none" stroke="#fff" stroke-width="3"/>`), "水洗", "去皮，洗干净再晒"],
+  [yo("0 0 120 120", `${sun(96, 22, 11)}<circle cx="54" cy="70" r="40" fill="${CHERRY}"/><path d="M54 30q2-12 12-16" fill="none" stroke="light-dark(#4f7a3a,#7fa968)" stroke-width="4" stroke-linecap="round"/>${bean(54, 70, 24, "light-dark(#d8c48e,#c9b57f)")}<g fill="#ffd9c9">${[[24, 62, 14, 4], [84, 78, -14, -4], [44, 101, 5, -14], [68, 39, -6, 14]].map(([x, y, a, b], i) => `<circle class="y-in" style="--x:${a}px;--y:${b}px;--n:${i}" cx="${x}" cy="${y}" r="4"/>`).join("")}</g>`), "日晒", "整颗晒，果味渗进去"],
+  [yo("0 0 120 120", `${sun(96, 22, 11)}<ellipse class="y-gel" cx="54" cy="70" rx="33" ry="40" transform="rotate(20 54 70)" fill="#e08f1f"/>${bean(54, 70, 27, "light-dark(#d8c48e,#c9b57f)")}`), "蜜处理", "去皮，带着黏膜晒"]], true);
+/* 海拔：高处红得慢，味道攒得多 */
+function hillArt(high) {
+  const top = high ? 30 : 82, dots = high ? 11 : 4;
+  return yo("0 0 120 130", `<path d="M0 124L34 ${top + 18}Q46 ${top - 8} 60 ${top + 12}L120 124Z" fill="light-dark(#8fb08a,#4f6f4c)"/><path d="M0 124H120" stroke="var(--soft)" stroke-width="3"/>
+    <path d="M84 ${top - 16}q-12-2-18 12" fill="none" stroke="light-dark(#4f7a3a,#7fa968)" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="${top + 8}" r="23" fill="light-dark(#86a855,#9bbd6a)"/><circle class="y-ripe${high ? " long" : ""}" cx="84" cy="${top + 8}" r="23" fill="${CHERRY}"/>
+    <g class="y-taste${high ? " long" : ""}" fill="#ffe3a3">${Array.from({length: dots}, (_, i) => { const r = 18 * Math.sqrt((i + .5) / dots), a = i * 2.4; return `<circle cx="${(84 + r * Math.cos(a)).toFixed(1)}" cy="${(top + 8 + r * Math.sin(a)).toFixed(1)}" r="2.800"/>`; }).join("")}</g>`);
+}
+const hillPair = () => figs([[hillArt(true), "种得高，冷", "熟得慢，味道攒得多"], [hillArt(), "种得低，热", "熟得快，味道淡一些"]]);
+/* 混在一起卖，还是一家一家分开卖 */
+const FARMS = ["#c8763f", "#6f4326", "#a8a05a", "#b5524a"];
+const sack = (x, y, w, h) => `<path d="M${x + w * .12} ${y}H${x + w * .88}Q${x + w * 1.08} ${y + h * .55} ${x + w * .94} ${y + h}H${x + w * .06}Q${x - w * .08} ${y + h * .55} ${x + w * .12} ${y}Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2"/>`;
+const sackPair = () => figs([
+  [yo("0 0 120 120", `${sack(20, 38, 80, 76)}<g class="y-drop">${FARMS.map((c, i) => bean(36 + i * 16, 16 + i % 2 * 8, 8, c, i * 40)).join("")}</g>${Array.from({length: 12}, (_, i) => bean(35 + i % 4 * 17, 60 + (i / 4 | 0) * 18, 7.5, FARMS[(i * 3 + (i / 4 | 0)) % 4], i * 50)).join("")}`), "混在一起", "谁家的味道都不明显了"],
+  [yo("0 0 120 120", FARMS.map((c, i) => { const x = 6 + i % 2 * 58, y = 8 + (i / 2 | 0) * 58; return `<g class="y-pop" style="--n:${i}">${sack(x, y, 50, 48)}${[[16, 18], [34, 20], [25, 36]].map(([a, b], k) => bean(x + a, y + b, 8, c, k * 50)).join("")}</g>`; }).join("")), "一家一家分开", "每家有每家的味道"]]);
+/* 从树上到杯里，五步，一圈 10 秒 */
+const roadShow = () => stepShow(yo("0 0 160 120", [
+  `<path d="M30 20Q70 40 130 24" fill="none" stroke="light-dark(#6b4a2b,#a07a52)" stroke-width="5" stroke-linecap="round"/><path d="M52 30q-20 6-24 26 20 0 24-26ZM116 27q22 4 26 24-20 2-26-24Z" fill="light-dark(#4f7a3a,#7fa968)"/>${[[74, 58], [98, 62], [86, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" fill="${CHERRY}"/>`).join("")}`,
+  `<path d="M24 74H136V104H24Z" fill="${WATER}" opacity=".6"/><path d="M20 66V106H140V66" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linejoin="round"/>${[[50, 74], [80, 68], [108, 76], [66, 92], [95, 92]].map(([x, y], i) => bean(x, y, 12, "light-dark(#a9b583,#98a473)", i * 40)).join("")}`,
+  `<path d="M14 78H146L128 106H32Z" fill="light-dark(#4d6570,#7d97a3)"/>${sack(38, 34, 38, 42)}${sack(84, 34, 38, 42)}<path d="M0 108Q20 100 40 108T80 108T120 108T160 108V120H0Z" fill="${WATER}"/>`,
+  `<circle cx="80" cy="56" r="42" fill="none" stroke="var(--soft)" stroke-width="6"/>${[[62, 66], [84, 74], [102, 60], [74, 44], [94, 38]].map(([x, y], i) => bean(x, y, 11, "var(--bean)", i * 40)).join("")}<path d="M58 118q-8-10 2-18 2 8 8 2 8 8 0 16ZM92 118q-8-10 2-18 2 8 8 2 8 8 0 16Z" fill="#e8893a"/>`,
+  `<path d="M52 42q-7-8 0-16t0-16M76 42q-7-8 0-16t0-16" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>${mugOf(30, 50, 72, 58, "var(--paper)", 4)}<path d="M36 62H97L94 104H38Z" fill="var(--bean)"/>`,
+].map((x, i) => `<g class="y-stop" style="--n:${i}">${x}</g>`).join(""), " road"), "y-five", [["农园", "种、摘"], ["处理厂", "做成生豆"], ["出口商", "运出来"], ["烘焙师", "烘熟"], ["咖啡师", "冲好"]]);
+/* 养豆：刚烘好的一直冒气，把水顶开；放两周，水进得去 */
+function restArt(fresh) {
+  return yo("0 0 120 124", `<path d="M10 20V108Q10 116 18 116H102Q110 116 110 108V20" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/><path d="M13 34H107V107Q107 113 101 113H19Q13 113 13 107Z" fill="${WATER}" opacity=".45"/>${bean(60, 76, 26, "var(--bean)")}
+    ${fresh ? [[36, 62], [50, 48], [70, 46], [86, 60], [60, 52], [42, 84], [80, 84]].map(([x, y], i) => `<circle class="y-gas" style="--n:${i}" cx="${x}" cy="${y}" r="${4 + i % 3 * 1.5}" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.500"/>`).join("") : [[24, 62, 16, 6], [96, 62, -16, 6], [26, 96, 15, -8], [94, 96, -15, -8]].map(([x, y, a, b], i) => `<circle class="y-in" style="--x:${a}px;--y:${b}px;--n:${i}" cx="${x}" cy="${y}" r="5" fill="light-dark(#0b6e8a,#bdeffb)"/>`).join("")}`);
+}
+const restPair = () => figs([[restArt(true), "刚烘好", "一直冒气，水进不去"], [restArt(), "放两周左右", "气散了，甜味出得来"]]);
+/* 存豆子：平时密封放架子上，吃不完挤掉空气冷冻，敞着口会串味 */
+const bagArt = (body, open) => `${open ? '<path d="M26 40L34 22M94 40L86 22" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>' : '<path d="M24 32H96" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/>'}<path d="M26 ${open ? 40 : 36}H94L98 108Q98 114 92 114H28Q22 114 22 108Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2.500"/>${body}`;
+const fiveBeans = [[44, 70], [62, 66], [78, 74], [52, 92], [72, 94]].map(([x, y], i) => bean(x, y, 10, "var(--bean)", i * 45)).join("");
+const keepTrio = () => figs([
+  [yo("0 0 120 130", `${bagArt(fiveBeans)}<path d="M8 120H112" stroke="light-dark(#8d6a48,#a98560)" stroke-width="7" stroke-linecap="round"/>`), "平时", "拉紧袋口，放架子上，别晒"],
+  [yo("0 0 120 130", `<g class="y-squeeze">${bagArt(fiveBeans)}</g><g class="y-snow" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="3" stroke-linecap="round"><path d="M102 10V30M93 15L111 25M111 15L93 25M14 8V24M7 12L21 20M21 12L7 20"/></g>`), "喝不完", "挤掉空气，冷冻"],
+  [yo("0 0 120 130", `${bagArt(fiveBeans, true)}<g class="y-smell" fill="none" stroke="#8a7a3a" stroke-width="3" stroke-linecap="round"><path d="M50 4q8 7 0 14t0 14M70 4q8 7 0 14t0 14"/></g>`), "别敞着口", "串味，受潮"]], true);
+/* 三波浪潮 */
+const tideArt = (n, body) => yo("0 0 120 120", `${body}<path class="y-tide" style="--n:${n}" d="M-40 ${100 - n * 8}Q-25 ${88 - n * 8} -10 ${100 - n * 8}T20 ${100 - n * 8}T50 ${100 - n * 8}T80 ${100 - n * 8}T110 ${100 - n * 8}T140 ${100 - n * 8}V124H-40Z" fill="${WATER}" opacity=".75"/>`);
+const tideTrio = () => figs([
+  [tideArt(0, `<path d="M38 20H82V34H38Z" fill="${CHERRY}"/><path d="M36 36H84Q90 42 90 50V98H30V50Q30 42 36 36Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2"/><path d="M33 62H87V98H33Z" fill="var(--bean)"/>`), "第一波", "速溶，人人喝得到"],
+  [tideArt(1, `<path d="M34 16H86L89 26H31Z" fill="var(--soft)"/><path d="M34 28H86L79 104H41Z" fill="#fff" stroke="var(--soft)" stroke-width="2"/><path d="M37 46H83L81 72H39Z" fill="light-dark(#3f7d5a,#5f9d7a)"/>`), "第二波", "连锁店，喝拿铁"],
+  [tideArt(2, `<path d="M28 12H92L70 46H50Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2.500" stroke-linejoin="round"/><path class="drop" d="M60 48c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/><path d="M42 62H78L86 100H34Z" fill="none" stroke="var(--soft)" stroke-width="2.500"/>`), "第三波", "分农园卖，喝个性"]], true);
+/* 金属网让咖啡油过去，滤纸把油拦住。金色是油 */
+function meshArt(paper) {
+  return yo("0 0 120 130", `<path d="M14 8V120M106 8V120" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/><path d="M17 20H103V62H17Z" fill="var(--bean)" opacity=".8"/><path d="M17 86H103V118H17Z" fill="var(--bean)" opacity="${paper ? .45 : .8}"/>
+    ${paper ? '<path d="M17 62H103V72H17Z" fill="var(--paper)" stroke="#00000030"/>' : `<path d="M17 67H103" stroke="var(--soft)" stroke-width="7" stroke-dasharray="5 4"/>`}
+    ${[30, 48, 66, 84].map((x, i) => `<circle class="${paper ? "y-stuck" : "y-thru"}" style="--n:${i}" cx="${x}" cy="44" r="5" fill="#f0c64a" stroke="#7a5a10"/>`).join("")}
+    ${[39, 57, 75, 93].map((x, i) => `<circle class="y-thru" style="--n:${i + .5}" cx="${x}" cy="44" r="3.500" fill="${WATER}" stroke="#fff"/>`).join("")}`);
+}
+const meshPair = () => figs([[meshArt(), "法压壶，金属网", "咖啡油留在杯里，口感厚"], [meshArt(true), "手冲，滤纸", "油被拦住，喝着清爽"]]);
+/* 法压壶：倒水、等 4 分钟、压下去，一圈 10 秒 */
+const pressShow = () => stepShow(yo("0 0 130 150", `<clipPath id="fp${++cones}"><path d="M27 40H93V138H27Z"/></clipPath><g clip-path="url(#fp${cones})"><path class="y-full" d="M27 56H93V138H27Z" fill="var(--bean)"/><path class="y-bed" d="M27 120H93V138H27Z" fill="var(--dark-wet)"/></g>
+    <path class="y-pour" d="M60 0V118" stroke="${WATER}" stroke-width="6" stroke-linecap="round"/><g class="y-push"><path d="M60 -38V46" stroke="var(--soft)" stroke-width="4"/><circle cx="60" cy="-38" r="6" fill="var(--soft)"/><path d="M29 46H91" stroke="var(--soft)" stroke-width="7" stroke-dasharray="5 3"/></g>
+    <path d="M24 30V138Q24 142 28 142H92Q96 142 96 138V30" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/><path d="M97 52H112Q118 52 118 60V104Q118 112 112 112H97" fill="none" stroke="var(--soft)" stroke-width="6"/>`, " tall"), "y-plunge", [["0:00", "倒满 240"], ["等着", "4 分钟"], ["4:00", "压到底"]]);
+/* 手冲基础配方的快放：锥形滤纸那张图，再换一套时间（样式里的 .bas）：一圈 16 秒，1% 是 1.9 秒 */
+const basicShow = () => stepShow(foldArt(false, "pour"), "bas", [["0:00", "浇湿"], ["0:30", "到 100"], ["1:15", "到 200"], ["1:30", "到 230"]]).replace('class="show"', 'class="show bas"');
+const evenWet = () => figs([[coneArt({part: true}), "只浇一块", "有的泡过头，有的还是干的"], [coneArt({}), "浇遍", "每一粒都出味道"]]);
+/* 意式浓缩：上面压着水往下挤，25 秒左右出 42 克，一圈 8 秒 */
+const shotShow = () => stepShow(yo("0 0 150 150", `<path d="M30 6H120V30H30Z" fill="var(--soft)"/><path d="M38 34H112V66Q112 72 106 72H44Q38 72 38 66Z" fill="none" stroke="var(--soft)" stroke-width="5"/><path d="M112 50H146" stroke="var(--dark-wet)" stroke-width="10" stroke-linecap="round"/><path d="M42 50H108V68H42Z" fill="var(--dark-wet)"/><path d="M42 35H108V50H42Z" fill="${WATER}" opacity=".7"/>
+    <g class="y-force" fill="none" stroke="light-dark(#d9641c,#f3a06d)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 34V46M51 41L56 46L61 41M75 34V46M70 41L75 46L80 41M94 34V46M89 41L94 46L99 41"/></g><path d="M66 74H84L80 84H70Z" fill="var(--soft)"/><path class="y-run" d="M75 84V132" stroke="var(--bean)" stroke-width="5" stroke-linecap="round"/>
+    <path class="y-shot" d="M53 112H97L94 142H56Z" fill="var(--bean)"/>${mugOf(50, 102, 50, 42, "none", 3)}`, " tall"), "y-pull", [["18 克粉", "磨极细，压平"], ["9 个大气压", "把水压过去"], ["25 秒左右", "出 42 克"]]);
+/* 拿铁：先倒浓缩，再倒奶，一圈 8 秒 */
+const latteShow = () => stepShow(yo("0 0 140 130", `<clipPath id="la${++cones}"><path d="M24 36H108Q108 120 66 120T24 36Z"/></clipPath><g clip-path="url(#la${cones})"><path class="y-milk" d="M20 50H112V124H20Z" fill="light-dark(#c99a6e,#b98a60)"/><path class="y-base" d="M20 98H112V124H20Z" fill="var(--dark-wet)"/><path class="y-foam" d="M20 42H112V52H20Z" fill="#fff8ee"/></g><path class="y-flow" d="M66 0V96" stroke="#fff8ee" stroke-width="7" stroke-linecap="round"/><path class="y-flow coffee" d="M66 0V110" stroke="var(--dark-wet)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24 36H108Q108 120 66 120T24 36Z" fill="none" stroke="var(--soft)" stroke-width="4"/><path d="M107 50q24-2 20 18t-28 18" fill="none" stroke="var(--soft)" stroke-width="5"/>`, " tall"), "y-mix", [["先倒", "浓缩约 20 克"], ["再倒", "奶 130 克"], ["好了", "马上喝"]]);
+/* 打奶泡：喷嘴在奶面上，空气进去；插回奶里，转漩涡把泡打碎 */
+function milkArt(spin) {
+  const y = spin ? 46 : 62;
+  return yo("0 0 130 130", `<clipPath id="mk${++cones}"><path d="M26 26H94L102 110Q102 118 94 118H26Q18 118 18 110Z"/></clipPath><g clip-path="url(#mk${cones})"><path d="M10 ${y}H110V120H10Z" fill="#fff8ee"/><path d="M10 ${y}H110" stroke="#00000030" stroke-width="2"/>
+    ${spin ? `<g class="y-whirl" style="transform-origin:60px 84px"><path d="M60 84m-30 0a30 20 0 1 1 30 20M60 84m16 0a16 10 0 1 1 -16 -10" fill="none" stroke="light-dark(#c9a983,#a98560)" stroke-width="4" stroke-linecap="round"/></g>${Array.from({length: 16}, (_, i) => `<circle cx="${24 + i % 8 * 10.5}" cy="${52 + (i / 8 | 0) * 6}" r="1.600" fill="none" stroke="#00000055"/>`).join("")}`
+      : [[44, 74, 6], [60, 80, 8], [76, 72, 5], [52, 94, 5], [72, 92, 7]].map(([x, yy, r], i) => `<circle class="y-bub" style="--n:${i}" cx="${x}" cy="${yy}" r="${r}" fill="#ffffff" stroke="#00000055" stroke-width="1.500"/>`).join("")}</g>
+    <path d="M26 26H94L102 110Q102 118 94 118H26Q18 118 18 110ZM97 48q26 4 22 30t-20 22" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M${spin ? 84 : 72} -4L${spin ? 74 : 64} ${spin ? 66 : 58}" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>`);
+}
+const milkPair = () => figs([[milkArt(), "先进空气", "缸往下放，喷嘴到奶面"], [milkArt(true), "再转漩涡", "抬回去，把粗泡打碎"]]);
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
+const LONG = "川野优马的咖啡入门长视频";
 const NOTES = [
-  {id: "kalita", kind: "器具", at: "2027-01-02", from: "川野优马的评测", title: "Kalita 波浪滤杯：不容易堵，敢磨细", art: sheetPair,
+  /* 下面 14 篇是从川野优马的入门长视频里拆出来的：先菜单四篇，再科普十篇，照着往下看就是一门课 */
+  {id: "press", by: "kawano", gear: "法压壶", menu: true, kind: "器具", at: "2027-01-02", from: LONG, title: "法压壶：倒开水，等 4 分钟", art: pressShow,
+    brief: "15 克粉、240 克开水，泡 4 分钟，压下去就能喝。不用练手法。",
+    html: () => `<p class="lead">刚开始自己冲咖啡，川野最推荐法压壶。粉和水放对，等 4 分钟，压下去就能喝，不用练手法。</p>
+      ${pressShow()}
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>15 克，中等粗细</li><li><b>水：</b>240 克，粉的 16 倍</li><li><b>水温：</b>刚烧开的水</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>一口气倒 240 克开水，开始计时</td></tr>
+        <tr><th scope="row">等着</th><td>放着别动</td></tr>
+        <tr><th scope="row">4:00</th><td>把滤网压到底，倒出来喝</td></tr></tbody></table>
+      <p class="small">想少冲一点，用 10 克粉、160 克水。再少就不好倒了，水最好有壶的一半左右。</p>
+      <h2>磨多粗</h2>
+      <p>中等粗细，不要太细。浅烘、中烘、深烘都不用换。</p>
+      <p>买磨好的粉，跟店员说「手冲用」或者「法压壶用」都行，粗细差不多。</p>
+      <p class="small">他用的是 Wilfa 电动磨豆机，放在标着 Filter 的那一格。</p>
+      <h2>为什么不容易失手</h2>
+      <p>粉一直泡在水里，豆子里有什么味道，都会出来。豆子好，冲出来就好喝；豆子有毛病，也藏不住。</p>
+      <p>所以去产地挑豆子、店里检查豆子，用的也是这种泡的办法。</p>
+      <h2>喝起来怎么样</h2>
+      <p>金属滤网不拦咖啡油，喝着滑、厚一点，香气浓，甜味也足。跟手冲怎么选，见<a href="#note-mesh">法压壶还是手冲，先学哪个</a>。</p>
+      <p class="small">哪个牌子的法压壶都行，他用的是 Bodum。小程序还不能给这个配方计时，冲的时候自己看秒表。</p>`},
+  {id: "basic", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: LONG, title: "手冲基础配方：14 克粉，230 克水", art: evenWet,
+    brief: "90°C，第一次浇湿，后面注到 100、200、230 克，2 分半到 3 分钟滴完。",
+    html: () => `<p class="lead">川野平时在家就这么冲。水要浇遍所有的粉，滴完的时间在 2 分半到 3 分钟，就对了。</p>
+      ${basicShow()}
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>14 克，比法压壶磨细一格</li><li><b>水：</b>230 克，大约是粉的 16 倍</li><li><b>水温：</b>90°C</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>第一次注水，把粉都浇湿，等 30 秒</td></tr>
+        <tr><th scope="row">0:30</th><td>注到 100 克</td></tr>
+        <tr><th scope="row">1:15</th><td>注到 200 克</td></tr>
+        <tr><th scope="row">1:30</th><td>注到 230 克，1:40 之前注完，再轻轻晃一下滤杯，把粉晃平</td></tr>
+        <tr><th scope="row">2:50</th><td>他这次滴完的时间</td></tr></tbody></table>
+      <p class="small">第一次注多少克，稿子里正好缺了那一段。他另外两套 14 克粉的配方，第一次都是 40 克左右，可以先照 40 克试：<a href="#note-kalita">Kalita 波浪滤杯</a>、<a href="#note-kawano">折纸滤杯配波浪滤纸</a>。</p>
+      <h2>水往哪儿浇</h2>
+      ${evenWet()}
+      <p>慢慢浇遍所有的粉。只浇一块，那一块泡过头，旁边的还没出味道，喝着就乱。</p>
+      <p>刚开始学，不用搅，也不用晃。搅几下、用多大劲，都会改变味道，反而不稳。</p>
+      <h2>看时间，调粗细</h2>
+      <ul><li><b>2 分半到 3 分钟：</b>正好，不用动。</li><li><b>超过 3 分钟：</b>可能有杂味、发涩，下次磨粗一点。</li></ul>
+      <p class="small">豆子不一样，滴得快慢也不一样，不用每次都用同一格。</p>
+      <h2>喝起来怎么样</h2>
+      <p>他用的是哥伦比亚的豆子，喝着清爽、透亮，有一点像橙子的果酸。</p>
+      <p class="small">稿子里没说用的是哪种滤杯，这里先放在「普通滤杯」。小程序还不能给这个配方计时，冲的时候自己看秒表。</p>`},
+  {id: "espresso", by: "kawano", gear: "意式咖啡机", menu: true, kind: "器具", at: "2027-01-02", from: LONG, title: "意式浓缩：18 克粉，出 42 克", art: shotShow,
+    brief: "用大约 9 个大气压把水压过去，25 秒左右。比手冲浓 8 到 9 倍。",
+    html: () => `<p class="lead">意式浓缩是用很大的压力，让水很快穿过磨得极细的粉。25 秒左右就好，比手冲浓 8 到 9 倍。</p>
+      ${shotShow()}
+      <h2>他们店的配方</h2>
+      <ul><li><b>粉：</b>18 克，磨得极细，压平</li><li><b>出咖啡：</b>42 克，秤上到了就停</li><li><b>时间：</b>25 秒左右，最长 32 到 35 秒，这次是 27 秒</li><li><b>压力：</b>一般是 9 个大气压，他们店调低了一点点</li></ul>
+      <p class="small">42 克是双份。一半就是单份，约 20 克，做拿铁用的就是一半。怎么调粗细，稿子里缺了那一段。</p>
+      <h2>为什么要加压</h2>
+      <p>粉磨得极细，又压得很实，光靠往上浇，水过不去。加了压，才能在很短的时间里把味道带出来。</p>
+      <h2>为什么难做</h2>
+      <ul><li><b>毛病会放大：</b>有一点酸、有一点杂味，手冲里还能喝，在浓缩里会放大 8 到 9 倍。</li><li><b>时间太短：</b>一共才 25 秒，差 1 秒，味道就变了。</li></ul>
+      <h2>怎么喝</h2>
+      <p>先用小勺搅一搅，上下一样浓，更好入口。用浅烘、中烘的豆子，浓缩浓但是不苦，甜味和果味更集中。</p>
+      <p>想知道一家店的水平，点一杯浓缩就看出来了。</p>
+      <p class="small">要有意式咖啡机和专门的磨豆机才能做。店里用的是 La Marzocco 双头机和 Mythos 磨豆机。</p>`},
+  {id: "latte", by: "kawano", gear: "意式咖啡机", menu: true, kind: "器具", at: "2027-01-02", from: LONG, title: "拿铁：一份浓缩，130 克奶", art: latteShow,
+    brief: "浓缩约 20 克，加 130 克打好的奶，奶热到 60°C 左右。",
+    html: () => `<p class="lead">拿铁就是一份浓缩，加打好的牛奶。浓缩好喝，拿铁才好喝。</p>
+      ${latteShow()}
+      <h2>怎么做</h2>
+      <ul><li><b>浓缩：</b>一份，约 20 克，做法见<a href="#note-espresso">意式浓缩</a></li><li><b>奶：</b>打好的牛奶 130 克</li><li><b>奶温：</b>55°C 以上，到 60°C 左右</li><li><b>杯子：</b>用圆底的，喝着顺口</li></ul>
+      <p>奶怎么打得细，见<a href="#note-milk">打奶泡：先进空气，再转漩涡</a>。</p>
+      <p class="small">他们先冲一份双份的，再平分成两杯。分两边接的话，左右流得会有一点不一样。</p>
+      <h2>跟卡布奇诺比</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">拿铁</th><th scope="col">卡布奇诺</th></tr></thead><tbody>
+        <tr><th scope="row">奶泡</th><td>少</td><td>多</td></tr>
+        <tr><th scope="row">牛奶</th><td>多</td><td>少</td></tr>
+        <tr><th scope="row">喝起来</th><td>奶味足</td><td>咖啡味更重</td></tr></tbody></table>
+      <h2>什么时候喝</h2>
+      <p>刚倒好最好喝，别放。还喝不惯黑咖啡的人，可以从拿铁开始。他们店将近一半的单子，点的都是拿铁。</p>`},
+  {id: "mesh", by: "kawano", gear: ["普通滤杯", "法压壶"], kind: "器具", at: "2027-01-02", from: LONG, title: "法压壶还是手冲，先学哪个", art: meshPair,
+    brief: "想省心，先用法压壶，口感厚。想喝清爽的、想自己调味道，再学手冲。",
+    html: () => `<p class="lead">先用法压壶，养成在家喝咖啡的习惯，再学手冲。想省心选法压壶，想喝清爽的、想自己调味道，选手冲。</p>
+      ${meshPair()}
+      <h2>差在哪</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">法压壶</th><th scope="col">手冲</th></tr></thead><tbody>
+        <tr><th scope="row">怎么出味</th><td>粉泡在水里</td><td>水从粉里流过去</td></tr>
+        <tr><th scope="row">拿什么滤</th><td>金属网</td><td>滤纸</td></tr>
+        <tr><th scope="row">喝起来</th><td>滑，厚，香气浓</td><td>清爽，透亮，果酸清楚</td></tr>
+        <tr><th scope="row">手法</th><td>不用练，等 4 分钟</td><td>怎么注、注多久，都会变味道</td></tr>
+        <tr><th scope="row">好处</th><td>每次都稳</td><td>能把喜欢的味道放大</td></tr></tbody></table>
+      <p>他自己在家更爱手冲，因为喜欢透亮的味道。两种的做法，见<a href="#note-press">法压壶</a>和<a href="#note-basic">手冲基础配方</a>。</p>
+      <h2>别急着趁热喝</h2>
+      <p>太烫的时候，舌头尝不出味道，只闻得到香。放到温热，豆子的味道才清楚。放凉了还好喝的，才是真好喝。</p>`},
+  {id: "origin", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "产区和品种：非洲香，中南美匀，亚洲厚", art: placeTrio,
+    brief: "咖啡是农作物，种的是什么品种、长在哪儿，味道就不一样。先按产区挑，很快能找到自己爱喝的。",
+    html: () => `<p class="lead">咖啡豆是果子里的种子，是农作物。品种不同、长的地方不同，味道就不同。想喝花香、果味，先试非洲的；想喝匀称的，试中南美的；想喝厚的，试亚洲的。</p>
+      ${placeTrio()}
+      <h2>常见的品种，各是什么味道</h2>
+      <table><colgroup><col style="width:6.2em"><col></colgroup><tbody>
+        <tr><th scope="row">埃塞俄比亚，原生种</th><td>细腻，有花香，像柠檬茶</td></tr>
+        <tr><th scope="row">卢旺达，波旁</th><td>柔和，甜</td></tr>
+        <tr><th scope="row">肯尼亚，SL28、SL34</th><td>多汁，果味很足，也甜</td></tr>
+        <tr><th scope="row">亚洲多数地方，卡蒂姆</th><td>厚，有劲</td></tr></tbody></table>
+      <p class="small">泰国、老挝、缅甸、尼泊尔，种的多半是卡蒂姆。中南美有些新农园也种它，因为好养。</p>
+      <h2>阿拉比卡和罗布斯塔</h2>
+      <p>咖啡树主要分这两大类。</p>
+      <ul><li><b>阿拉比卡：</b>味道细、花样多，上面表里的基本都是。</li><li><b>罗布斯塔：</b>低的地方也能长，不容易生病，产量大，味道粗、有劲。多用来做速溶、罐装咖啡，还有意大利那种很冲的浓缩。</li></ul>
+      <h2>为什么会有这么多品种</h2>
+      <p>1900 年代前半，一种叫「叶锈病」的病传遍世界，叶子像生了锈，咖啡收不上来。大家就到处找不怕病的品种，拿来杂交、试种。</p>
+      <ul><li><b>SL 系列：</b>1930 年代 Scott 实验室选出来的，SL 就是它的缩写，后面是编号。</li><li><b>卡蒂姆：</b>先在帝汶岛发现了阿拉比卡和罗布斯塔自然长成的混血，再跟卡杜拉杂交，就有了它。又好养，又好喝。</li></ul>
+      <p class="small">稿子里说 SL28、SL34 不怕病。${link("https://varieties.worldcoffeeresearch.org/varieties/sl28", "World Coffee Research")} 写的是 SL28 耐旱、好喝，但是怕主要的几种病，这一点以它为准。</p>
+      <p class="small">讲埃塞俄比亚和中南美的开头一段，稿子里缺了。</p>`},
+  {id: "process", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "处理法：水洗清爽，日晒果味浓", art: washTrio,
+    brief: "果子摘下来怎么变成豆子，决定味道是清爽还是浓。蜜处理在中间。",
+    html: () => `<p class="lead">果子摘下来，要去掉果肉、晒干，才是咖啡豆。怎么去、怎么晒，味道差很多：水洗清爽，日晒果味浓，蜜处理在中间。</p>
+      ${washTrio()}
+      <h2>三种做法</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">怎么做</th><th scope="col">味道</th></tr></thead><tbody>
+        <tr><th scope="row">水洗</th><td>去皮，放进发酵槽，用水洗干净，再晒</td><td>清爽，干净</td></tr>
+        <tr><th scope="row">日晒</th><td>不去皮，整颗果子直接晒</td><td>果味很浓，个性强</td></tr>
+        <tr><th scope="row">蜜处理</th><td>去皮，不洗，带着黏黏的膜晒</td><td>有果味，也厚，不冲</td></tr></tbody></table>
+      <p class="small">蜜处理有两个名字：哥斯达黎加叫 Honey，别的国家多叫 Pulped Natural，是一回事。</p>
+      <h2>跟品种放在一起看</h2>
+      <ul><li><b>波旁，日晒：</b>更甜，果味足，有时像莓果巧克力。</li><li><b>肯尼亚，水洗：</b>透亮，多汁。</li></ul>
+      <h2>先试哪一种</h2>
+      <p>川野说，很多人就是喝了埃塞俄比亚的日晒，才觉得咖啡真有意思。没喝过的话，先买一包这个。</p>
+      <p class="small">讲水洗和日晒的开头一段，稿子里缺了。表里这两种的做法，是照他讲蜜处理时的对比和通常的做法补上的。</p>`},
+  {id: "height", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "种得越高，味道越丰富", art: hillPair,
+    brief: "高的地方冷，果子熟得慢，味道攒得多。买豆子时看看海拔，1500 米以上算高。",
+    html: () => `<p class="lead">高的地方冷，果子熟得慢，味道就攒得多。买豆子的时候看一眼海拔，1500 米以上就算高了。</p>
+      ${hillPair()}
+      <h2>高一点，好在哪</h2>
+      <p>香气和果味更多、更清楚。不光有橙子味，还能喝出葡萄、蔓越莓，一层一层的。</p>
+      <p>好喝的豆子，多半种在 1600 到 1800 米，埃塞俄比亚有的超过 2000 米。</p>
+      <h2>山不够高怎么办</h2>
+      <p>在咖啡树旁边种高大的树，遮住太阳，叫「遮荫树」。园子里凉下来，就像把山垫高了，果子也不会晒伤。</p>
+      <p>也不是越冷越好，太冷树过不了冬。所以咖啡都种在赤道附近，又暖和，又有高山。</p>
+      <h2>土壤呢</h2>
+      <p>葡萄酒已经能说清什么土出什么味道，咖啡还在研究，没有定论。</p>`},
+  {id: "single", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "单品咖啡：一家一家分开卖", art: sackPair,
+    brief: "单品是不混的，喝得出是谁种的、怎么做的。精品说的是产地清楚、又好喝。",
+    html: () => `<p class="lead">单品咖啡，就是一个农家、一个品种、一种做法，单独卖，不跟别家的混。混在一起，每家的特点就没了。</p>
+      ${sackPair()}
+      <h2>三个常听到的词</h2>
+      <table><colgroup><col style="width:5.2em"><col></colgroup><tbody>
+        <tr><th scope="row">大宗咖啡</th><td>一个地方成千上万户的豆子混成一大批，论重量卖。便宜，也够好喝</td></tr>
+        <tr><th scope="row">单品咖啡</th><td>按农家、品种、做法分开，一小批一小批买</td></tr>
+        <tr><th scope="row">精品咖啡</th><td>产地清楚、又好喝的，都叫精品</td></tr></tbody></table>
+      <p>大宗咖啡也有好处，多亏有它，大家才能便宜地喝到咖啡。</p>
+      <h2>买豆子时看什么</h2>
+      <p>看袋子上写没写农园、品种、处理法。写得越清楚，越知道自己喝的是什么，下次也好照着挑。</p>
+      <p>这三样各是什么味道，见<a href="#note-origin">产区和品种</a>、<a href="#note-process">处理法</a>、<a href="#note-height">种得越高，味道越丰富</a>。</p>`},
+  {id: "road", by: "kawano", kind: "常识", at: "2027-01-02", from: LONG, title: "一颗豆子，怎么到你杯里", art: roadShow,
+    brief: "农园、处理厂、出口商、烘焙师、咖啡师，五道手。每一道都会改变味道。",
+    html: () => `<p class="lead">一杯咖啡要过五道手：农园种，处理厂加工，出口商运，烘焙师烘，咖啡师冲。</p>
+      ${roadShow()}
+      <h2>农家和处理厂</h2>
+      <p>大农园自己有处理厂。小农家只管种、摘，把果子卖给处理厂，处理厂做成生豆，再交给出口商。</p>
+      <h2>烘焙师在忙什么</h2>
+      <p>不光是守着机器。他们烘一次，喝一次，猜哪里能更好，改一点，再烘。像做实验。</p>
+      <p>能改的有：放豆子时的温度、火力、排风、烘多久、出锅时的温度。有时就差 1 度、30 秒。</p>
+      <h2>咖啡师在忙什么</h2>
+      <p>改这几样，把豆子的好味道冲出来，不好的味道别带出来：</p>
+      <ul><li>磨多粗</li><li>粉和水的比例</li><li>注水的时间和轻重</li><li>水温</li></ul>
+      <p>同一家店的豆子，先用同一个配方冲，味道比较稳，再慢慢改。</p>
+      <h2>怎么挑一家店</h2>
+      <p>别只看烘得深还是浅、用什么机器。看这家店想做的味道，你喜不喜欢。</p>
+      <p class="small">讲出口商和烘焙机的那一段，稿子里缺了。</p>`},
+  {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "养豆：烘好先放两周", art: restPair,
+    brief: "刚烘好的豆子一直冒气，有烟味，甜味出不来。浅烘、中浅烘放两周左右更好喝。",
+    html: () => `<p class="lead">豆子不是越新鲜越好喝。刚烘好的有烟味，甜味出不来。浅烘到中浅烘，放两周左右，更柔和，也更甜。</p>
+      ${restPair()}
+      <h2>为什么要放</h2>
+      <p>刚烘好的豆子一直往外冒气。冲的时候，气把水顶开，水泡不透粉，甜味和余味就出不来。放一放，气散了，烟味也淡了，果香才清楚。</p>
+      <h2>放多久</h2>
+      <p>没有统一的天数，每家烘法不一样。很多店建议放 2 到 3 周，也有刚烘好就好喝的。可以这么试：</p>
+      <ul><li><b>买的时候：</b>问店家，第几天最好喝。</li><li><b>冲之前：</b>看袋子上的烘焙日期，算算第几天了。</li><li><b>第一次：</b>先放 1 周，尝一次，以后隔几天再尝。</li><li><b>记下来：</b>第几天变好喝，第几天开始变差，下次就知道什么时候买。</li></ul>
+      <h2>在家冲的，为什么跟店里不一样</h2>
+      <p>常常不是手法的事。店里用的是放了 2 到 3 周的豆子，家里用的是刚买回来的，味道还没打开。</p>
+      <p>豆子怎么放，见<a href="#note-store">豆子怎么放</a>。</p>`},
+  {id: "store", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "豆子怎么放：封好，别晒，别买多", art: keepTrio,
+    brief: "平时拉紧袋口放架子上就行。喝不完，挤掉空气再冷冻，比冷藏好。",
+    html: () => `<p class="lead">平时拉紧袋口，放在晒不到太阳的架子上就行。一次别买太多，喝不完的再冷冻。</p>
+      ${keepTrio()}
+      <h2>平时</h2>
+      <p>用带拉链的密封袋，拉紧。豆子怕忽冷忽热，厨房的架子上就很好。他自己就放在磨豆机旁边。</p>
+      <h2>喝不完，或者要出远门</h2>
+      <ul><li>把袋子里的空气挤出来，封好，放冷冻。</li><li>冷冻比冷藏好，温度更低，坏得更慢。</li><li>一定要封好，不然会串味，也会受潮。</li></ul>
+      <p>冷冻也不能一直放，香味还是会慢慢变少。最好是<a href="#note-rest">养好了</a>就尽快喝完。</p>`},
+  {id: "milk", by: "kawano", gear: "意式咖啡机", kind: "器具", at: "2027-01-02", from: LONG, title: "打奶泡：先进空气，再转漩涡", art: milkPair,
+    brief: "进空气要快，留更多时间转漩涡，奶泡才细。到 60°C 左右停。",
+    html: () => `<p class="lead">打奶泡分两步：先让空气进去，再转漩涡，把粗泡打碎。第一步越快，留给第二步的时间越多，奶泡越细。</p>
+      ${milkPair()}
+      <h2>怎么打</h2>
+      <ol><li>奶倒进缸里，到缸嘴凹口下面 1 厘米。</li><li>喷嘴插进奶里，打开蒸汽。</li><li>把缸慢慢往下放，喷嘴到了奶面，会有「咕噜咕噜」的声音，空气就进去了。</li><li>把缸抬回去，不再进空气，让奶转起来，粗泡就打碎了。</li><li>55°C 以上，到 60°C 左右，停。</li></ol>
+      <h2>为什么第一步要快</h2>
+      <p>蒸汽的力气是固定的，奶热到 60°C 的时间也就固定了。进空气用得少，转漩涡的时间就多，奶更细，更滑，也更甜。</p>
+      <h2>打好了什么样</h2>
+      <p>表面发亮，看不见气泡。这样的奶好喝，也能拉花。做拿铁要用多少，见<a href="#note-latte">拿铁</a>。</p>
+      <p class="small">喷嘴一直插得很深，空气进不去，只会多出水。</p>`},
+  {id: "tides", by: "kawano", kind: "常识", at: "2027-01-02", from: LONG, title: "三波咖啡浪潮，和日本的手冲", art: tideTrio,
+    brief: "先是速溶，再是连锁店的拿铁，后来才讲究是谁种的。把手冲当日常的，大概只有日本。",
+    html: () => `<p class="lead">咖啡流行过三波：速溶让人人喝得到，连锁店让大家爱上拿铁，第三波开始讲究是谁种的、有什么特点。</p>
+      ${tideTrio()}
+      <h2>三波各是什么</h2>
+      <table><colgroup><col style="width:4.2em"><col></colgroup><tbody>
+        <tr><th scope="row">第一波</th><td>有了速溶咖啡，咖啡进了每个人的家</td></tr>
+        <tr><th scope="row">第二波</th><td>星巴克这样的连锁店开到各地，大家开始喝拿铁这类饮料</td></tr>
+        <tr><th scope="row">第三波</th><td>不混豆子，按农家一小批一小批买，钱也能回到农家手里。从美国西海岸的 Stumptown、Blue Bottle 这些店传开</td></tr></tbody></table>
+      <p>川野觉得，现在不用再叫第几波了。有特点的咖啡已经很平常，网上就能买到。这种咖啡是什么，见<a href="#note-single">单品咖啡</a>。</p>
+      <h2>日本的手冲</h2>
+      <p>国外有名的咖啡店，点的多半是拿铁、卡布奇诺，很少有人点手冲。把手冲当成日常的，他说大概只有日本。</p>
+      <p>所以可以这么玩：找一家手冲好喝的店，买它的豆子，问来配方，回家照着冲。</p>`},
+  {id: "kalita", by: "kawano", gear: "Kalita 滤杯", menu: true, kind: "器具", at: "2027-01-02", from: "川野优马的评测", title: "Kalita 波浪滤杯：不容易堵，敢磨细", art: sheetPair,
     brief: "14 克粉、230 克水、90°C，分五次注，2:30 到 2:40 滴完。冲浅烘总是堵、滴得慢，换它试试。",
     html: () => `<p class="lead">冲浅烘豆子，水老是下得慢，咖啡发闷，多半是细粉把滤纸堵住了。换成 Kalita 波浪滤杯就不容易堵，粉还能磨细一点，喝着更甜、更厚。</p>
       ${kalShow()}
@@ -1753,7 +2135,7 @@ const NOTES = [
       <p>那支洪都拉斯豆子，用 Kalita 冲出来很清透，有葡萄干、橙子的香味，余味有一点黑巧克力，酸得顺，不尖。</p>
       <p>适合容易堵的豆子：北欧那种很浅的烘焙，还有埃塞俄比亚、肯尼亚、卢旺达的豆子。</p>
       <p class="small">小程序里还没有 Kalita 滤杯的配方，冲的时候自己看秒表。</p>`},
-  {id: "waves", kind: "器具", at: "2027-01-02", from: "折纸滤杯配波浪滤纸的对照卡片", title: "折纸滤杯配波浪滤纸：四套冲法怎么挑", art: paceVersus,
+  {id: "waves", by: ["kawano", "suzuki"], gear: "折纸滤杯", kind: "器具", at: "2027-01-02", from: "折纸滤杯配波浪滤纸的对照卡片", title: "折纸滤杯配波浪滤纸：四套冲法怎么挑", art: paceVersus,
     brief: "想喝果香，用川野优马的五次注水；想喝甜、厚，用铃木康夫的三次注水。",
     html: () => `<p class="lead">想喝花香、果香，用川野优马那套，分五次注。想喝甜、厚，又不怕失手，用铃木康夫那套，分三次注。另外两套缺每次注多少，先当参考。</p>
       ${paceVersus()}
@@ -1787,7 +2169,7 @@ const NOTES = [
       <h2>哪套都用得上的三件事</h2>
       <ul><li><b>滤纸贴好：</b>把里面那半叠翻个面用，形状更一样。放进去把褶一道一道轻轻按好，再用热水冲湿。</li><li><b>宁可粗一点：</b>磨太细会堵，水积起来就从旁边漏走，咖啡变淡。</li><li><b>喝之前搅匀：</b>用勺子轻轻搅，壶里上下才一样浓。卡片上说晃匀也行，铃木康夫说光晃很难晃匀。</li></ul>
       <p class="small">小程序里还没有折纸滤杯的配方，冲的时候自己看秒表。</p>`},
-  {id: "kawano", kind: "器具", at: "2027-01-02", from: "川野优马的演示", title: "折纸滤杯配波浪滤纸：清爽，像果汁", art: skirtPair,
+  {id: "kawano", by: "kawano", gear: "折纸滤杯", menu: true, kind: "器具", at: "2027-01-02", from: "川野优马的演示", title: "折纸滤杯配波浪滤纸：清爽，像果汁", art: skirtPair,
     brief: "14 克粉、230 克水、89°C，分五次注，2:45 左右滴完。磨粗一点，别让水积起来。",
     html: () => `<p class="lead">同一张波浪滤纸，放进折纸滤杯，比放在 Kalita 自家的滤杯里更清爽，果香更清楚，喝着像果汁。要紧的是磨粗一点，别让水在杯里积起来。</p>
       ${kawShow()}
@@ -1824,7 +2206,7 @@ const NOTES = [
       <h2>倒粉之前</h2>
       <ul><li><b>磨豆：</b>先往豆子上喷一点点水，磨的时候不容易起静电。</li><li><b>滤纸：</b>用热水把整张冲湿，去掉纸味，滤杯也热了。壶里的水倒掉，再放粉。</li></ul>
       <p class="small">小程序里还没有折纸滤杯的配方，冲的时候自己看秒表。</p>`},
-  {id: "champ", kind: "注水", at: "2027-01-02", from: "珈品豆行蟹老板的讲解和冲煮卡片", title: "2026 世界冠军冲法：一半滴，一半泡", art: resistPair,
+  {id: "champ", by: "nas", gear: "带阀门的滤杯", menu: true, kind: "注水", at: "2027-01-02", from: "珈品豆行蟹老板的讲解和冲煮卡片", title: "2026 世界冠军冲法：一半滴，一半泡", art: resistPair,
     brief: "15 克粉、200 克水、92°C。开着阀门注 100 克，58 秒关上再注 100 克，2 分钟打开，2 分 10 秒左右放完。",
     html: () => `<p class="lead">2026 年世界手冲大赛的冠军冲法，用带阀门的滤杯。200 克水分两半：前 100 克开着阀门滴下去，后 100 克关上阀门泡着，到 2 分钟再打开。</p>
       ${champShow()}
@@ -1852,7 +2234,7 @@ const NOTES = [
       <p>蟹老板用 Switch 和肯尼亚的日晒豆，跟普通手冲比着喝过。两杯都香，这一杯更柔、更滑，味道一层一层分得清楚。</p>
       <p class="small">冲煮的数字来自那张卡片，跟${link("https://www.coffeenotes.fyi/recipe/ufo-v3-nas-jaafar-wbc-2026", "Coffee Notes")}、${link("https://cupd.app/brew/hario-switch", "CupD")} 整理的冠军配方一样。普通 Switch 放得慢，是 CupD 说的；C40 的格数出自${link("https://pourist.app/en/recipes/nas-jaafar-wbrc-2026-winning-recipe", "Pourist")}，卡片上没有。</p>
       <p class="small">还没有 2026 冠军冲法的配方。照这个冲的时候，自己看秒表。</p>`},
-  {id: "rikuto", kind: "注水", at: "2027-01-02", from: "Philocoffea 首席咖啡师 Rikuto 的演示", title: "恶魔手法改良版：先往中心深注，再关上泡", art: deepPair,
+  {id: "rikuto", by: "rikuto", gear: "带阀门的滤杯", menu: true, kind: "注水", at: "2027-01-02", from: "Philocoffea 首席咖啡师 Rikuto 的演示", title: "恶魔手法改良版：先往中心深注，再关上泡", art: deepPair,
     brief: "水温 90°C 左右。开着阀门往中心深注到 120 克，1 分 10 秒关上注到 300 克，1 分 40 秒打开。",
     html: () => `<p class="lead">粕谷哲店里最近在用的 Switch 冲法，从恶魔混合法改来的：前面开着阀门，水往中心深深地注；后面关上阀门，到 1 分 40 秒再打开。</p>
       ${rikShow()}
@@ -1888,7 +2270,7 @@ const NOTES = [
       <h2>换个地方，要重新调</h2>
       <p>磨豆机、水不一样，原来的数就不准了，得一杯一杯喝着重新调。怎么调，见<a href="#note-dial">新豆子怎么调：一次只改一样</a>。</p>
       <p class="small">小程序里的恶魔混合法还是原来那版，还没有恶魔改良版的配方。照这个冲的时候，自己看秒表。</p>`},
-  {id: "origami", kind: "器具", at: "2027-01-02", from: "TRUNK COFFEE 铃木康夫的讲解", title: "折纸滤杯：换张滤纸，味道就变", art: foldPair,
+  {id: "origami", by: "suzuki", gear: "折纸滤杯", kind: "器具", at: "2027-01-02", from: "TRUNK COFFEE 铃木康夫的讲解", title: "折纸滤杯：换张滤纸，味道就变", art: foldPair,
     brief: "波浪滤纸又甜又厚，好上手；锥形滤纸明亮，果酸鲜。粉粗细和注法要跟着换。",
     html: () => `<p class="lead">同一个滤杯，同样的豆子、15 克粉、一样的水温，只换滤纸和注法，冲出来像两种豆子。波浪滤纸又甜又厚，锥形滤纸明亮、果酸鲜。想省心，先用波浪滤纸。</p>
       ${foldPair()}
@@ -1925,7 +2307,7 @@ const NOTES = [
       <h2>买瓷的还是树脂的</h2>
       <p>树脂的褶能做得更深、更尖，滤纸碰到的地方更少，水下得更快。保温也跟瓷的不一样。</p>
       <p class="small">小程序里还没有折纸滤杯的配方，冲的时候自己看秒表。</p>`},
-  {id: "start", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法入门：会看秤和表就行", recipe: "46", art: stirPair,
+  {id: "start", by: "kasuya", gear: "普通滤杯", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法入门：会看秤和表就行", recipe: "46", art: stirPair,
     brief: "不靠手法，靠一台带计时的秤。水流大一点，差 5 克以内都没关系。",
     html: () => `<p class="lead">冲好咖啡靠的是知识，不是手法。有一台带计时的秤，到点注水，看着克数停，第一次也能冲稳。</p>
       ${startShow()}
@@ -1952,7 +2334,7 @@ const NOTES = [
       <ul><li><b>第一次：</b>把粉全浇湿，粉松开了，味道才容易出来。见<a href="#note-bloom">闷蒸：水量和水温</a>。</li><li><b>后面几次：</b>等水差不多滴完再注，粗粉也能冲得够浓。见<a href="#note-six">四六法：分五次注，滴干再注</a>。</li></ul>
       <h2>倒之前，把壶晃匀</h2>
       ${mixShow()}`},
-  {id: "devil", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "恶魔混合法：先开着滴，再关上泡", recipe: "devil", explains: "devil", art: devilPair,
+  {id: "devil", by: "kasuya", gear: "带阀门的滤杯", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "恶魔混合法：先开着滴，再关上泡", recipe: "devil", explains: "devil", art: devilPair,
     brief: "前 120 克用 93°C 的水开着滴，1 分 15 秒关上阀门，改用约 75°C 的水泡 30 秒。",
     html: () => `<p class="lead">平常用 Switch 是先关上泡、再打开滴，这个正好反过来：先开着滴，再关上泡。前面水要烫，后面水要降下来。</p>
       ${devilShow()}
@@ -1979,7 +2361,7 @@ const NOTES = [
       <p class="small">C40 怎么算归零：松开手，手柄自己停住不往下掉，就是零，别用力拧死。</p>
       <h2>好在哪</h2>
       <p>步骤简单，不容易冲坏。100 克七八百日元的普通豆子，也能冲得又甜又干净，口感圆润，几乎没有杂味。</p>`},
-  {id: "one", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "一投式：水一口气倒完", art: gushPair,
+  {id: "one", by: "kasuya", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "一投式：水一口气倒完", art: gushPair,
     brief: "25 克粉，300 克水 15 秒倒完，不闷蒸、不分段，1 分半滴完。",
     html: () => `<p class="lead">300 克水一口气倒完，不闷蒸、不分段，等它自己滴完，1 分半就好。步骤最少，也不容易冲坏。</p>
       ${oneShow()}
@@ -1999,7 +2381,7 @@ const NOTES = [
       <p>上面说的是普通的 V60。Hario 的「无限」（Mugen）里面几乎没有棱，滤纸贴着杯壁，水下得慢。粉要磨粗一点，或者少放一点，还是照 1 分半滴完。到 2 分钟还没滴完，直接把滤杯拿开。</p>
       <h2>好处和短处</h2>
       <ul><li><b>好处：</b>层次和甜味都有，干净，没有杂味。</li><li><b>短处：</b>费粉，同样 300 克水，比四六法多用 5 克。</li></ul>`},
-  {id: "aero", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", recipe: "aero", explains: "aero", art: cleanPair,
+  {id: "aero", by: "kasuya", gear: "爱乐压", kind: "器具", at: "2027-01-01", from: "粕谷哲的讲解", title: "爱乐压冠军配方：只留先出的味道", recipe: "aero", explains: "aero", art: cleanPair,
     brief: "30 克粉磨到极粗，82°C 的水泡到 1 分 10 秒，20 秒压完，再兑热水。",
     html: () => `<p class="lead">粉多、磨得极粗、水不烫、时间短。四样都是故意让味道少出一点，只要最先出来的干净味道。</p>
       ${aeroShow()}
@@ -2024,7 +2406,7 @@ const NOTES = [
       <p class="small">原文说出杯约 180 克。120 加 60 正好是 180，这是用掉的水；粉会吸走一些，杯里实际会少一点。</p>
       <h2>好处和短处</h2>
       <ul><li><b>好处：</b>很干净，酸味明亮，回味长。普通豆子也能冲得好喝。</li><li><b>短处：</b>费粉，30 克才出一杯。兑过水，舌头灵的人会觉得最后有一点水味。</li></ul>`},
-  {id: "dial", kind: "豆子", at: "2027-01-01", from: "粕谷哲的讲解", title: "新豆子怎么调：一次只改一样", recipe: "46", art: orderPair,
+  {id: "dial", by: "kasuya", kind: "豆子", at: "2027-01-01", from: "粕谷哲的讲解", title: "新豆子怎么调：一次只改一样", recipe: "46", art: orderPair,
     brief: "先用四六法冲一杯，喝了再调。偏酸就磨细一点、少放一点粉，水温别动。",
     html: () => `<p class="lead">没冲过的豆子，先用最熟的四六法冲一杯，喝了再调，一次只改一样。他拿一款常见的商业豆 Mild Kaldi 演示，把一杯尖酸的调成了又甜又顺。</p>
       ${dialSteps()}
@@ -2046,7 +2428,7 @@ const NOTES = [
       <p>用小程序冲：选四六法、15 克、偏甜，粉只放 14.5 克，第一次注到 30 克就停。后面照着秤上的数注就行。</p>
       <h2>别踩这几个坑</h2>
       <ul><li><b>偏酸别急着加水温：</b>容易带出杂味，先动研磨和粉量。</li><li><b>粉要称准：</b>差半克到 1 克，味道就变了。</li><li><b>别一次改好几样：</b>先少放点粉试一杯，还不够甜，再磨细。</li></ul>`},
-  {id: "six", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法：分五次注，滴干再注", recipe: "46", explains: "46", art: tasteTrio,
+  {id: "six", by: "kasuya", gear: "普通滤杯", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法：分五次注，滴干再注", recipe: "46", explains: "46", art: tasteTrio,
     brief: "不讲究手法，只看每次注多少。前四成的水定酸甜，后六成定浓淡。",
     html: () => `<p class="lead">四六法不讲究手法，只看每次注多少、什么时候注，谁都能冲稳。前四成的水定酸甜，后六成的水定浓淡。</p>
       ${sixShow()}
@@ -2063,7 +2445,7 @@ const NOTES = [
       <h2>要点</h2>
       <ul><li><b>粉和水：</b>20 克粉，300 克水。磨豆机里会留一点粉，磨完再称一次。</li><li><b>水温：</b>浅烘 93～94°C，中烘 87～88°C，深烘 83°C 左右。</li><li><b>开冲前：</b>热水把滤纸冲湿、把壶烫热，咖啡不容易凉，香气留得住。</li><li><b>味道：</b>透亮、有层次。喜欢特别浓厚的，不太合适。</li></ul>
       <p class="small">各档的克数，见<a href="#note-flavor">四六法怎么调酸甜和浓淡</a>。</p>`},
-  {id: "ten", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "十次注水：为什么磨最粗、注十次", recipe: "neo", explains: "neo", art: grindPair,
+  {id: "ten", by: "kasuya", gear: "普通滤杯", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "十次注水：为什么磨最粗、注十次", recipe: "neo", explains: "neo", art: grindPair,
     brief: "粉磨到最粗，水烧到 95～96°C，每次只注 30 克。又甜又厚，适合浅烘。",
     html: () => `<p class="lead">磨得最粗，就不容易冲出杂味，可以慢慢冲三分半，把好味道都放出来。每次只注 30 克，水从粉里穿过十次，又甜又厚。</p>
       ${tenShow()}
@@ -2080,7 +2462,7 @@ const NOTES = [
       <h2>喝着淡怎么办</h2>
       <ul><li>下次磨细一点，或者冲的时候轻轻晃一晃壶。</li><li>嫌十次麻烦，注 7～8 次也能喝出更厚。</li></ul>
       <p class="small">小程序里这个配方的数字，出自${link("https://www.youtube.com/watch?v=k0nsShguOsU", "粕谷哲 2026 年 5 月的视频")}。</p>`},
-  {id: "bloom", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "闷蒸：水量和水温", recipe: "46", art: bloomTrio,
+  {id: "bloom", by: "kasuya", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "闷蒸：水量和水温", recipe: "46", art: bloomTrio,
     brief: "水量用粉的 2～2.5 倍。深烘用 85°C 左右，浅烘要 90°C 以上。",
     html: () => `<p class="lead">闷蒸是冲之前的热身：先用一点热水把粉泡软，后面味道才顺利出来。水量用粉的 2～2.5 倍，从 2 倍试起。</p>
       ${bloomTrio()}
@@ -2094,7 +2476,7 @@ const NOTES = [
       <h2>怎么注</h2>
       <ul><li>水流要轻，均匀浇透所有的粉。</li><li>这一步不求冲出多少味道，全部湿透就行。</li><li>喝着明显偏酸，先看是不是闷蒸的水多了。</li></ul>
       <p class="small">跟小程序里的配方比一比，第一段的水是粉的几倍：新混合法 2.25 倍，四六法偏甜 2.5 倍、均衡 3 倍，十次注水 1.5 倍。这几个数是按配方算的，不是他在这段里说的。</p>`},
-  {id: "pour", kind: "注水", at: "2027-01-01", from: "视频笔记", title: "注水技法：绕圈还是中心", recipe: "46", art: pourPair,
+  {id: "pour", by: "misc", kind: "注水", at: "2027-01-01", from: "视频笔记", title: "注水技法：绕圈还是中心", recipe: "46", art: pourPair,
     brief: "绕圈搅动大、更浓；中心搅动小、杂味少。也可以前半绕圈、后半中心。",
     html: () => `<p class="lead">绕圈注水搅动大，味道提得多、更浓。中心注水搅动小，提得少、杂味也少。没有对错，看你想要什么味道。</p>
       ${pourPair()}
@@ -2107,7 +2489,7 @@ const NOTES = [
       <p class="small">对比时都是 15 克粉、225 克水，前两段条件一样，用 VST 的浓度计（TDS）测。两杯差约 0.08%；视频里说，差到 0.1% 味道就截然不同。</p>
       <h2>比赛选手常用：前半绕圈，后半中心</h2>
       <div class="cells"><div class="cell a" style="flex:1"><b>前半段绕圈</b><small>把味道充分提出来</small></div><div class="cell" style="flex:1"><b>后半段中心</b><small>收住，不带出杂味</small></div></div>`},
-  {id: "flavor", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46",
+  {id: "flavor", by: "kasuya", gear: "普通滤杯", kind: "调味", at: "2026-12-31", from: "粕谷哲的店、HARIO 采访、Pull & Pour", title: "四六法怎么调酸甜和浓淡", recipe: "46",
     brief: "前四成的水定酸甜，后六成定浓淡。第一段少就偏甜，后面分得越多越浓。",
     html: () => `<p class="lead">前四成的水分两次注，定酸甜。后六成的水分几次注，定浓淡。</p>
       <h2>前两段：第一段少，就偏甜</h2>
@@ -2117,7 +2499,7 @@ const NOTES = [
       <h2>后面几段：分得越多，越浓</h2>
       <ul><li><b>淡：</b>分 2 段</li><li><b>标准：</b>分 3 段</li><li><b>浓：</b>分 4 段</li></ul>
       <p class="small">出处：${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}、${link("https://hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya", "HARIO 对他的采访")}、${link("https://pullandpourcoffee.com/v60-4-to-6-method-pour-over/", "Pull & Pour")}</p>`},
-  {id: "heat", kind: "水温", at: "2026-12-31", from: "粕谷哲的店和他的视频", title: "水温：豆子烘得越浅，水越热", recipe: "46",
+  {id: "heat", by: "kasuya", kind: "水温", at: "2026-12-31", from: "粕谷哲的店和他的视频", title: "水温：豆子烘得越浅，水越热", recipe: "46",
     brief: "四六法浅烘 93°C、中烘 88°C、深烘 83°C。带阀门的混合法，后半段要降温。",
     html: () => `<p class="lead">四六法看豆子分三档。别的配方各有各的温度，带降温的后半段要兑凉水。</p>
       <h2>四六法</h2>
@@ -2128,7 +2510,7 @@ const NOTES = [
         <tr><td>恶魔混合法</td><td>93°C</td><td>70～75°C</td></tr><tr><td>新混合法</td><td>90°C</td><td>70～80°C</td></tr><tr><td>混合冰咖啡</td><td>93°C</td><td>约 70°C</td></tr>
         <tr><td>爱乐压冠军配方</td><td>82°C</td><td>兑水用 90°C 以上</td></tr></tbody></table>
       <p class="small">浸泡补水法的视频里没报水温，这里按他常用的 93°C。四六法的温度出自${link("https://en.philocoffea.com/blogs/blog/coffee-brewing-method", "粕谷哲的店 Philocoffea")}。</p>`},
-  {id: "grind", kind: "研磨", at: "2026-12-31", from: "粕谷哲各个配方的说明", title: "每个配方磨多粗", recipe: "neo",
+  {id: "grind", by: "kasuya", kind: "研磨", at: "2026-12-31", from: "粕谷哲各个配方的说明", title: "每个配方磨多粗", recipe: "neo",
     brief: "十次注水最粗，像粗海盐；四六法像粗砂糖；恶魔混合法要细，像细砂糖。",
     html: () => `<p class="lead">十次注水和爱乐压磨得最粗。恶魔混合法和混合冰咖啡要比平常手冲细一点。</p>
       <table><thead><tr><th scope="col">配方</th><th scope="col">多粗</th><th scope="col">磨豆机</th></tr></thead><tbody>
@@ -2170,7 +2552,7 @@ const KEY = "four-six";
 /* true：放录好的「月」，只能自己用。false：分享版，用打开页面的人手机自带的声音。分享版由 ./build.sh share 生成，别手改 */
 const RECORDED = false;
 const state = {recipe: "46", coffee: "20", taste: "balanced", strength: "standard", roast: "light", muted: false,
-  phase: "home", tab: "recipes", open: "", step: 0, coached: false, zero: 0, cue: 0};
+  phase: "home", tab: "recipes", open: "", host: "", step: 0, coached: false, zero: 0, cue: 0};
 let plan, steps, cues, timer, sure = 0;
 
 /* ---------- 声音：嘀和叮现场合成，说话用录好的「月」，没有录音就用手机自带的 ---------- */
@@ -2386,9 +2768,9 @@ function paintPrep() {
 }
 function show(phase) {
   state.phase = phase;
-  const page = phase === "done" ? "brew" : phase !== "home" || state.tab !== "notes" ? phase : state.open ? "note" : "shelf";
-  $("app").className = phase + (page === "shelf" || page === "note" ? " notes" : "");
-  for (const id of ["home", "prep", "brew", "shelf", "note"]) $(id).hidden = id !== page;
+  const page = phase === "done" ? "brew" : phase !== "home" || state.tab !== "notes" ? phase : state.open ? "note" : state.host ? "host" : "shelf";
+  $("app").className = phase + (["shelf", "host", "note"].includes(page) ? " notes" : "");
+  for (const id of ["home", "prep", "brew", "shelf", "host", "note"]) $(id).hidden = id !== page;
   for (const id of ["recipes", "notes"]) $("tab-" + id)[id === state.tab ? "setAttribute" : "removeAttribute"]("aria-current", "page");
   scrollTo(0, 0);
 }
@@ -2506,7 +2888,7 @@ $("stop").onclick = () => {
 $("mute").onclick = () => { state.muted = !state.muted; if (state.muted) hush(); else wakeAudio(); save(); paintMute(); };
 addEventListener("keydown", e => {
   if (e.isComposing || e.keyCode === 229 || $("book").open || $("pad").open) return;
-  if (state.phase === "home" && state.tab === "notes") { if (e.key === "Escape" && state.open) location.hash = "notes"; return; }
+  if (state.phase === "home" && state.tab === "notes") { if (e.key === "Escape" && (state.open || state.host)) state.open ? $("up").click() : location.hash = "notes"; return; }
   if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
     e.preventDefault();
     if (state.phase === "home") begin(true); else if (state.phase === "prep") go(state.step + 1); else if (state.phase === "done") home();
@@ -2522,7 +2904,7 @@ addEventListener("pointerdown", () => { if (state.phase !== "home") wakeAudio();
 
 /* ---------- 笔记页签 ---------- */
 const SHELF = "four-six-notes", DRAFT = "four-six-draft";
-let mine = [], kind = "全部", editing = "", dropAt = 0, stuck = false;
+let mine = [], editing = "", dropAt = 0, stuck = false;
 const allNotes = () => [...mine, ...NOTES];
 const day = at => { const [y, m, d] = at.split("-").map(Number); return `${y} 年 ${m} 月 ${d} 日`; };
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, "0")).join("-"); };
@@ -2539,20 +2921,47 @@ function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT)); } c
 function keepDraft(p) { try { if (p?.text || p?.title || p?.from) localStorage.setItem(DRAFT, JSON.stringify(p)); else localStorage.removeItem(DRAFT); } catch {} }
 addEventListener("storage", e => { if (e.key === SHELF) { readMine(); if (state.phase === "home" && state.tab === "notes" && !$("pad").open) route({}); } });
 
+const parts = {}, spots = {};   // 每个频道上次看的是菜单还是科普、选的什么器具；每个列表上次看到哪
+const short = n => esc(n.brief ?? n.text.replace(/(^|\n)\s*[*\-•·#]+\s*/g, "$1").replace(/\s+/g, " ").trim().slice(0, 120));
+/* 标题只在标点后面断行，数字和单位不拆开 */
+const headline = t => esc(t).replace(/[：，、。？！]/g, "$&<wbr>").replace(/(\d) (?=\S)/g, "$1&nbsp;");
+const leaf = (n, label, bare) => `<a class="leaf" href="#note-${esc(n.id)}">${n.art && !bare ? n.art() : ""}<b>${headline(n.title)}</b><span>${short(n)}</span><small><em>${esc(label)}</em>${day(n.at)}</small></a>`;
+const dish = r => { const told = NOTES.find(n => n.explains === r.id); return `<div class="leaf dish"><b>${r.name}</b><span>${r.about}</span><small><em>${r.kind}</em>${r.year} 年，${clock(r.finish)} 冲完，带计时和语音</small><div class="side"><button type="button" data-brew="${r.id}">冲这个</button>${told ? `<a href="#note-${told.id}">看讲解</a>` : ""}</div></div>`; };
+const hostOf = id => HOSTS.find(h => h.id === id);
+const hosts = n => listOf(n.by).map(id => hostOf(id).name).join("、");
+/* 咖啡师页签：一人一张卡，自己记的排在后面；一搜就在所有人的菜单和科普里找 */
 function paintShelf() {
-  const list = allNotes(), words = $("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const kinds = KINDS.filter(k => list.some(n => n.kind === k));
-  if (kind !== "全部" && !kinds.includes(kind)) kind = "全部";
-  $("kinds").innerHTML = ["全部", ...kinds].map(k => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${k}<small>${k === "全部" ? list.length : list.filter(n => n.kind === k).length}</small></button>`).join("");
-  const found = list.filter(n => (kind === "全部" || n.kind === kind) && words.every(w => (n.title + n.kind + (n.from || "") + plainText(n)).toLowerCase().includes(w)));
-  $("list").innerHTML = found.map(n => `<a class="leaf" href="#note-${esc(n.id)}">${n.art && !words.length ? n.art() : ""}<b>${esc(n.title)}</b><span>${esc(n.brief ?? n.text.replace(/(^|\n)\s*[*\-•·#]+\s*/g, "$1").replace(/\s+/g, " ").trim().slice(0, 120))}</span><small><em>${esc(n.kind)}</em>${day(n.at)}</small></a>`).join("")
-    || `<p class="none">没有找到。换个词，或者点「全部」再看。</p>`;
+  const words = $("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = t => words.every(w => t.toLowerCase().includes(w));
+  if (words.length) {
+    $("list").innerHTML = [...RECIPES.filter(r => hit([r.name, r.kind, r.about, hostOf(r.by || "kasuya").name].join(" "))).map(dish),
+      ...allNotes().filter(n => hit([n.title, n.kind, n.from || "", hosts(n), ...listOf(n.gear), plainText(n)].join(" "))).map(n => leaf(n, hosts(n) || "我记的", true))].join("") || `<p class="none">没有找到，换个词试试。</p>`;
+    return;
+  }
+  $("list").innerHTML = HOSTS.map(h => {
+    const {menu, know} = dishesOf(h.id), count = [menu.length && `菜单 ${menu.length}`, know.length && `科普 ${know.length}`].filter(Boolean).join("，");
+    return count ? `<a class="host" href="#host-${h.id}"><i aria-hidden="true">${h.mark || h.name[0]}</i><b>${h.name}</b><span>${h.about}</span><small>${count}</small></a>` : "";
+  }).join("") + (mine.length ? `<h2>我记的</h2>${mine.map(n => leaf(n, n.kind)).join("")}` : "");
+}
+/* 一个咖啡师的频道：菜单、科普二选一，底下再按器具筛 */
+function paintHost() {
+  const h = hostOf(state.host), all = h && dishesOf(h.id);
+  if (!h) { state.host = ""; return; }
+  const at = parts[h.id] ||= {part: all.menu.length ? "menu" : "know", gear: ""}, list = all[at.part];
+  $("host-name").textContent = h.name; $("host-about").textContent = h.about;
+  $("parts").innerHTML = [["menu", "菜单"], ["know", "科普"]].filter(([id]) => all[id].length).map(([id, name]) => `<button type="button" data-part="${id}" aria-pressed="${id === at.part}">${name}<small>${all[id].length}</small></button>`).join("");
+  const free = "不分器具", has = (x, g) => g === free ? !x.gear.length : x.gear.includes(g), kinds = [...GEARS, free].filter(g => list.some(x => has(x, g)));
+  if (!kinds.includes(at.gear)) at.gear = "";
+  $("gears").hidden = kinds.length < 2;
+  $("gears").innerHTML = ["", ...kinds].map(g => `<button type="button" data-gear="${g}" aria-pressed="${g === at.gear}">${g || "全部"}<small>${g ? list.filter(x => has(x, g)).length : list.length}</small></button>`).join("");
+  $("dishes").innerHTML = list.filter(x => !at.gear || has(x, at.gear)).map(x => x.recipe ? dish(x.recipe) : leaf(x.note, x.gear.join("、") || x.note.kind)).join("");
 }
 function paintNote() {
   const n = allNotes().find(x => x.id === state.open);
   if (!n) { state.open = ""; return; }
-  $("name").innerHTML = esc(n.title).replace(/[：，、。？！]/g, "$&<wbr>");
-  $("when").textContent = `${n.kind}，${day(n.at)}收的`;
+  $("name").innerHTML = headline(n.title);
+  const from = listOf(n.by), back = from.includes(state.host) ? state.host : from[0];
+  state.host = back || ""; $("up").textContent = `‹ ${back ? hostOf(back).name : "全部咖啡师"}`;
+  $("when").textContent = `${[hosts(n), ...listOf(n.gear)].filter(Boolean).join("，") || n.kind}，${day(n.at)}收的`;
   const web = /^https?:\/\/\S+$/.test(n.from || "");
   $("text").innerHTML = (n.html ? n.html() : tidy(n.text)) + (n.from ? `<p class="small">${n.html ? "来自" : "出处"}：${web ? link(esc(n.from), esc(n.from)) : esc(n.from)}</p>` : "")
     + (RAW[n.id] ? `<details><summary>看原文</summary><div>${tidy(RAW[n.id])}</div></details>` : "");
@@ -2560,14 +2969,30 @@ function paintNote() {
   if (n.recipe) $("try").textContent = `用${recipeOf(n.recipe).name}冲一杯`;
   $("drop").textContent = "删掉"; dropAt = 0;
 }
-/* 页签和每篇笔记都有自己的地址，手机上往回划就能退回列表 */
+/* 页签、每个频道、每篇笔记都有自己的地址，手机上往回划就能退回去；从笔记退回列表，停在刚才点的那一条 */
 function route(e) {
   if (state.phase !== "home") return;
-  const at = location.hash.slice(1);
-  if (at || e) { state.tab = /^note/.test(at) ? "notes" : "recipes"; state.open = at.startsWith("note-") ? at.slice(5) : ""; }
-  if (state.tab === "notes") { paintShelf(); if (state.open) paintNote(); }
+  const at = location.hash.slice(1), came = state.open;
+  if (at || e) {
+    state.tab = /^(note|host-)/.test(at) ? "notes" : "recipes"; state.open = at.startsWith("note-") ? at.slice(5) : "";
+    if (!state.open) state.host = at.startsWith("host-") ? at.slice(5) : "";
+  }
+  if (state.tab === "notes") { if (state.open) paintNote(); if (!state.open) { if (state.host) paintHost(); if (!state.host) paintShelf(); } }
   show("home");
+  if (came && !state.open && spots[at]) scrollTo({top: spots[at], behavior: "instant"});
 }
+/* 从卡片、笔记去冲：换到那个配方，回冲煮页签 */
+function toBrew(id) {
+  const [low, high] = recipeOf(state.recipe = id).range, v = parseCoffee(state.coffee) ?? 20;
+  state.coffee = $("coffee").value = String(Math.min(high, Math.max(low, v))); save(); paintHome();
+  location.hash = "recipes";
+}
+for (const id of ["list", "dishes"]) $(id).addEventListener("click", e => {
+  spots[location.hash.slice(1)] = scrollY;
+  const b = e.target.closest("[data-brew]"); if (b) toBrew(b.dataset.brew);
+});
+$("parts").onclick = e => { const b = e.target.closest("button"); if (b) { parts[state.host] = {part: b.dataset.part, gear: ""}; paintHost(); } };
+$("gears").onclick = e => { const b = e.target.closest("button"); if (b) { parts[state.host].gear = b.dataset.gear; paintHost(); } };
 addEventListener("hashchange", route);
 /* 地址没变时浏览器不报信（比如冲煮中误触过返回），点页签自己走一遍 */
 $("tabs").onclick = e => { const a = e.target.closest("a"); if (a && a.hash === location.hash) route({}); };
@@ -2587,8 +3012,7 @@ function closePad() { if ($("pad").open) $("pad").close(); if (editing) { editin
 $("pad").addEventListener("close", () => { if (!$("pad").open) closePad(); });
 
 $("find").addEventListener("input", paintShelf);
-$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { kind = b.dataset.kind; paintShelf(); } };
-$("up").onclick = () => { location.hash = "notes"; };
+$("up").onclick = () => { location.hash = state.host ? "host-" + state.host : "notes"; };
 $("jot").onclick = () => openPad();
 $("pad-close").onclick = closePad;
 $("pad").addEventListener("input", () => { $("pad-hint").hidden = true; if (!editing) keepDraft(padNow()); });
@@ -2606,7 +3030,7 @@ $("pad-form").onsubmit = e => {
   keepMine();
   if (!editing) { keepDraft(); fillPad(); }
   closePad();
-  kind = "全部"; $("find").value = "";
+  $("find").value = "";
   if (location.hash === "#note-" + id) route({}); else location.hash = "note-" + id;
 };
 $("fix").onclick = () => { const n = mine.find(x => x.id === state.open); if (n) { fillPad(n); editing = n.id; openPad(); } };
@@ -2614,13 +3038,7 @@ $("drop").onclick = () => {
   if (Date.now() - dropAt > 3000) { dropAt = Date.now(); $("drop").textContent = "再点一下，删掉这条"; setTimeout(() => { if (Date.now() - dropAt >= 3000) $("drop").textContent = "删掉"; }, 3050); return; }
   readMine(); mine = mine.filter(n => n.id !== state.open); keepMine(); location.hash = "notes";
 };
-/* 从笔记去冲：换到那个配方，回配方页签 */
-$("try").onclick = () => {
-  const n = allNotes().find(x => x.id === state.open); if (!n?.recipe) return;
-  const [low, high] = recipeOf(state.recipe = n.recipe).range, v = parseCoffee(state.coffee) ?? 20;
-  state.coffee = $("coffee").value = String(Math.min(high, Math.max(low, v))); save(); paintHome();
-  location.hash = "recipes";
-};
+$("try").onclick = () => { const n = allNotes().find(x => x.id === state.open); if (n?.recipe) toBrew(n.recipe); };
 
 /* ---------- 开机：接上次的设置；页面更新时正在冲也接着冲 ---------- */
 function start(kept) {
