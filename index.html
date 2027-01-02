@@ -364,6 +364,25 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .gauge.grams u{animation:grams 5s ease-in-out infinite alternate}@keyframes grams{from{left:27%}to{left:73%}}
 #text .show svg.mixed-jug{height:130px;overflow:visible}.m-jug{transform-origin:60px 100px;animation:m-jug 6s ease-in-out infinite}.m-even{opacity:0;animation:m-even 6s linear infinite}
 @keyframes m-jug{0%,20%,62%,100%{transform:none}26%,40%,54%{transform:rotate(9deg)}33%,47%{transform:rotate(-9deg)}}@keyframes m-even{0%,24%{opacity:0}58%,97%{opacity:1}100%{opacity:0}}
+/* 折纸滤杯 */
+.o-sheet{transform-origin:80px 80px;animation:o-sheet 6s ease-in-out infinite}.o-sheet.bite{animation-name:o-bite}
+@keyframes o-sheet{0%,8%{transform:scale(1.14)}26%,92%{transform:none}100%{transform:scale(1.14)}}
+@keyframes o-bite{0%,8%{transform:scale(1.14) rotate(9deg)}20%{transform:scale(1.05) rotate(9deg)}28%,92%{transform:none}100%{transform:scale(1.14) rotate(9deg)}}
+.o-in,.o-side{fill:light-dark(#2fa9cb,#7fdcf3);stroke:#fff;stroke-width:1}.o-in{--far:14px;animation:o-in 3s linear calc(var(--n)*-.6s) infinite}.o-in.deep{--far:27px;animation-duration:4.2s;animation-delay:calc(var(--n)*-.7s)}
+.o-side{animation:o-side 2.1s linear calc(var(--n)*-.35s) infinite}
+@keyframes o-in{0%{transform:translateY(calc(var(--far)*-1));opacity:0}12%,88%{opacity:1}100%{transform:translateY(var(--far));opacity:0}}
+@keyframes o-side{0%{transform:translate(calc(var(--d)*9px),-28px);opacity:0}8%{opacity:1}24%{transform:translate(calc(var(--d)*-8px),-19px)}88%{transform:translate(calc(var(--d)*18px),42px);opacity:1}100%{transform:translate(calc(var(--d)*25px),52px);opacity:0}}
+.o-wet{animation:o-wet 6s linear infinite}.o-jet{animation:o-jet 6s step-end infinite}
+@keyframes o-wet{0%,8%{transform:translateY(-44px);opacity:1}50%,94%{transform:translateY(36px);opacity:1}100%{transform:translateY(36px);opacity:0}}
+@keyframes o-jet{0%{opacity:0}6%{opacity:1}40%,100%{opacity:0}}
+#text .show svg.folds{height:236px}
+.o-lake{animation:o-lake 12s linear infinite}.o-pour{opacity:0;animation:o-pour 12s step-end infinite}.o-drip{animation:o-drip 12s step-end infinite}.o-drip .drop{animation-duration:.8s}
+.o-cup{fill:var(--bean);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.82);animation:o-cup 12s linear infinite}
+@keyframes o-lake{0%{transform:translateY(36px)}6%{transform:translateY(20px)}20%,25%{transform:translateY(36px)}36%{transform:translateY(8px)}50%{transform:translateY(24px)}61%{transform:translateY(2px)}88%,100%{transform:translateY(36px)}}
+@keyframes o-pour{0%{opacity:1}6%{opacity:0}25%{opacity:1}36%{opacity:0}50%{opacity:1}61%,100%{opacity:0}}
+@keyframes o-drip{0%{opacity:0}5%{opacity:1}21%{opacity:0}27%{opacity:1}90%,100%{opacity:0}}
+@keyframes o-cup{0%,5%{transform:scaleY(0)}21%,27%{transform:scaleY(.12)}50%{transform:scaleY(.4)}90%,98%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
+.a-steps.three.og>div+div{animation-name:o-now}@keyframes o-now{0%{clip-path:inset(0 66.6% 0 0)}25%{clip-path:inset(0 33.3% 0 33.3%)}50%,100%{clip-path:inset(0 0 0 66.6%)}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -392,7 +411,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1054,6 +1073,40 @@ RAW.start = `这期面向初学者的讲解还原了粕谷哲在世界咖啡冲�
 3. 完成与摇匀
 * 约在 3 分 30 秒时所有咖啡液滴滤完成。
 * 移开滤杯后，充分晃动分享壶，消除壶内上下层的浓度差，使其均匀后再倒入咖啡杯中享用。`;
+RAW.origami = `ORIGAMI DRIPPER（折纸滤杯）由 TRUNK COFFEE 创始人铃木康夫与岐阜县美浓烧陶瓷厂商共同开发，最初便以“打造世界第一的器具”和“用多彩外观呈现精品咖啡丰富风味”为目标。这期内容由开发者本人演示如何用同一个折纸滤杯搭配两种不同滤纸，冲出风味截然不同的两杯咖啡。
+
+一、 核心摘要
+* 一器两用的设计初衷：折纸滤杯标志性的 20 条褶皱不仅适配常见的锥形滤纸（Cone），也恰好与 Kalita 波浪滤纸（Wave） 的 20 个褶皱完全契合。这一设计既让专业玩家能探索极宽的风味维度，也避免家庭用户因买不到某一种滤纸而中断手冲习惯。
+* 两种冲法的风味分野：在演示中使用完全相同的咖啡豆、粉量（15g）、水质与水温，仅更换滤纸并匹配对应手法，就能得到两杯仿佛出自不同豆子的咖啡：
+* 波浪滤纸（Wave）：操作更简单、容错率高，成品甜感突出、醇厚度（Body）饱满，风味整体融合且平衡。
+* 锥形滤纸（Cone）：果香与风味特征更立体，成品明亮、果酸感（Acidity）鲜活。
+
+二、 技术原理
+1. 20 条褶皱的制造与适配逻辑
+* 陶瓷烧制时会收缩约 20%，若褶皱数量不足，收缩时受力不均极易歪斜变形。设计成 20 个褶皱刚好能实现均匀受力、防止变形，同时又与 Kalita 波浪滤纸的 20 褶精准咬合。
+2. 材质差异（瓷质 vs 树脂）
+* 除了透光、质感温润的经典瓷质款（16 色），后续还推出了树脂款（6 色）。树脂材质不仅导热与保温性能不同，还能做出瓷器难以实现的更深、更尖锐的褶皱棱角，进一步减少滤纸接触面积并加快萃取流速。
+3. 两种滤纸的萃取效率与参数联动
+* 波浪滤纸（高萃取率 + 略粗研磨 + 短时间）：滤纸与杯壁之间的间隙较小，水流不易从侧壁旁流，绝大多数热水都会直接穿透咖啡粉床，因此萃取效率高。但同时因间隙小、下水速度相对偏慢，所以建议研磨稍微调粗，用较短时间和较少注水次数即可充分萃出甜感与醇厚度。
+* 锥形滤纸（低萃取率 + 略细研磨 + 慢速搅拌）：折纸滤杯肋骨立体，锥形滤纸放入后与杯壁间隙很大（几乎悬空不接触杯壁），萃取效率相对较低。若水流过快会直接漏下导致味道寡淡（Weak）。因此建议研磨稍微调细，并通过慢速、分段、带搅拌力的注水来拉长萃取时间，充分释放明亮果酸与风味。
+
+三、 具体操作步骤
+（演示中两者均采用 15g 同一款咖啡豆、相同水质及相同水温，具体水温数值与锥形方案的总水量未在视频中明确报出。）
+1. 冲煮准备（Set-up & Rinse）
+* 锥形滤纸：不要死板地沿着出厂压合线折叠，而是稍微斜折一点以匹配折纸滤杯的弧度，再用热水润湿贴合，防止因尺寸偏差造成萃取不均。
+* 波浪滤纸：一叠 25 张波浪滤纸的内外层形状差异很大，可先取出内侧一半翻面使用（Kalita 滤纸双面起皱、无正反面之分）以保持形状均一；放入滤杯后将每个褶皱逐一轻压贴合杯壁再润湿，避免局部浮起。
+* 拌粉与整平：磨豆后先将咖啡粉充分拌匀（消除磨豆机上下层粒径不均的差异），倒入 15g 粉。用小棒在粉床中心处理：波浪滤纸在中心轻点一个小窝作为注水标记；锥形滤纸因粉层较深，需挖成研钵状（漏斗状凹陷），以减少闷蒸时热水到达底部的时间差。
+2. 注水流程（均等待完全滴干，不在中途移开滤杯以保证可复现性）
+* 方案 A：波浪滤纸（Wave）—— 3 段式（总水量 240g）
+* 第 1 注（0:00 闷蒸）：注入 60g 热水，闷蒸 30 秒。
+* 第 2 注（0:30 后）：水流略轻柔，均匀扩大注水范围至累计 150g。
+* 第 3 注：继续注水至总计 240g（相当于闷蒸与一投式的结合），静待全部滴滤完成即可。
+* 方案 B：锥形滤纸（Cone）—— 慢速搅拌分段式
+* 前段（闷蒸与搅拌）：闷蒸后从略高的高度注水，利用水流充分搅拌粉层以提升萃取效率。
+* 中段（分段慢注）：每隔 30 秒注入 50g 热水，避免一次性注水过猛导致风味变淡。
+* 最后两注（中心注水）：最后两次注水改用中心注水，尽量不搅动粉层、降低后期萃取率，仅用来调节浓度并防止析出杂味，最后等待完全滴干。
+3. 出杯与混匀
+* 萃取结束后，仅靠摇晃分享壶很难让壶内上下层的浓度完全均匀；若是多人分享，建议使用勺子将上下层彻底搅拌均匀（或倒入另一个容器混匀）后再分杯享用。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1245,9 +1298,82 @@ function mixArt() {
     <path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2.500"/></g></svg>`;
 }
 const mixShow = () => `<div class="show">${mixArt()}<p>晃一晃，上下一样浓<small>刚滴完时，壶里上面和下面浓淡不一样</small></p></div>`;
+/* 折纸滤杯：从上往下看，20 道褶。波浪滤纸也是 20 道，一道对一道；锥形滤纸是圆的，几乎碰不到杯壁。蓝的是滤纸和杯壁中间的空 */
+function pleatArt(wave) {
+  const star = (out, dip) => "M" + Array.from({length: 40}, (_, i) => { const a = i / 20 * Math.PI, r = i % 2 ? dip : out; return `${(80 + r * Math.sin(a)).toFixed(1)} ${(80 - r * Math.cos(a)).toFixed(1)}`; }).join("L") + "Z";
+  return `<svg viewBox="0 0 160 160" aria-hidden="true" style="overflow:visible">
+    <path d="${star(76, 60)}" fill="light-dark(#2fa9cb,#7fdcf3)" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/>
+    <g class="o-sheet${wave ? " bite" : ""}">${wave ? `<path d="${star(72, 56.5)}" fill="var(--paper)" stroke="#00000030" stroke-width="1.200" stroke-linejoin="round"/>` : '<circle cx="80" cy="80" r="56" fill="var(--paper)" stroke="#00000030" stroke-width="1.200"/>'}
+      <circle cx="80" cy="80" r="${wave ? 40 : 34}" fill="var(--bean)"/>${wave ? "" : '<path d="M80 80V24" stroke="#00000030" stroke-width="2"/>'}</g>
+  </svg>`;
+}
+const pleatPair = () => `<div class="pair"><div>${pleatArt(true)}<p>波浪滤纸<small>20 道褶，一道对一道，挨得近</small></p></div><div>${pleatArt()}<p>锥形滤纸<small>没有褶，旁边空着一圈</small></p></div></div>`;
+/* 折纸滤杯的剖面：波浪滤纸平底、挨着杯壁，粉铺得浅；锥形滤纸尖底、离杯壁远，粉堆得深。
+   show 是 way（水走哪条路）、dent（倒粉后中间弄个窝）、pour（波浪滤纸三次注水的快放，带壶，一圈 12 秒） */
+function foldArt(wave, show) {
+  const id = "og" + ++cones, grit = [], all = show === "pour", dent = show === "dent", jug = "M34 128H86L94 164a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
+  const sheet = wave ? "M10 16L41.5 90H78.5L110 16Z" : "M22 16L58 104H62L98 16Z";
+  const bed = wave ? (dent ? "M30.500 64H52Q60 76 68 64H89.500L78.500 90H41.500Z" : "M31.300 66H88.700L78.500 90H41.500Z") : (dent ? "M31 38L55 68Q60 74 65 68L89 38L62 104H58Z" : "M34.300 46H85.700L62 104H58Z");
+  for (let y = wave ? 67 : 41, row = 0; y < 104; y += 5, row++) for (let x = 28 + row % 2 * 2.8; x < 93; x += 5.6) grit.push(`<circle cx="${x.toFixed(1)}" cy="${y}" r="2.300"/>`);
+  const drop = (cls, x, y, n, d = 1) => `<circle class="${cls}" style="--n:${n};--d:${d}" cx="${x}" cy="${y}" r="3.600"/>`;
+  const run = show !== "way" ? "" : wave ? [[47, 72, 0], [73, 78, 2], [61, 74, 1], [53, 79, 3], [67, 71, 4]].map(([x, y, n]) => drop("o-in", x, y, n)).join("")
+    : [[60, 0], [60, 3]].map(([x, n]) => drop("o-in deep", x, 74, n)).join("") + [0, 1, 2].map(n => drop("o-side", 32, 62, n * 2, 1) + drop("o-side", 88, 62, n * 2 + 1, -1)).join("");
+  return `<svg class="folds" viewBox="0 -6 120 ${all ? 182 : dent ? 126 : 162}" aria-hidden="true">
+    <clipPath id="${id}"><path d="${sheet}"/></clipPath><clipPath id="${id}b"><path d="${bed}"/></clipPath><clipPath id="${id}j"><path d="${jug}"/></clipPath>
+    <path d="${sheet}" fill="var(--paper)" stroke="#00000030" stroke-width="1.200"/>
+    ${dent ? "" : `<g clip-path="url(#${id})"><path class="still${all ? " o-lake" : ""}" d="M0 ${all ? 30 : wave ? 46 : 28}H120V${wave ? 66 : 46}H0Z"/></g>`}
+    <g clip-path="url(#${id}b)"><path d="M0 30H120V106H0Z" fill="var(${dent ? "--dry" : "--crema"})"/>${dent ? "" : `<g fill="var(--bean)">${grit.join("")}</g>`}
+      ${dent ? `<path class="o-wet" d="${wave ? "M0 20H120V84H66Q60 92 54 84H0Z" : "M-9 -10H129L65 70Q60 76 55 70Z"}" fill="var(--bean)"/>` : ""}</g>
+    <path d="M5 14L47 112M115 14L73 112" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>
+    <path class="${all ? "o-pour" : dent ? "o-jet" : ""}" d="M60 -4V${dent ? wave ? 68 : 66 : all ? 62 : wave ? 46 : 28}" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="4" stroke-linecap="round"/>${run}
+    ${dent ? "" : `<g class="${all ? "o-drip" : ""}">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .8}s" d="M60 110c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>`}
+    ${all ? `<g clip-path="url(#${id}j)"><path class="o-cup" d="M20 128H100V172H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>` : ""}
+  </svg>`;
+}
+const foldPair = () => `<div class="pair"><div>${foldArt(true, "way")}<p>波浪滤纸<small>水几乎都从粉里过，又甜又厚</small></p></div><div>${foldArt(false, "way")}<p>锥形滤纸<small>有的水从旁边溜走，明亮、果酸鲜</small></p></div></div>`;
+const dentPair = () => `<div class="pair"><div>${foldArt(true, "dent")}<p>波浪：点个小窝<small>当记号，水往这儿注</small></p></div><div>${foldArt(false, "dent")}<p>锥形：挖成漏斗<small>粉堆得深，让底下也早点湿</small></p></div></div>`;
+const waveSteps = [["0:00", "注 60 克"], ["0:30", "注到 150"], ["接着", "注到 240"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const waveShow = () => `<div class="show">${foldArt(true, "pour")}<div class="a-steps three og"><div>${waveSteps}</div><div aria-hidden="true">${waveSteps}</div></div></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "origami", kind: "器具", at: "2027-01-02", from: "TRUNK COFFEE 铃木康夫的讲解", title: "折纸滤杯：换张滤纸，味道就变", art: foldPair,
+    brief: "波浪滤纸又甜又厚，好上手；锥形滤纸明亮，果酸鲜。粉粗细和注法要跟着换。",
+    html: () => `<p class="lead">同一个滤杯，同样的豆子、15 克粉、一样的水温，只换滤纸和注法，冲出来像两种豆子。波浪滤纸又甜又厚，锥形滤纸明亮、果酸鲜。想省心，先用波浪滤纸。</p>
+      ${foldPair()}
+      <p class="small">讲的人是铃木康夫，TRUNK COFFEE 的创始人，折纸滤杯就是他跟岐阜县的瓷器厂一起做的。</p>
+      <h2>为什么两种滤纸都能放</h2>
+      ${pleatPair()}
+      <p>滤杯有 20 道褶，Kalita 的波浪滤纸也是 20 道，正好对上。锥形滤纸放进去，几乎碰不到杯壁。家里缺了一种，用另一种照样能冲。</p>
+      <p class="small">20 道褶还有个用处：瓷器烧的时候会缩两成左右，褶少了容易烧歪。</p>
+      <h2>粉和注法要跟着换</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">波浪滤纸</th><th scope="col">锥形滤纸</th></tr></thead><tbody>
+        <tr><th scope="row">水怎么走</th><td>几乎都从粉里过，下得慢一点</td><td>容易从旁边溜走</td></tr>
+        <tr><th scope="row">研磨</th><td>粗一点</td><td>细一点</td></tr>
+        <tr><th scope="row">注水</th><td>次数少，早点冲完</td><td>慢慢注，多分几次，把粉搅起来</td></tr>
+        <tr><th scope="row">味道</th><td>甜、厚，很均衡</td><td>明亮，果香和果酸清楚</td></tr>
+        <tr><th scope="row">好不好冲</th><td>简单，不怕小失误</td><td>注得太快就淡</td></tr></tbody></table>
+      <h2>波浪滤纸怎么冲</h2>
+      ${waveShow()}
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>注 60 克，等 30 秒</td></tr>
+        <tr><th scope="row">0:30</th><td>水流轻一点，慢慢往外扩，注到 150 克</td></tr>
+        <tr><th scope="row">接着</th><td>注到 240 克，等它滴完</td></tr></tbody></table>
+      <p class="small">15 克粉、240 克水，算下来是 1 比 16。水温多少、第三次几分几秒注、多久滴完，这段里都没说。</p>
+      <h2>锥形滤纸怎么冲</h2>
+      <div class="cells"><div class="cell a" style="flex:1"><b>先搅起来</b><small>闷蒸完，壶抬高一点注</small></div><div class="cell" style="flex:1"><b>再慢慢注</b><small>每 30 秒 50 克</small></div><div class="cell" style="flex:1"><b>最后收住</b><small>两次都只注中心</small></div></div>
+      <ul><li><b>先搅起来：</b>水从高一点的地方落下去，粉翻起来，味道才出得够。</li><li><b>再慢慢注：</b>一下子注太多，水直接漏下去，喝着就淡。</li><li><b>最后收住：</b>别再搅动粉，只调浓淡，不带出杂味。道理见<a href="#note-pour">注水技法：绕圈还是中心</a>。</li></ul>
+      <p class="small">闷蒸注多少、一共注多少水，这段里没说。</p>
+      <h2>倒好粉，中间弄个窝</h2>
+      ${dentPair()}
+      <p>用小棒弄就行。粉磨完先拌匀再倒，磨豆机里上面和下面的粉粗细不一样。</p>
+      <h2>滤纸怎么放</h2>
+      <ul><li><b>波浪滤纸：</b>一叠 25 张，里面的和外面的形状差很多。把里面那一半翻个面用，形状就差不多了，Kalita 的滤纸不分正反。放进去把褶一道一道轻轻按好，再用热水冲湿。</li><li><b>锥形滤纸：</b>别照着压好的线折，稍微斜一点折，更合这个滤杯的形状，再用热水冲湿。</li></ul>
+      <h2>冲完以后</h2>
+      <ul><li><b>等它滴干：</b>别半路拿开滤杯。每次都等滴干，下次才冲得出一样的味道。</li><li><b>用勺子搅匀：</b>光晃壶，上下很难完全一样浓。几个人分着喝，搅匀了再倒。</li></ul>
+      <h2>买瓷的还是树脂的</h2>
+      <p>树脂的褶能做得更深、更尖，滤纸碰到的地方更少，水下得更快。保温也跟瓷的不一样。</p>
+      <p class="small">小程序里还没有折纸滤杯的配方，冲的时候自己看秒表。</p>`},
   {id: "start", kind: "注水", at: "2027-01-01", from: "粕谷哲的讲解", title: "四六法入门：会看秤和表就行", recipe: "46", art: stirPair,
     brief: "不靠手法，靠一台带计时的秤。水流大一点，差 5 克以内都没关系。",
     html: () => `<p class="lead">冲好咖啡靠的是知识，不是手法。有一台带计时的秤，到点注水，看着克数停，第一次也能冲稳。</p>
