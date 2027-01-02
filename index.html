@@ -428,6 +428,15 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes k-leak{0%{transform:translate(calc(var(--d)*9px),-6px);opacity:0}10%{opacity:1}20%{transform:none}55%{transform:translate(calc(var(--d)*17.300px),41px)}72%{transform:translate(calc(var(--d)*27px),63px)}92%{opacity:1}100%{transform:translate(calc(var(--d)*27px),104px);opacity:0}}
 @keyframes k-stay{0%{transform:translate(calc(var(--d)*9px),-6px);opacity:0}10%{opacity:1}22%{transform:none}80%{transform:translate(calc(var(--d)*7.500px),36px);opacity:1}100%{transform:translate(calc(var(--d)*14px),50px);opacity:0}}
 .k-pool{animation:k-pool 2.4s ease-in-out infinite alternate}@keyframes k-pool{from{transform:translateY(3px)}to{transform:translateY(-3px)}}
+/* 四套冲法怎么挑：每次注多少克，跟着上面的图亮；再下面是注进去多少、滴出来多少 */
+.w-cut{position:relative;max-width:180px;margin:8px auto 10px}.w-cut>div{display:flex}.w-cut span{min-width:0;padding:5px 0;border-right:2px solid transparent;border-radius:8px;background:light-dark(#fff,#1b272b);background-clip:padding-box;font-size:14px;font-weight:700;line-height:1.3;text-align:center;box-shadow:none}#text .w-cut span{background-color:light-dark(#edf2f3,#1b272b)}
+.w-cut>div+div{position:absolute;inset:0;animation:w-five 16s step-end infinite}.w-cut.three>div+div{animation:w-three 12s step-end infinite}.w-cut>div+div span,#text .w-cut>div+div span{background-color:var(--water);color:var(--on)}
+@keyframes w-five{0%{clip-path:inset(0 82.6% 0 0)}15.8%{clip-path:inset(0 60.9% 0 17.4%)}31.6%{clip-path:inset(0 39.1% 0 39.1%)}47.4%{clip-path:inset(0 17.4% 0 60.9%)}57.9%,100%{clip-path:inset(0 0 0 82.6%)}}
+@keyframes w-three{0%{clip-path:inset(0 75% 0 0)}25%{clip-path:inset(0 37.5% 0 25%)}50%,100%{clip-path:inset(0 0 0 62.5%)}}
+.w-bars{margin:14px 0 12px}.w-bars b{display:flex;justify-content:space-between;gap:8px;font-size:15px;line-height:1.3;margin:12px 0 4px}.w-bars b span{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}
+.w-bars>div{display:flex;gap:2px;animation:w-fill 8s linear infinite}@keyframes w-fill{0%{clip-path:inset(0 100% 0 0)}35%,97%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
+.w-bars i{height:34px;border-radius:8px;font-style:normal;font-size:14px;font-weight:700;line-height:34px;text-align:center;white-space:nowrap}.w-bars .cof{background:light-dark(#5f3a22,#7a4d30);color:#fff}.w-bars .sip{background:light-dark(#2fa9cb,#7fdcf3)}
+#text .w-bars p{display:flex;gap:16px;margin:10px 0 0;font-size:13px;color:var(--soft)}.w-bars p span{display:flex;align-items:center;gap:6px;background:none!important;color:inherit!important}.w-bars p span::before{content:"";width:14px;height:14px;border-radius:4px;background:light-dark(#5f3a22,#7a4d30)}.w-bars p .sip::before{background:light-dark(#2fa9cb,#7fdcf3)}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -456,7 +465,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1265,6 +1274,32 @@ RAW.kawano = `由川野优马演示的**“ORIGAMI 折纸滤杯 × Kalita 波浪
 * 清澈、轻盈且多汁（Juicy）：不同于偏重醇厚甜感、如同浓稠糖浆或巧克力的质感，这套组合冲出的咖啡口感更像清新的果汁，轻盈、水润、透明感极佳。
 * 果香层次鲜明：在保留焦糖般平衡甜感的同时，能非常干净地展现出如苹果、梨以及一丝葡萄般的明亮果香；随着咖啡液温度下降，果实质感会更加清晰甜美。
 * 适合晨间与花果香豆种：这种充满活力与清爽感的风味非常适合作为早晨第一杯提神咖啡，也很适合用来冲煮瑰夏（Geisha）、埃塞俄比亚或肯尼亚等以花果香和明亮酸质见长的咖啡豆。`;
+RAW.waves = `ORIGAMI 折纸滤杯 × 波浪滤纸 便携对照卡片（从两张图上抄下来的，表格改成了一条一条的）
+
+一、 核心参数横向速查表
+* 川野优马版：14g 粉 / 230g 水（1:16.4）；研磨略粗（Varia VS3 调粗至 11.2）；水温 89℃（柔和可降至 88℃）；5 段式；总耗时 2:45～2:50；风味清澈轻盈、多汁（Juicy）、明亮果香。
+* 铃木康夫（开发者）：15g 粉 / 240g 水（1:16）；研磨略粗；常规适口水温；3 段式；待完全滴干；风味甜感突出、醇厚饱满、融合平衡。
+* Nif Coffee 小川：16g 粉 / 出液 200cc；研磨中度（C2 MAX 22 格）；需充分温杯；闷蒸 + 慢速“の”字；总耗时约 2:20；风味均衡顺口（接近 V60 表现）。
+* 暮らしと珈琲：20g 粉 / 出液 300cc；常规手冲研磨；常规水温；闷蒸 + 控速注水；总耗时约 2:00；风味醇厚丰润、风味线条锐利、酸质鲜活。
+
+二、 冲煮流程随身卡（两大完整配方）
+1. 卡片 A：川野优马五段式（浅中烘 · 凸显花果香）
+* 准备：14g 粉（略粗研磨）+ 波浪滤纸充分润湿并倒掉温杯水。
+* 0:00（第 1 注）：注水 40g 闷蒸（比 Wave 滤杯略多，确保润透大开口粉面）。
+* 0:30（第 2 注）：轻柔注至 90g（+50g）。
+* 1:00（第 3 注）：注至 140g（+50g）。
+* 1:30（第 4 注）：注至 190g（+50g）。
+* 1:50（第 5 注）：注至 230g（+40g），静待滴干（约 2:45～2:50 结束）。
+2. 卡片 B：铃木康夫三段式（日常容错 · 凸显甜感醇厚）
+* 准备：15g 粉（略粗研磨）+ 波浪滤纸逐褶压贴杯壁再润湿，粉床中心点一个小窝作标记。
+* 0:00（第 1 注）：注水 60g，闷蒸 30 秒。
+* 0:30（第 2 注）：水流略轻柔，均匀扩大范围注至 150g（+90g）。
+* 第 3 注：继续注水至 240g（+90g），等待完全滴干。
+
+三、 折纸 × 波浪滤纸通用实操要点
+* 防塌陷与贴合：内侧半叠波浪滤纸可翻面使用以保持形状均一；放入后轻压每个褶皱使其贴合杯壁，润湿时不易塌陷变形。
+* 防堵塞与旁流：折纸滤杯底部无蓄水结构，一旦过细堵塞导致杯内积水，热水会直接从侧壁漏掉并稀释咖啡——因此研磨度宁可略粗，不要太细。
+* 出杯混匀：萃取结束后，建议用勺子轻搅或充分摇匀分享壶上下层再分杯，避免上下浓度不均。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1563,9 +1598,53 @@ function sideArt(kind) {
 }
 const skirtPair = () => `<div class="pair"><div>${sideArt("open")}<p>折纸滤杯<small>底下敞着，溜下来的水直接漏走</small></p></div><div>${sideArt("flat")}<p>Kalita 自家的滤杯<small>溜下来的水积在杯底，还泡着粉</small></p></div></div>`;
 const clogPair = () => `<div class="pair"><div>${sideArt("clog")}<p>磨细了，堵住<small>水积起来，从旁边漏走，就淡</small></p></div><div>${sideArt("clear")}<p>磨粗一点<small>水顺着中间穿过粉</small></p></div></div>`;
+/* 四套冲法怎么挑：两套数字全的并排放快放，图和走法都是前两篇的（.kaw 是川野优马那套） */
+const paceVersus = () => `<div class="pair">${[["five", [40, 50, 50, 50, 40], "川野优马，分五次", "每次少一点，喝着清爽"], ["three", [60, 90, 90], "铃木康夫，分三次", "每次多一点，又甜又厚"]].map(([cls, grams, name, why]) => {
+  const cut = grams.map(n => `<span style="flex:${n}">${n}</span>`).join("");
+  return `<div${cls === "five" ? ' class="kaw"' : ""}>${foldArt(true, "pour")}<div class="w-cut ${cls}"><div>${cut}</div><div aria-hidden="true">${cut}</div></div><p>${name}<small>${why}</small></p></div>`;
+}).join("")}</div>`;
+/* 有的报注进去的水，有的报滴出来的咖啡，换成一样的再比：粉大约吸走两倍重的水。没报的那个数前面写「约」 */
+const sipBars = () => `<div class="w-bars">${[["川野优马", 14, 230, 0], ["铃木康夫", 15, 240, 0], ["Nif Coffee 小川", 16, 0, 200], ["暮らしと珈琲", 20, 0, 300]].map(([name, dose, into, out]) => {
+  const all = into || out + dose * 2, cup = out || into - dose * 2, say = (word, known, n) => `${word}${known ? ` ${known}` : `约 ${Math.round(n / 10) * 10}`}`;
+  return `<b>${name}<span>${dose} 克粉，${say("注", into, all)} 克</span></b><div style="width:${(all / 3.4).toFixed(1)}%"><i class="cof" style="flex:${cup}">${say("出", out, cup)}</i><i class="sip" style="flex:${dose * 2}"></i></div>`;
+}).join("")}<p><span class="cof">滴出来的咖啡</span><span class="sip">粉吸走的水</span></p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "waves", kind: "器具", at: "2027-01-02", from: "折纸滤杯配波浪滤纸的对照卡片", title: "折纸滤杯配波浪滤纸：四套冲法怎么挑", art: paceVersus,
+    brief: "想喝果香，用川野优马的五次注水；想喝甜、厚，用铃木康夫的三次注水。",
+    html: () => `<p class="lead">想喝花香、果香，用川野优马那套，分五次注。想喝甜、厚，又不怕失手，用铃木康夫那套，分三次注。另外两套缺每次注多少，先当参考。</p>
+      ${paceVersus()}
+      <h2>能照着冲的两套</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">川野优马</th><th scope="col">铃木康夫</th></tr></thead><tbody>
+        <tr><th scope="row">粉和水</th><td>14 克，230 克</td><td>15 克，240 克</td></tr>
+        <tr><th scope="row">粉水比</th><td>1 比 16.4</td><td>1 比 16</td></tr>
+        <tr><th scope="row">研磨</th><td>比平时粗一点</td><td>比平时粗一点</td></tr>
+        <tr><th scope="row">水温</th><td>89°C</td><td>没报数</td></tr>
+        <tr><th scope="row">0:00</th><td>注到 40 克</td><td>注到 60 克</td></tr>
+        <tr><th scope="row">0:30</th><td>注到 90 克</td><td>注到 150 克</td></tr>
+        <tr><th scope="row">后面</th><td>1:00 到 140，1:30 到 190，1:50 到 230</td><td>接着注到 240，没说几分几秒</td></tr>
+        <tr><th scope="row">滴完</th><td>2:45 到 2:50</td><td>等它滴干，没说多久</td></tr>
+        <tr><th scope="row">适合</th><td>浅烘和中浅烘，花果香重的豆子</td><td>每天喝，想省心</td></tr></tbody></table>
+      <p>详细的做法，见<a href="#note-kawano">折纸滤杯配波浪滤纸：清爽，像果汁</a>和<a href="#note-origami">折纸滤杯：换张滤纸，味道就变</a>。</p>
+      <h2>另外两套，先当参考</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">Nif Coffee 小川</th><th scope="col">暮らしと珈琲</th></tr></thead><tbody>
+        <tr><th scope="row">粉</th><td>16 克</td><td>20 克</td></tr>
+        <tr><th scope="row">出咖啡</th><td>200 毫升</td><td>300 毫升</td></tr>
+        <tr><th scope="row">研磨</th><td>中等，C2 MAX 磨豆机 22 格</td><td>平常手冲的粗细</td></tr>
+        <tr><th scope="row">水温</th><td>没写，只说滤杯要烫热</td><td>平常的水温，没报数</td></tr>
+        <tr><th scope="row">注水</th><td>先闷蒸，再慢慢绕圈注</td><td>先闷蒸，再控制着快慢注</td></tr>
+        <tr><th scope="row">滴完</th><td>2:20 左右</td><td>2:00 左右</td></tr>
+        <tr><th scope="row">味道</th><td>均衡顺口，接近 V60</td><td>醇厚，味道分明，果酸鲜活</td></tr></tbody></table>
+      <p class="small">这两套没写每次注多少、几分几秒注，网上也没找到出处，数字都是照卡片抄的。「暮らしと珈琲」是日文，意思是「生活和咖啡」。</p>
+      <h2>200 毫升和 230 克，不是一回事</h2>
+      ${sipBars()}
+      <p>前两套说的是注进去多少水，后两套说的是滴出来多少咖啡。粉会吸走一些水，所以滴出来的总比注进去的少。</p>
+      <p>换成一样的再比，Nif Coffee 那套水最少，大约 1 比 14.5，会浓一点；「暮らしと珈琲」那套水最多，大约 1 比 17。</p>
+      <p class="small">带「约」的是按粉吸走两倍重的水估的，卡片上没有，别当准数。</p>
+      <h2>哪套都用得上的三件事</h2>
+      <ul><li><b>滤纸贴好：</b>把里面那半叠翻个面用，形状更一样。放进去把褶一道一道轻轻按好，再用热水冲湿。</li><li><b>宁可粗一点：</b>磨太细会堵，水积起来就从旁边漏走，咖啡变淡。</li><li><b>喝之前搅匀：</b>用勺子轻轻搅，壶里上下才一样浓。卡片上说晃匀也行，铃木康夫说光晃很难晃匀。</li></ul>
+      <p class="small">小程序里还没有折纸滤杯的配方，冲的时候自己看秒表。</p>`},
   {id: "kawano", kind: "器具", at: "2027-01-02", from: "川野优马的演示", title: "折纸滤杯配波浪滤纸：清爽，像果汁", art: skirtPair,
     brief: "14 克粉、230 克水、89°C，分五次注，2:45 左右滴完。磨粗一点，别让水积起来。",
     html: () => `<p class="lead">同一张波浪滤纸，放进折纸滤杯，比放在 Kalita 自家的滤杯里更清爽，果香更清楚，喝着像果汁。要紧的是磨粗一点，别让水在杯里积起来。</p>
@@ -1596,7 +1675,7 @@ const NOTES = [
         <tr><th scope="row">第一次注</th><td>40 克，粉铺得开，要多一点</td><td>35 克</td></tr>
         <tr><th scope="row">滴完</th><td>2:45 到 2:50</td><td>2:30 左右</td></tr>
         <tr><th scope="row">冲湿滤纸</th><td>杯口敞开，滤纸不容易塌</td><td>杯壁直，滤纸更容易塌</td></tr></tbody></table>
-      <p class="small"><a href="#note-origami">折纸滤杯：换张滤纸，味道就变</a>那篇说波浪滤纸又甜又厚，是跟锥形滤纸比。这篇说它清爽，是跟 Kalita 自家的滤杯比，两边不矛盾。</p>
+      <p class="small"><a href="#note-origami">折纸滤杯：换张滤纸，味道就变</a>那篇说波浪滤纸又甜又厚，是跟锥形滤纸比。这篇说它清爽，是跟 Kalita 自家的滤杯比，两边不矛盾。几套冲法放在一起比，见<a href="#note-waves">四套冲法怎么挑</a>。</p>
       <h2>喝起来怎么样，配什么豆子</h2>
       <p>有苹果、梨的香味，还带一点葡萄，甜味像焦糖。放凉一点，果味更清楚，也更甜。</p>
       <p>适合花香、果香重的浅烘和中浅烘豆子，比如瑰夏、埃塞俄比亚、肯尼亚。演示用的是危地马拉茵赫特庄园的豆子。早上第一杯喝这个正好。</p>
