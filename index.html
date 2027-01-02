@@ -437,6 +437,18 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .w-bars>div{display:flex;gap:2px;animation:w-fill 8s linear infinite}@keyframes w-fill{0%{clip-path:inset(0 100% 0 0)}35%,97%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
 .w-bars i{height:34px;border-radius:8px;font-style:normal;font-size:14px;font-weight:700;line-height:34px;text-align:center;white-space:nowrap}.w-bars .cof{background:light-dark(#5f3a22,#7a4d30);color:#fff}.w-bars .sip{background:light-dark(#2fa9cb,#7fdcf3)}
 #text .w-bars p{display:flex;gap:16px;margin:10px 0 0;font-size:13px;color:var(--soft)}.w-bars p span{display:flex;align-items:center;gap:6px;background:none!important;color:inherit!important}.w-bars p span::before{content:"";width:14px;height:14px;border-radius:4px;background:light-dark(#5f3a22,#7a4d30)}.w-bars p .sip::before{background:light-dark(#2fa9cb,#7fdcf3)}
+/* Kalita 波浪滤杯：快放是折纸滤杯那张图换成平底三孔，再换一套时间；下面是滤纸铺开、冲湿滤纸两张 */
+.kal .o-lake,.kal .o-pour,.kal .o-drip,.kal .o-cup{animation-duration:16s}.kal .o-lake{animation-name:q-lake}.kal .o-pour{animation-name:q-pour}.kal .o-drip{animation-name:q-drip}.kal .o-cup{animation-name:q-cup}.a-steps.fives.kal>div+div{animation-name:q-now}
+@keyframes q-lake{0%{transform:translateY(36px)}4.2%{transform:translateY(25px)}11%,15.8%{transform:translateY(36px)}21%{transform:translateY(16px)}31.6%{transform:translateY(34px)}36.9%{transform:translateY(14px)}42.1%{transform:translateY(24px)}45.8%{transform:translateY(12px)}52.6%{transform:translateY(24px)}55.2%{transform:translateY(15px)}78.9%,100%{transform:translateY(36px)}}
+@keyframes q-pour{0%{opacity:1}4.2%{opacity:0}15.8%{opacity:1}21%{opacity:0}31.6%{opacity:1}36.9%{opacity:0}42.1%{opacity:1}45.8%{opacity:0}52.6%{opacity:1}55.2%,100%{opacity:0}}
+@keyframes q-drip{0%{opacity:0}4%{opacity:1}12%{opacity:0}17%{opacity:1}78.9%,100%{opacity:0}}
+@keyframes q-cup{0%,4%{transform:scaleY(0)}12%,17%{transform:scaleY(.05)}31.6%{transform:scaleY(.28)}42.1%{transform:scaleY(.46)}52.6%{transform:scaleY(.62)}78.9%,98%{transform:scaleY(.82)}100%{transform:scaleY(0)}}
+@keyframes q-now{0%{clip-path:inset(0 80% 0 0)}15.8%{clip-path:inset(0 60% 0 20%)}31.6%{clip-path:inset(0 40% 0 40%)}42.1%{clip-path:inset(0 20% 0 60%)}52.6%,100%{clip-path:inset(0 0 0 80%)}}
+.q-half{transform-origin:60px 92px;animation:q-half 7s ease-in-out infinite}.q-full{transform-origin:60px 65px;animation:q-full 7s ease-in-out infinite}.q-fine{fill:var(--bean);animation:q-fine 7s linear infinite}
+@keyframes q-half{0%,8%{transform:rotate(90deg)}30%,94%{transform:none}100%{transform:rotate(90deg)}}@keyframes q-full{0%,8%{transform:scale(.5)}30%,94%{transform:none}100%{transform:scale(.5)}}
+@keyframes q-fine{0%,32%{opacity:0;transform:translateY(-12px)}46%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+.q-rise{transform-origin:80px 80px;animation:q-rise 6s ease-out infinite}@keyframes q-rise{0%,6%{transform:scale(.06)}62%,94%{transform:none}100%{transform:scale(.06)}}
+.q-ok{opacity:0;animation:q-ok 6s linear infinite}.q-bent{animation:q-bent 6s linear infinite}@keyframes q-ok{0%,22%{opacity:1}32%,97%{opacity:0}100%{opacity:1}}@keyframes q-bent{0%,22%{opacity:0}32%,97%{opacity:1}100%{opacity:0}}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -465,7 +477,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.q-half,.q-full,.q-fine,.q-rise,.q-ok,.q-bent,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1300,6 +1312,55 @@ RAW.waves = `ORIGAMI 折纸滤杯 × 波浪滤纸 便携对照卡片（从两张
 * 防塌陷与贴合：内侧半叠波浪滤纸可翻面使用以保持形状均一；放入后轻压每个褶皱使其贴合杯壁，润湿时不易塌陷变形。
 * 防堵塞与旁流：折纸滤杯底部无蓄水结构，一旦过细堵塞导致杯内积水，热水会直接从侧壁漏掉并稀释咖啡——因此研磨度宁可略粗，不要太细。
 * 出杯混匀：萃取结束后，建议用勺子轻搅或充分摇匀分享壶上下层再分杯，避免上下浓度不均。`;
+RAW.kalita = `这期由川野优马主讲的评测围绕 Kalita Wave（卡莉塔波浪）滤杯展开，通过与 Hario V60 的多组对比实验，系统解析了它为何能实现极高的萃取稳定性，并给出了对应的推荐配方。
+一、 核心摘要
+
+* 专治“下水慢”与堵塞痛点：在冲煮浅烘焙豆（如北欧浅烘）或高海拔/非洲产区豆（如埃塞俄比亚、肯尼亚、卢旺达）时，常规锥形滤杯常因微粉堵塞而导致滴滤超时，使风味变得暗沉、混浊。Kalita Wave 无论豆种、烘焙度还是研磨粗细如何变化，下水速度都非常稳定且不易变慢，能直接解决堵塞超时问题。
+* 核心差异在于“调整维度”不同：对比 Hario V60，V60 的开放空间更适合通过改变“注水力度与手法”来调节风味；而 Kalita Wave 则因为下水速度极其稳定，更适合通过**“调整研磨度（甚至敢于磨得更细）”**来稳定拉出甜感与醇厚度。
+
+二、 技术原理
+
+1. 展开过滤面积更大，大幅分散微粉堵塞率
+   * 浅烘或高海拔硬豆在研磨时容易产生较多细小的微粉（微粉容易在滤纸表面结成泥状并堵塞滤孔）。
+   * 将滤纸摊平对比，锥形滤纸展开只是半圆形，而波浪滤纸展开是一个完整的圆形，实际供热水穿透并承接咖啡粉的过滤表面积更大。由于过滤面积更广，即便产生微粉，单位面积的堵塞率也会被摊薄，从而保持顺畅落水。
+2. 平底三孔结构与较小的注水口径
+   * Kalita Wave 整体尺寸比 V60 略小巧，底部平坦且开有 3 个小孔。
+   * 较小的滤杯口径在物理上限制了水流大幅度剧烈翻搅粉层（不易因大水流离心力冲刷而扬起过多微粉），减少了冲煮过程中人为控流带来的变量，这也是它稳定性极高的原因之一。
+3. 允许“调细研磨”而不拖延总萃取时间
+   * 在同款滤杯的粗细对比测试中，分别用 Varia VS3 的 **9 档（极细）**和 **11 档（较粗）**冲煮，两者竟然同样在约 2 分 40 秒完成滴滤。
+   * 这说明使用 Kalita Wave 时，可以大胆将研磨度调细（例如在对比测试中用 9.7 档，比 V60 的 10.5 档更细），在 3 分钟以内（实测约 2 分 30 秒）安全完成萃取，从而在不产生过萃杂味的前提下充分提取甜感与厚度。
+
+三、 具体操作步骤（川野优马推荐配方）
+1. 冲前准备（波浪滤纸润湿与倒水细节）
+
+* 中心润湿防变形：用热水润湿（汤通）波浪滤纸时，不要直接向四周的波浪褶皱边缘浇水，否则水流冲击会破坏波浪形状；应直接向正中心倒水让水位自然升起并打湿滤纸。
+* 倒扣甩干积水：由于滤杯底部平坦，润湿后底部会残存一些热水，倒水时需将滤杯倒扣过来彻底控干积水，再倒入咖啡粉。
+
+2. 基础参数设置
+
+* 粉水比：14g 咖啡粉搭配 230g 热水（约 1:16.5）。
+* 研磨度：可比常规 V60 略细（演示中 Varia VS3 设定为 9.7 格；常规基准为 10 格，V60 最佳配方为 10.5 格）。
+* 水温：90℃。
+
+3. 五段式注水流程（总水量 230g）
+
+1. 0:00（第 1 注 / 闷蒸）：注入约 40g（或 42g）热水，闷蒸 30 秒。
+2. 0:30（第 2 注）：注水至累计 100g。
+3. 1:00（第 3 注）：注水至累计 160g。
+4. 1:20（第 4 注）：注水至累计 200g。
+5. 1:40（第 5 注）：注水至累计 230g。
+
+4. 收尾晃动与耗时控制
+
+* 全部注水完成后，轻轻摇晃一下滤杯使底部粉床铺平。
+* 理想总滴滤时间为 2 分 30 秒～2 分 40 秒（尽量控制在 3 分钟以内滴干，避免杂味析出）。
+
+四、 风味特色
+
+* 避免堵塞带来的极致清澈感：在同参数对比易堵塞的洪都拉斯浅烘豆时，V60 因超时（3 分 05 秒）喝起来暗沉发闷；而 Kalita Wave（2 分 40 秒）则表现出极其清澈、水润通透的口感，能干净地呈现葡萄干、橙子等干果风味及柔和的黑巧克力余韵，酸感顺滑而不尖锐。
+* 柔和、圆润且甜感重心更扎实：在各自最佳参数的对比下（以卢旺达豆为例），V60（10.5 格，2:40）偏重明亮、轻快、如同“橘子果冻”般的多汁感；而 Kalita Wave（9.7 格，2:30）则因允许更细的研磨度，喝起来更加柔和、圆润、饱满，能带出更低沉扎实的焦糖甜感、质感厚度，以及饮后在口腔中缓缓散开的红茶香气。
+
+川野优马在这期视频里用 Kalita Wave 滤杯（14g/230g，90℃，9.7 格）主打甜感与圆润饱满，而他用同一款波浪滤纸搭配 ORIGAMI 折纸滤杯（14g/230g，89℃，调粗至 11.2 格）时则主打轻盈多汁。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1502,11 +1563,12 @@ function pleatArt(wave) {
 }
 const pleatPair = () => `<div class="pair"><div>${pleatArt(true)}<p>波浪滤纸<small>20 道褶，一道对一道，挨得近</small></p></div><div>${pleatArt()}<p>锥形滤纸<small>没有褶，旁边空着一圈</small></p></div></div>`;
 /* 折纸滤杯的剖面：波浪滤纸平底、挨着杯壁，粉铺得浅；锥形滤纸尖底、离杯壁远，粉堆得深。
-   show 是 way（水走哪条路）、dent（倒粉后中间弄个窝）、pour（波浪滤纸三次注水的快放，带壶，一圈 12 秒） */
-function foldArt(wave, show) {
+   show 是 way（水走哪条路）、dent（倒粉后中间弄个窝）、pour（波浪滤纸三次注水的快放，带壶，一圈 12 秒）；kal 是换成 Kalita 自家的平底滤杯 */
+const KAL_BODY = '<path d="M10 14L30 108H39M51 108H54M66 108H69M81 108H90L110 14" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+function foldArt(wave, show, kal) {
   const id = "og" + ++cones, grit = [], all = show === "pour", dent = show === "dent", jug = "M34 128H86L94 164a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
-  const sheet = wave ? "M10 16L41.5 90H78.5L110 16Z" : "M22 16L58 104H62L98 16Z";
-  const bed = wave ? (dent ? "M30.500 64H52Q60 76 68 64H89.500L78.500 90H41.500Z" : "M31.300 66H88.700L78.500 90H41.500Z") : (dent ? "M31 38L55 68Q60 74 65 68L89 38L62 104H58Z" : "M34.300 46H85.700L62 104H58Z");
+  const sheet = kal ? "M21 16L39 90H81L99 16Z" : wave ? "M10 16L41.5 90H78.5L110 16Z" : "M22 16L58 104H62L98 16Z";
+  const bed = kal ? "M33.200 66H86.800L81 90H39Z" : wave ? (dent ? "M30.500 64H52Q60 76 68 64H89.500L78.500 90H41.500Z" : "M31.300 66H88.700L78.500 90H41.500Z") : (dent ? "M31 38L55 68Q60 74 65 68L89 38L62 104H58Z" : "M34.300 46H85.700L62 104H58Z");
   for (let y = wave ? 67 : 41, row = 0; y < 104; y += 5, row++) for (let x = 28 + row % 2 * 2.8; x < 93; x += 5.6) grit.push(`<circle cx="${x.toFixed(1)}" cy="${y}" r="2.300"/>`);
   const drop = (cls, x, y, n, d = 1) => `<circle class="${cls}" style="--n:${n};--d:${d}" cx="${x}" cy="${y}" r="3.600"/>`;
   const run = show !== "way" ? "" : wave ? [[47, 72, 0], [73, 78, 2], [61, 74, 1], [53, 79, 3], [67, 71, 4]].map(([x, y, n]) => drop("o-in", x, y, n)).join("")
@@ -1517,9 +1579,9 @@ function foldArt(wave, show) {
     ${dent ? "" : `<g clip-path="url(#${id})"><path class="still${all ? " o-lake" : ""}" d="M0 ${all ? 30 : wave ? 46 : 28}H120V${wave ? 66 : 46}H0Z"/></g>`}
     <g clip-path="url(#${id}b)"><path d="M0 30H120V106H0Z" fill="var(${dent ? "--dry" : "--crema"})"/>${dent ? "" : `<g fill="var(--bean)">${grit.join("")}</g>`}
       ${dent ? `<path class="o-wet" d="${wave ? "M0 20H120V84H66Q60 92 54 84H0Z" : "M-9 -10H129L65 70Q60 76 55 70Z"}" fill="var(--bean)"/>` : ""}</g>
-    <path d="M5 14L47 112M115 14L73 112" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>
+    ${kal ? KAL_BODY : '<path d="M5 14L47 112M115 14L73 112" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>'}
     <path class="${all ? "o-pour" : dent ? "o-jet" : ""}" d="M60 -4V${dent ? wave ? 68 : 66 : all ? 62 : wave ? 46 : 28}" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="4" stroke-linecap="round"/>${run}
-    ${dent ? "" : `<g class="${all ? "o-drip" : ""}">${[0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .8}s" d="M60 110c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>`}
+    ${dent ? "" : `<g class="${all ? "o-drip" : ""}">${(kal ? [45, 60, 75] : [60, 60, 60]).map((x, i) => `<path class="drop" style="animation-delay:${-i * .8}s" d="M${x} 110c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>`}
     ${all ? `<g clip-path="url(#${id}j)"><path class="o-cup" d="M20 128H100V172H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>` : ""}
   </svg>`;
 }
@@ -1578,10 +1640,10 @@ const valveBars = () => `<div class="c-bars" aria-hidden="true">${[["2026 世界
 const kawSteps = [["0:00", "注 40"], ["0:30", "到 90"], ["1:00", "到 140"], ["1:30", "到 190"], ["1:50", "到 230"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
 const kawShow = () => `<div class="show kaw">${foldArt(true, "pour")}<div class="a-steps fives"><div>${kawSteps}</div><div aria-hidden="true">${kawSteps}</div></div></div>`;
 /* 波浪滤纸旁边溜下来的水去了哪。flat 是 Kalita 自家的滤杯，平底三个小孔，水积在底下；open 是折纸滤杯，底下敞着，直接漏走；
-   clog、clear 都是折纸滤杯，一个磨细了堵住，一个磨粗了水走中间 */
+   clog、clear 都是折纸滤杯，一个磨细了堵住，一个磨粗了水走中间；fine、rough 都是 Kalita 自家的，磨细磨粗水都下得去 */
 function sideArt(kind) {
-  const id = "kw" + ++cones, grit = [], flat = kind === "flat", clog = kind === "clog", clear = kind === "clear";
-  const sheet = flat ? "M21 16L39 90H81L99 16Z" : "M15 16L45 90H75L105 16Z", top = {clog: 21, clear: 54}[kind] ?? 44, step = {clog: 3.9, clear: 8}[kind] ?? 5.6;
+  const id = "kw" + ++cones, grit = [], flat = ["flat", "fine", "rough"].includes(kind), clog = kind === "clog", clear = kind === "clear";
+  const sheet = flat ? "M21 16L39 90H81L99 16Z" : "M15 16L45 90H75L105 16Z", top = {clog: 21, clear: 54}[kind] ?? 44, step = {clog: 3.9, clear: 8, fine: 3.9, rough: 8}[kind] ?? 5.6;
   for (let y = 63 + step * .4, row = 0; y < 92; y += step * .88, row++) for (let x = 28 + row % 2 * step / 2; x < 93; x += step) grit.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(step * .42).toFixed(1)}"/>`);
   const side = clear ? "" : [0, 1, 2].map(n => [[24, 1], [96, -1]].map(([x, d]) => `<circle class="k-side${flat ? " stay" : ""}" style="--n:${n};--d:${d}" cx="${x}" cy="49" r="3.400"/>`).join("")).join("");
   const through = {clog: [[60, 0]], clear: [[48, 0], [72, 2], [60, 1], [54, 3], [66, 4]]}[kind] ?? [[50, 0], [70, 2], [60, 4]];
@@ -1590,7 +1652,7 @@ function sideArt(kind) {
     <path d="${sheet}" fill="var(--paper)" stroke="#00000030" stroke-width="1.200"/>
     <g clip-path="url(#${id})"><path class="still" d="M0 ${top}H120V63H0Z"/><path d="M0 62H120V92H0Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g></g>
     ${flat ? `<g clip-path="url(#${id}b)"><path class="still k-pool" d="M0 80H120V120H0Z"/></g>` : ""}
-    <path d="${flat ? "M10 14L30 108H39M51 108H54M66 108H69M81 108H90L110 14" : "M5 14L47 112M115 14L73 112"}" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${flat ? KAL_BODY : '<path d="M5 14L47 112M115 14L73 112" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}
     <path d="M60 -4V${top + 2}" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="4" stroke-linecap="round"/>
     ${through.map(([x, n]) => `<circle class="o-in" style="--n:${n}" cx="${x}" cy="76" r="3.400"/>`).join("")}${side}
     ${(flat ? [45, 60, 75] : clog ? [60] : [60, 60, 60]).map((x, i) => `<path class="drop" style="animation-delay:${-i * .8}s" d="M${x} 112c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}
@@ -1608,9 +1670,89 @@ const sipBars = () => `<div class="w-bars">${[["川野优马", 14, 230, 0], ["�
   const all = into || out + dose * 2, cup = out || into - dose * 2, say = (word, known, n) => `${word}${known ? ` ${known}` : `约 ${Math.round(n / 10) * 10}`}`;
   return `<b>${name}<span>${dose} 克粉，${say("注", into, all)} 克</span></b><div style="width:${(all / 3.4).toFixed(1)}%"><i class="cof" style="flex:${cup}">${say("出", out, cup)}</i><i class="sip" style="flex:${dose * 2}"></i></div>`;
 }).join("")}<p><span class="cof">滴出来的咖啡</span><span class="sip">粉吸走的水</span></p></div>`;
+/* Kalita 波浪滤杯的快放（样式里的 .kal）：一圈 16 秒，1% 是 1.9 秒 */
+const kalSteps = [["0:00", "注 40"], ["0:30", "到 100"], ["1:00", "到 160"], ["1:20", "到 200"], ["1:40", "到 230"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const kalShow = () => `<div class="show kal">${foldArt(true, "pour", true)}<div class="a-steps fives kal"><div>${kalSteps}</div><div aria-hidden="true">${kalSteps}</div></div></div>`;
+/* 滤纸铺开：锥形是半个圆，波浪是一整个圆。两边的细粉一样多，都是 40 粒 */
+function sheetArt(wave) {
+  const y = wave ? 65 : 92, turn = wave ? Math.PI * 2 : Math.PI, line = 'stroke="#00000030" stroke-width="1.200"';
+  const fine = Array.from({length: 40}, (_, i) => { const r = 51 * Math.sqrt((i + 1) * .75488 % 1), a = wave ? (i + 1) * .56984 % 1 * turn : .1 + (i + 1) * .56984 % 1 * (turn - .2); return `<circle cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(y - r * Math.sin(a)).toFixed(1)}" r="2.700"/>`; }).join("");
+  const pleats = Array.from({length: 40}, (_, i) => { const a = i / 20 * Math.PI; return `M${(60 + 34 * Math.cos(a)).toFixed(1)} ${(65 + 34 * Math.sin(a)).toFixed(1)}L${(60 + 55 * Math.cos(a)).toFixed(1)} ${(65 + 55 * Math.sin(a)).toFixed(1)}`; }).join("");
+  return `<svg viewBox="0 0 120 130" aria-hidden="true">
+    ${wave ? `<g class="q-full"><circle cx="60" cy="65" r="56" fill="var(--paper)" ${line}/><path d="${pleats}" ${line}/></g>`
+      : `<path d="M60 92V36A56 56 0 0 1 116 92Z" fill="var(--paper)" ${line}/><path class="q-half" d="M60 92V36A56 56 0 0 0 4 92Z" fill="var(--paper)" ${line}/>`}
+    <g class="q-fine">${fine}</g>
+  </svg>`;
+}
+const sheetPair = () => `<div class="pair"><div>${sheetArt()}<p>锥形滤纸<small>铺开是半个圆，<br>细粉挤在一起</small></p></div><div>${sheetArt(true)}<p>波浪滤纸<small>铺开是一整个圆，<br>细粉摊得开</small></p></div></div>`;
+/* 同一支容易堵的豆子，两种滤杯各滴了多少秒，整条是 200 秒 */
+const dripBars = () => `<div class="c-bars" aria-hidden="true">${[["V60", 185, "3:05 才滴完，发闷", ' class="shut"'], ["Kalita 波浪滤杯", 160, "2:40 滴完，清透", ""]].map(([name, sec, say, cls]) => `<b>${name}</b><div><i${cls} style="flex:${sec}">${say}</i><i class="rest" style="flex:${200 - sec}"></i><u></u></div>`).join("")}<p>${["0", "1 分", "2 分", "3 分"].map((t, i) => `<span style="left:${i * 30}%">${t}</span>`).join("")}</p></div>`;
+const evenPair = () => `<div class="pair">${[["fine", "磨得细", "9 档，2:40 滴完"], ["rough", "磨得粗", "11 档，也是 2:40"]].map(([kind, name, why]) => `<div>${sideArt(kind)}<div class="r-time long" aria-hidden="true"><i></i></div><p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+/* 冲湿滤纸，从上往下看：往中间倒，水自己漫上来；浇旁边，那一片褶子就冲塌了 */
+function wetArt(side) {
+  const id = "wt" + ++cones, blue = "light-dark(#2fa9cb,#7fdcf3)", line = 'stroke="#00000040" stroke-width="1.200" stroke-linejoin="round"';
+  const star = bent => "M" + Array.from({length: 40}, (_, i) => { const a = i / 20 * Math.PI, r = bent && Math.abs(i - 10) < 5 ? 49 + Math.abs(i - 10) * 1.5 : i % 2 ? 59 : 71; return `${(80 + r * Math.sin(a)).toFixed(1)} ${(80 - r * Math.cos(a)).toFixed(1)}`; }).join("L") + "Z";
+  const base = `<circle cx="80" cy="80" r="40" fill="none" ${line}/>`, fall = (x, r) => `<circle cx="${x}" cy="80" r="${r}" fill="light-dark(#0b6e8a,#2fa9cb)" stroke="#fff" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 160 160" aria-hidden="true"><clipPath id="${id}"><path d="${star()}"/></clipPath>
+    <circle cx="80" cy="80" r="76" fill="none" stroke="var(--soft)" stroke-width="4"/>
+    ${side ? `<g class="q-ok"><path d="${star()}" fill="var(--paper)" ${line}/></g><g class="q-bent"><path d="${star(true)}" fill="var(--paper)" ${line}/><path d="M116 52Q136 80 116 108Q104 80 116 52Z" fill="${blue}" opacity=".7"/></g>${base}${fall(126, 7)}`
+      : `<path d="${star()}" fill="var(--paper)" ${line}/><g clip-path="url(#${id})"><circle class="q-rise" cx="80" cy="80" r="72" fill="${blue}" opacity=".7"/></g>${base}${fall(80, 7)}`}
+  </svg>`;
+}
+const wetPair = () => `<div class="pair"><div>${wetArt()}<p>往正中间倒<small>水自己漫上来，褶子不塌</small></p></div><div>${wetArt(true)}<p>浇到旁边<small>褶子被冲塌，滤纸歪了</small></p></div></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "kalita", kind: "器具", at: "2027-01-02", from: "川野优马的评测", title: "Kalita 波浪滤杯：不容易堵，敢磨细", art: sheetPair,
+    brief: "14 克粉、230 克水、90°C，分五次注，2:30 到 2:40 滴完。冲浅烘总是堵、滴得慢，换它试试。",
+    html: () => `<p class="lead">冲浅烘豆子，水老是下得慢，咖啡发闷，多半是细粉把滤纸堵住了。换成 Kalita 波浪滤杯就不容易堵，粉还能磨细一点，喝着更甜、更厚。</p>
+      ${kalShow()}
+      <p class="small">讲的人是川野优马，东京咖啡店 LIGHT UP COFFEE 的创始人。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>14 克，比用 V60 时磨细一点</li><li><b>水：</b>230 克，大约 1 比 16.4</li><li><b>水温：</b>90°C</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>注到 40 克，等 30 秒</td></tr>
+        <tr><th scope="row">0:30</th><td>注到 100 克</td></tr>
+        <tr><th scope="row">1:00</th><td>注到 160 克</td></tr>
+        <tr><th scope="row">1:20</th><td>注到 200 克</td></tr>
+        <tr><th scope="row">1:40</th><td>最后一次，注到 230 克，再轻轻晃一下滤杯，把粉晃平</td></tr>
+        <tr><th scope="row">2:30</th><td>差不多滴完，晚 10 秒也正常</td></tr></tbody></table>
+      <p class="small">五次分别是 40、60、60、40、30 克。尽量别超过 3 分钟，太久会有杂味。</p>
+      <h2>为什么不容易堵</h2>
+      ${sheetPair()}
+      <p>浅烘的豆子、高海拔的豆子都硬，磨出来细粉多，会糊在滤纸上。波浪滤纸铺开更大，一样多的细粉摊开了，水还下得去。</p>
+      <p>它的杯口也比 V60 小一点，水冲下来翻不动那么多粉，扬起来的细粉就少。</p>
+      <p>川野拿一支容易堵的洪都拉斯浅烘豆试过，别的都一样，只换滤杯：</p>
+      ${dripBars()}
+      <h2>为什么敢磨细</h2>
+      ${evenPair()}
+      <p>都用 Kalita，一杯磨得很细，一杯磨得粗，都是 2:40 左右滴完。所以想更甜、更厚，就磨细一点，不用怕拖时间。</p>
+      <p class="small">磨豆机是 Varia VS3，数字越小越细。冲 V60 他放 10.5，冲 Kalita 放 9.7。别的磨豆机刻度不一样，在冲 V60 的刻度上细一点就行。</p>
+      <h2>跟 V60 比</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">V60</th><th scope="col">Kalita</th></tr></thead><tbody>
+        <tr><th scope="row">味道</th><td>明亮轻快，多汁，像橘子果冻</td><td>柔和圆润，焦糖甜，余味像红茶</td></tr>
+        <tr><th scope="row">研磨</th><td>10.5</td><td>9.7，细一点</td></tr>
+        <tr><th scope="row">滴完</th><td>2:40</td><td>2:30</td></tr>
+        <tr><th scope="row">想调味道</th><td>改注水的轻重和手法</td><td>改磨的粗细</td></tr></tbody></table>
+      <p class="small">这是拿卢旺达的豆子，两边各用最合适的粗细冲出来比的。</p>
+      <h2>同一张滤纸，放进折纸滤杯</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">Kalita</th><th scope="col">折纸滤杯</th></tr></thead><tbody>
+        <tr><th scope="row">味道</th><td>甜，圆润，厚</td><td>清爽，像果汁</td></tr>
+        <tr><th scope="row">水温</th><td>90°C</td><td>89°C</td></tr>
+        <tr><th scope="row">研磨</th><td>9.7，细一点</td><td>11.2，粗一点</td></tr>
+        <tr><th scope="row">每次注</th><td>40、60、60、40、30 克</td><td>40、50、50、50、40 克</td></tr>
+        <tr><th scope="row">最后两次</th><td>1:20、1:40</td><td>1:30、1:50</td></tr>
+        <tr><th scope="row">滴完</th><td>2:30 到 2:40</td><td>2:45 到 2:50</td></tr></tbody></table>
+      <p>两套都是川野的，都用 14 克粉、230 克水。想喝甜的用 Kalita，想喝果汁感的用折纸滤杯，做法见<a href="#note-kawano">折纸滤杯配波浪滤纸：清爽，像果汁</a>。</p>
+      <p class="small">那篇里他说用 Kalita 第一次注 35 克，这次演示注了 40 克左右，这里照这次的写。</p>
+      <h2>冲湿滤纸，别浇旁边</h2>
+      ${wetPair()}
+      <p>往正中间倒，让水自己漫上来，把滤纸打湿。别直接浇旁边的褶子，会冲塌。</p>
+      <p>杯底是平的，会存一点水。倒水的时候把滤杯翻过来控干净，再放粉。</p>
+      <h2>喝起来怎么样，配什么豆子</h2>
+      <p>那支洪都拉斯豆子，用 Kalita 冲出来很清透，有葡萄干、橙子的香味，余味有一点黑巧克力，酸得顺，不尖。</p>
+      <p>适合容易堵的豆子：北欧那种很浅的烘焙，还有埃塞俄比亚、肯尼亚、卢旺达的豆子。</p>
+      <p class="small">小程序里还没有 Kalita 滤杯的配方，冲的时候自己看秒表。</p>`},
   {id: "waves", kind: "器具", at: "2027-01-02", from: "折纸滤杯配波浪滤纸的对照卡片", title: "折纸滤杯配波浪滤纸：四套冲法怎么挑", art: paceVersus,
     brief: "想喝果香，用川野优马的五次注水；想喝甜、厚，用铃木康夫的三次注水。",
     html: () => `<p class="lead">想喝花香、果香，用川野优马那套，分五次注。想喝甜、厚，又不怕失手，用铃木康夫那套，分三次注。另外两套缺每次注多少，先当参考。</p>
@@ -1671,11 +1813,11 @@ const NOTES = [
       <h2>跟 Kalita 自家的滤杯比</h2>
       <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">折纸滤杯</th><th scope="col">Kalita 滤杯</th></tr></thead><tbody>
         <tr><th scope="row">味道</th><td>清爽，像果汁</td><td>甜、厚，像糖浆、巧克力</td></tr>
-        <tr><th scope="row">研磨</th><td>粗两档左右</td><td>平时的粗细</td></tr>
+        <tr><th scope="row">研磨</th><td>粗两档左右</td><td>可以磨细一点</td></tr>
         <tr><th scope="row">第一次注</th><td>40 克，粉铺得开，要多一点</td><td>35 克</td></tr>
         <tr><th scope="row">滴完</th><td>2:45 到 2:50</td><td>2:30 左右</td></tr>
         <tr><th scope="row">冲湿滤纸</th><td>杯口敞开，滤纸不容易塌</td><td>杯壁直，滤纸更容易塌</td></tr></tbody></table>
-      <p class="small"><a href="#note-origami">折纸滤杯：换张滤纸，味道就变</a>那篇说波浪滤纸又甜又厚，是跟锥形滤纸比。这篇说它清爽，是跟 Kalita 自家的滤杯比，两边不矛盾。几套冲法放在一起比，见<a href="#note-waves">四套冲法怎么挑</a>。</p>
+      <p class="small"><a href="#note-origami">折纸滤杯：换张滤纸，味道就变</a>那篇说波浪滤纸又甜又厚，是跟锥形滤纸比。这篇说它清爽，是跟 Kalita 自家的滤杯比，两边不矛盾。几套冲法放在一起比，见<a href="#note-waves">四套冲法怎么挑</a>。Kalita 自家的滤杯怎么冲，见<a href="#note-kalita">Kalita 波浪滤杯：不容易堵，敢磨细</a>。</p>
       <h2>喝起来怎么样，配什么豆子</h2>
       <p>有苹果、梨的香味，还带一点葡萄，甜味像焦糖。放凉一点，果味更清楚，也更甜。</p>
       <p>适合花香、果香重的浅烘和中浅烘豆子，比如瑰夏、埃塞俄比亚、肯尼亚。演示用的是危地马拉茵赫特庄园的豆子。早上第一杯喝这个正好。</p>
