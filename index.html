@@ -565,6 +565,18 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .j-rock{transform-origin:60px 70px;animation:j-rock 1.1s ease-in-out infinite alternate}@keyframes j-rock{from{transform:translateX(-5px) rotate(-7deg)}to{transform:translateX(5px) rotate(7deg)}}
 .j-orbit{transform-origin:60px 60px;animation:y-turn 3s linear infinite}
 .j-hand{transform-origin:60px 60px;transform:rotate(calc(270deg + var(--to)));animation:j-hand 4s ease-in-out infinite}@keyframes j-hand{0%,15%{transform:rotate(270deg)}50%,92%{transform:rotate(calc(270deg + var(--to)))}100%{transform:rotate(270deg)}}
+/* 川野优马的急冷冰手冲视频那 4 篇：动画名 i- 开头。四次注水的快放还是锥形滤纸那张图，壶里多了冰；一圈 16 秒，1% 是 1.6 秒 */
+.i-iced .o-lake,.i-iced .o-pour,.i-iced .o-drip,.i-iced .o-cup{animation-duration:16s}.i-iced .o-lake{animation-name:i-lake}.i-iced .o-pour{animation-name:i-jet}.i-iced .o-drip{animation-name:i-drip}.i-iced .o-cup{transform:scaleY(.66);animation-name:i-cup}.a-steps.i-iced>div+div{animation:i-four 16s step-end infinite}
+@keyframes i-lake{0%{transform:translateY(18px)}4.2%{transform:translateY(10px)}14%,25%{transform:translateY(18px)}29.2%{transform:translateY(8px)}43.7%{transform:translateY(17px)}47%{transform:translateY(10px)}62.5%{transform:translateY(17px)}65.6%{transform:translateY(10px)}90.6%,100%{transform:translateY(18px)}}
+@keyframes i-jet{0%{opacity:1}4.2%{opacity:0}25%{opacity:1}29.2%{opacity:0}43.7%{opacity:1}47%{opacity:0}62.5%{opacity:1}65.6%,100%{opacity:0}}
+@keyframes i-drip{0%{opacity:0}4%{opacity:1}14%{opacity:0}26%{opacity:1}90.6%,100%{opacity:0}}
+@keyframes i-cup{0%,4%{transform:scaleY(0)}14%,26%{transform:scaleY(.08)}43.7%{transform:scaleY(.28)}62.5%{transform:scaleY(.45)}90.6%,98%{transform:scaleY(.66)}100%{transform:scaleY(0)}}
+@keyframes i-four{0%{clip-path:inset(0 75% 0 0)}25%{clip-path:inset(0 50% 0 25%)}43.7%{clip-path:inset(0 25% 0 50%)}62.5%,100%{clip-path:inset(0 0 0 75%)}}
+.i-ice{transform-box:fill-box;transform-origin:center;transform:translateY(-4px) scale(.66);animation:i-ice 16s linear infinite}@keyframes i-ice{0%,5%{transform:none}90.6%,98%{transform:translateY(-4px) scale(.66)}100%{transform:none}}
+.i-gone,.i-left{transform-box:fill-box;transform-origin:center bottom;animation:i-left 7s linear infinite}.i-left{transform:scale(.68)}.i-gone{transform:scale(.3);animation-name:i-gone}@keyframes i-left{0%,8%{transform:none}70%,96%{transform:scale(.68)}100%{transform:none}}@keyframes i-gone{0%,8%{transform:none}70%,96%{transform:scale(.3)}100%{transform:none}}
+.i-thin{fill:var(--to);transform-box:fill-box;transform-origin:bottom;animation:i-thin 7s linear infinite}@keyframes i-thin{0%,8%{fill:var(--from);transform:scaleY(.74)}70%,96%{fill:var(--to);transform:none}100%{fill:var(--from);transform:scaleY(.74)}}
+.i-slide{animation:i-slide 6s ease-in-out infinite}@keyframes i-slide{0%,12%{transform:translateX(140px)}50%,94%{transform:none}100%{transform:translateX(140px)}}
+.i-plunk{animation:i-plunk 2.7s ease-in calc(var(--n)*-.9s) infinite}@keyframes i-plunk{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}65%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 /* 川野优马的圣诞手冲视频那 6 篇 */
 .xm .o-lake,.xm .o-pour,.xm .o-drip,.xm .o-cup{animation-duration:16s}.xm .o-lake{animation-name:y-lake2}.xm .o-pour{stroke-width:2.2;animation-name:y-jet2}.xm .o-drip{animation-name:y-drip2}.xm .o-cup{animation-name:y-cup2}.a-steps.xm>div+div{animation:y-xm 16s step-end infinite}
 @keyframes y-lake2{0%{transform:translateY(36px)}5%{transform:translateY(28px)}11%,15.8%{transform:translateY(36px)}30.5%{transform:translateY(20px)}39.5%{transform:translateY(30px)}51.6%{transform:translateY(18px)}58%{transform:translateY(25px)}70%{transform:translateY(15px)}94.7%,100%{transform:translateY(36px)}}
@@ -611,7 +623,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(4,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.yo *,.q-half,.q-full,.q-fine,.q-rise,.q-ok,.q-bent,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.i-ice,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.k-side,.k-pool,.yo *,.q-half,.q-full,.q-fine,.q-rise,.q-ok,.q-bent,.w-bars>div,.w-cut>div,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1727,7 +1739,7 @@ const pleatPair = () => `<div class="pair"><div>${pleatArt(true)}<p>波浪滤纸
 /* 折纸滤杯的剖面：波浪滤纸平底、挨着杯壁，粉铺得浅；锥形滤纸尖底、离杯壁远，粉堆得深。
    show 是 way（水走哪条路）、dent（倒粉后中间弄个窝）、pour（波浪滤纸三次注水的快放，带壶，一圈 12 秒）；kal 是换成 Kalita 自家的平底滤杯 */
 const KAL_BODY = '<path d="M10 14L30 108H39M51 108H54M66 108H69M81 108H90L110 14" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
-function foldArt(wave, show, kal) {
+function foldArt(wave, show, kal, more = "") {
   const id = "og" + ++cones, grit = [], all = show === "pour", dent = show === "dent", jug = "M34 128H86L94 164a7 7 0 0 1-7 7H33a7 7 0 0 1-7-7Z";
   const sheet = kal ? "M21 16L39 90H81L99 16Z" : wave ? "M10 16L41.5 90H78.5L110 16Z" : "M22 16L58 104H62L98 16Z";
   const bed = kal ? "M33.200 66H86.800L81 90H39Z" : wave ? (dent ? "M30.500 64H52Q60 76 68 64H89.500L78.500 90H41.500Z" : "M31.300 66H88.700L78.500 90H41.500Z") : (dent ? "M31 38L55 68Q60 74 65 68L89 38L62 104H58Z" : "M34.300 46H85.700L62 104H58Z");
@@ -1744,7 +1756,7 @@ function foldArt(wave, show, kal) {
     ${kal ? KAL_BODY : '<path d="M5 14L47 112M115 14L73 112" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>'}
     <path class="${all ? "o-pour" : dent ? "o-jet" : ""}" d="M60 -4V${dent ? wave ? 68 : 66 : all ? 62 : wave ? 46 : 28}" fill="none" stroke="light-dark(#2fa9cb,#7fdcf3)" stroke-width="4" stroke-linecap="round"/>${run}
     ${dent ? "" : `<g class="${all ? "o-drip" : ""}">${(kal ? [45, 60, 75] : [60, 60, 60]).map((x, i) => `<path class="drop" style="animation-delay:${-i * .8}s" d="M${x} 110c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}</g>`}
-    ${all ? `<g clip-path="url(#${id}j)"><path class="o-cup" d="M20 128H100V172H20Z"/></g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>` : ""}
+    ${all ? `<g clip-path="url(#${id}j)"><path class="o-cup" d="M20 128H100V172H20Z"/>${more}</g><path d="${jug}" fill="none" stroke="var(--soft)" stroke-width="2"/>` : ""}
   </svg>`;
 }
 const foldPair = () => `<div class="pair"><div>${foldArt(true, "way")}<p>波浪滤纸<small>水几乎都从粉里过，又甜又厚</small></p></div><div>${foldArt(false, "way")}<p>锥形滤纸<small>有的水从旁边溜走，明亮、果酸鲜</small></p></div></div>`;
@@ -2216,10 +2228,151 @@ const RAWBEAN = "light-dark(#b9c19a,#a7b088)", washSteps = () => stepShow(yo("0 
   `<path class="y-wash" d="M-20 70Q-5 62 10 70T40 70T70 70T100 70T130 70T160 70T190 70V112H-20Z" fill="${WATER}" opacity=".55"/>${[[34, 74], [64, 84], [94, 74], [126, 86]].map(([x, y], i) => bean(x, y, 14, RAWBEAN, i * 40)).join("")}<path d="M80 2V72" stroke="${WATER}" stroke-width="10" stroke-linecap="round"/><path d="M62 8H98V-4H62Z" fill="var(--soft)"/>`,
   `${sun(80, 26, 14)}<path d="M14 88H146" stroke="light-dark(#8d6a48,#a98560)" stroke-width="6" stroke-linecap="round"/><path d="M28 90V116M132 90V116" stroke="light-dark(#8d6a48,#a98560)" stroke-width="6" stroke-linecap="round"/>${[30, 50, 70, 90, 110, 130].map((x, i) => bean(x, 74, 10, "light-dark(#d8c48e,#c9b57f)", 60 + i * 30)).join("")}`,
 ].map((x, i) => `<g class="h-num" style="--n:${i}">${x}</g>`).join("")), "h-quad", [["去皮", "挤掉果肉"], ["放一两晚", "黏膜化开"], ["冲洗", "洗干净"], ["晒干", "就是生豆"]]);
-const PICK = "川野优马讲怎么选豆子的视频（前篇、后篇）";
+/* ---- 川野优马的急冷冰手冲视频，4 篇用的小图。都带 class="yo"（四次注水的快放除外），动画名 i- 开头 ---- */
+/* 冰块：[x, y, 边长, 转几度]；cls 管怎么化：i-left 化掉一点，i-gone 快化光，i-ice 跟着快放化，空着就不化 */
+const iceOf = (list, cls = "") => `<g class="ice">${list.map(([x, y, s, turn], i) => `<g class="${cls}" style="--n:${i}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${(s * .2).toFixed(1)}" transform="rotate(${turn} ${x + s / 2} ${y + s / 2})"/></g>`).join("")}</g>`;
+const icedShow = () => stepShow(foldArt(false, "pour", false, iceOf([[32, 155, 14, -8], [52, 156, 14, 9], [72, 155, 14, -5], [41, 140, 14, 12], [62, 140, 14, -10]], "i-ice")), "i-iced", [["0:00", "注 40"], ["0:40", "到 80"], ["1:10", "到 110"], ["1:40", "到 140"]]).replace('class="show"', 'class="show i-iced"');
+const PUFFS = (x, y) => `<path class="y-steam" d="M${x} ${y}q-7-8 0-15t0-15M${x + 22} ${y}q-7-8 0-15t0-15" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`;
+/* 壶、玻璃杯的轮廓，里面装什么由 inside 画 */
+const jugOf = (x, y, k, inside) => { const d = "M14 4H62L74 66Q74 74 66 74H10Q2 74 2 66Z"; return `<g transform="translate(${x} ${y}) scale(${k})"><path d="${d}" fill="light-dark(#ffffffb0,#ffffff18)"/><clipPath id="jg${++cones}"><path d="${d}"/></clipPath><g clip-path="url(#jg${cones})">${inside}</g><path d="${d}" fill="none" stroke="var(--soft)" stroke-width="${(3.5 / k).toFixed(1)}" stroke-linejoin="round"/></g>`; };
+const tumbler = (x, y, k, inside) => { const d = "M2 2H62L56 78H8Z"; return `<g transform="translate(${x} ${y}) scale(${k})"><path d="${d}" fill="light-dark(#ffffffb0,#ffffff18)"/><clipPath id="tb${++cones}"><path d="${d}"/></clipPath><g clip-path="url(#tb${cones})">${inside}</g><path d="${d}" fill="none" stroke="var(--soft)" stroke-width="${(3.5 / k).toFixed(1)}" stroke-linejoin="round"/></g>`; };
+const coneOf = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0H76L46 50H30Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="3.5" stroke-linejoin="round"/>`;
+/* 淋滤纸：架在壶上，壶就热了；换个杯子接水，壶一直凉着 */
+const catchPair = () => figs([
+  [yo("0 -6 120 146", `${coneOf(22, 8)}</g>${STREAM(60, -6, 34, 5)}${[0, 1].map(i => fall(60, 62, "drop", `fill:${WATER};animation-delay:${-i * 1.2}s`)).join("")}${jugOf(22, 62, 1, `<path class="y-gel" d="M0 40H78V78H0Z" fill="light-dark(#e8893a,#f3a06d)"/>`)}<path class="y-steam" d="M14 78q-7-8 0-15t0-15M108 78q-7-8 0-15t0-15" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`), "架在壶上淋", "壶热了，冰化得快"],
+  [yo("0 -6 120 146", `${coneOf(0, 8, .84)}</g>${STREAM(32, -6, 30, 5)}${[0, 1].map(i => fall(32, 54, "drop", `fill:${WATER};animation-delay:${-i * 1.2}s`)).join("")}${tumbler(6, 72, .8, `<path class="y-gel" d="M0 44H64V80H0Z" fill="light-dark(#e8893a,#f3a06d)"/>`)}${jugOf(66, 82, .7, iceOf([[10, 54, 17, -6], [32, 55, 17, 8], [52, 54, 16, -4], [21, 37, 17, 12], [43, 37, 17, -10]]))}`), "换个杯子接水", "壶还凉着，好放冰"]]);
+/* 冰放多少：太少一下化光，咖啡还热；够多，凉透了还剩一点 */
+const icePair = () => figs([
+  [yo("0 0 120 126", `${PUFFS(48, 32)}${jugOf(14, 40, 1.15, `<path d="M0 30H78V78H0Z" fill="var(--bean)"/>${iceOf([[28, 26, 18, -8]], "i-gone")}`)}`), "冰太少", "全化光了，咖啡还热"],
+  [yo("0 0 120 126", jugOf(14, 40, 1.15, `<path d="M0 30H78V78H0Z" fill="var(--bean)"/>${iceOf([[10, 24, 19, -8], [30, 22, 19, 10], [50, 25, 18, -6], [20, 43, 18, 14], [41, 44, 18, -12]], "i-left")}`)), "80 克以上", "凉透了，还剩一点冰"]]);
+/* 冰一化就淡：照热咖啡冲，越放越淡；先冲浓，化开正好 */
+const meltArt = (from, to) => yo("0 0 120 126", tumbler(21, 12, 1.25, `<path class="i-thin" style="--from:${from};--to:${to}" d="M0 20H64V80H0Z"/>${iceOf([[11, 17, 19, -8], [33, 15, 19, 10], [20, 37, 18, 14]], "i-left")}`));
+const meltPair = () => figs([[meltArt(SHADE[1], SHADE[0]), "照热咖啡冲", "冰一化，就淡了"], [meltArt(SHADE[2], SHADE[1]), "先冲浓一点", "冰化开，正好"]]);
+/* 少掉的热水由冰补上；长短就是克数 */
+const fillBars = () => `<div class="w-bars">${[["热咖啡", "14 克粉", [["cof", 230, "热水 230 克"]]], ["冰咖啡", "18 克粉", [["cof", 140, "热水 140 克"], ["sip", 80, "冰约 80 克"]]]].map(([name, dose, parts]) => `<b>${name}<span>${dose}</span></b><div style="width:${(parts.reduce((a, x) => a + x[1], 0) / 2.3).toFixed(1)}%">${parts.map(([c, n, t]) => `<i class="${c}" style="flex:${n}${c === "sip" ? ";color:#0b2a33" : ""}">${t}</i>`).join("")}</div>`).join("")}</div>`;
+/* Comandante 的格数：一格 20，左边细右边粗；箭头从热咖啡那一段滑到 19 */
+const notchShow = () => { const at = n => 30 + (n - 17) * 20; return `<div class="show">${yo("0 0 300 112", `<rect x="${at(25)}" y="44" width="${at(27) - at(25)}" height="22" rx="8" fill="light-dark(#e8893a,#f3a06d)" opacity=".55"/><path d="M${at(17)} 55H${at(29)}" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>${Array.from({length: 13}, (_, i) => `<path d="M${at(17 + i)} 47V63" stroke="var(--soft)" stroke-width="2.500" stroke-linecap="round"/>`).join("")}
+  <g class="i-slide"><path d="M${at(19)} 42l-9-15h18z" fill="var(--water)"/></g><circle cx="${at(19)}" cy="55" r="7" fill="var(--water)" stroke="#fff" stroke-width="2"/>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="currentColor"><text x="${at(19)}" y="86">冰 19 格</text><text x="${at(26)}" y="86">热 25～27 格</text></g><g font-size="13" fill="var(--soft)"><text x="24" y="108">细，更甜</text><text x="276" y="108" text-anchor="end">粗，更清爽</text></g>`, " wide")}</div>`; };
+/* 冰的三种放法 */
+const cubesTrio = () => figs([
+  [yo("0 0 120 138", `${coneOf(27, 6, .86)}<path d="M13 20H63L44 48H32Z" fill="var(--bean)"/></g>${[0, 1, 2].map(i => fall(60, 52, "drop", `animation-delay:${-i * .8}s`)).join("")}${jugOf(23, 62, .98, `<path d="M0 46H78V78H0Z" fill="var(--bean)"/>${iceOf([[10, 54, 17, -6], [32, 55, 17, 8], [52, 54, 16, -4], [21, 37, 17, 12], [43, 37, 17, -10]])}`)}`), "壶里先放冰", "滴下来就凉"],
+  [yo("0 0 120 138", `${jugOf(14, 50, 1.15, `<path d="M0 26H78V78H0Z" fill="var(--bean)"/>`)}<path class="y-steam" d="M14 44q-7-8 0-15t0-15M106 44q-7-8 0-15t0-15" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>${iceOf([[32, 72, 18, -8], [52, 68, 18, 12], [71, 73, 17, -6]], "i-plunk")}`), "冲完再加冰", "加在壶里"],
+  [yo("0 0 120 138", `<g transform="translate(0 9) rotate(62 34 30)">${jugOf(0, 6, .62, `<path d="M62 4L25 74V80H80V4Z" fill="var(--bean)"/>`)}</g><path d="M57 35Q72 34 72 52V96" fill="none" stroke="var(--bean)" stroke-width="6" stroke-linecap="round"/>${tumbler(38, 62, .92, `<path d="M0 34H64V80H0Z" fill="var(--bean)"/>${iceOf([[9, 28, 19, -8], [31, 25, 19, 10], [14, 50, 18, 14], [35, 48, 18, -12]])}`)}`), "倒进装冰的杯子", "在杯里凉"]], true);
+/* 晒着太阳，还没开始冲，冰就化了 */
+const sunPair = () => { const pile = [[10, 54, 17, -6], [32, 55, 17, 8], [52, 54, 16, -4], [21, 37, 17, 12], [43, 37, 17, -10]]; return figs([
+  [yo("0 0 120 126", jugOf(18, 40, 1.1, iceOf(pile))), "阴凉的地方", "冰硬硬的，先放"],
+  [yo("0 0 120 126", `${sun(98, 20, 11)}${jugOf(10, 40, 1.1, `<path class="v-fill" d="M0 52H78V78H0Z" fill="${WATER}" opacity=".6"/>${iceOf(pile, "i-gone")}`)}`), "晒着，或者屋里很热", "冰先化了，冲完再加"]]); };
+/* 两种冰咖啡：甜的像巧克力、焦糖，清爽的像水果 */
+const icedGlass = (fill, more) => yo("0 0 120 136", `${more}${tumbler(28, 52, 1, `<path d="M0 16H64V80H0Z" fill="${fill}"/>${iceOf([[10, 11, 19, -8], [32, 9, 19, 10], [19, 33, 18, 14]])}`)}`);
+const tasteIcePair = () => figs([
+  [icedGlass("var(--dark-wet)", `<g class="v-scent">${CANDY(60, 24, 20)}</g>`), "想喝甜的", "中南美，波旁系"],
+  [icedGlass("light-dark(#a8552f,#bd6a42)", `<g class="v-scent">${ORANGE(44, 26, 16)}${BERRY(78, 26, 15)}</g>`), "想喝清爽的", "非洲，浅烘"]]);
+const coolDownPair = () => figs([
+  [yo("0 0 120 136", `${mugOf(20, 58, 64, 70, "var(--paper)", 4)}<path d="M25 70H79L76 123H28Z" fill="var(--bean)"/>${PUFFS(41, 48)}`), "热的", "慢慢放松"],
+  [icedGlass("light-dark(#a8552f,#bd6a42)", `<g class="y-star" style="transform-origin:60px 26px">${STAR(60, 26, 19)}</g>`), "冰的", "一口就精神"]]);
+const PICK = "川野优马讲怎么选豆子的视频（前篇、后篇）", COLD = "川野优马的急冷冰手冲视频（2026 年版）";
 const LONG = "川野优马的咖啡入门长视频", XMAS = "川野优马的圣诞手冲视频";
 const BOOK = "川野优马的咖啡教科书视频（浓缩版）", GRIND = "川野优马讲研磨度的视频", LIGHT = "川野优马的浅烘手冲视频";
 const NOTES = [
+  /* 下面 4 篇是从川野优马的急冷冰手冲视频里拆出来的：一篇照着冲，三篇讲道理。淋滤纸有什么用、棕色滤纸纸味重并进了「手冲教科书配方」；先定浓淡再调粗细的道理「浓淡」「味道不对」讲过，这里只写冰咖啡不一样的 */
+  {id: "iced", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: COLD, title: "急冷冰手冲：18 克粉，直接滴在冰上", art: icedShow,
+    brief: "18 克粉、140 克热水、90°C，壶里先放 80 克冰。分四次注，2 分半滴完，马上就能喝。",
+    html: () => `<p class="lead">壶里先放冰，冲一份浓咖啡，直接滴在冰上。冰化开一些，咖啡凉了，浓淡也正好。川野试过各种办法，这是他最新定下来的配方。</p>
+      ${icedShow()}
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>18 克，比冲热咖啡磨细一截。他用 Comandante，放 19 格</li><li><b>热水：</b>140 克，90°C</li><li><b>冰：</b>80 克以上，先放在壶里</li><li><b>滤杯：</b>他用新款的 V60。换成你用惯的也行，差别不大</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>快一点把粉都浇湿，注到 40 克，等 40 秒</td></tr>
+        <tr><th scope="row">0:40</th><td>快一点，匀着浇，注到 80 克</td></tr>
+        <tr><th scope="row">1:10</th><td>注到 110 克</td></tr>
+        <tr><th scope="row">1:40</th><td>注到 140 克，再轻轻晃一下滤杯，把粉晃平</td></tr>
+        <tr><th scope="row">2:20</th><td>差不多滴完，到 2:30 都正常</td></tr></tbody></table>
+      <p>2 分钟以内注完，2 分半左右滴完。拿开滤杯，把壶晃一晃，咖啡就冰透了。另拿一个杯子装上冰，倒进去喝。</p>
+      <p class="small">四次分别是 40、40、30、30 克。水要轻轻地浇，每处都浇到，每粒粉出的味道才一样多。晃滤杯那一下，嫌麻烦可以不做。</p>
+      <h2>注水之前</h2>
+      <ol><li>磨好 18 克粉。</li><li>滤纸放进滤杯，架在别的杯子上，用热水淋一遍，水倒掉。</li><li>壶里放冰。</li><li>滤杯架到壶上，倒粉，轻轻拍平，秤归零。</li></ol>
+      <h2>淋滤纸，别架在壶上</h2>
+      ${catchPair()}
+      <p>平时架在壶上淋就行。这回壶里要放冰，壶不能热，所以另拿一个杯子接水。嫌麻烦，不淋也能冲。淋一遍有什么用，见<a href="#note-four">手冲教科书配方</a>。</p>
+      <h2>冰放多少</h2>
+      ${icePair()}
+      <p>不用称，也不用数，随手抓一把，多放没关系。只怕太少，一下全化光，咖啡还是热的。等咖啡全凉下来，冰还剩一点点，就最合适。</p>
+      <p>天热，冰放不住，就冲完再加，见<a href="#note-cubes">冰什么时候放</a>。</p>
+      <h2>喝起来怎么样</h2>
+      <p>很清爽，果味和甜味都正好。冰慢慢化开，又喝出水蜜桃和樱桃。他说，早上来一杯，一整天都有劲。用冰是多费点事，可这是夏天才有的乐趣。</p>
+      <p class="small">豆子是卢旺达的，水洗，出自 Shyira 处理厂。卢旺达的处理厂里，他最喜欢这一家。又华丽又多汁，磨粉的时候，闻着就像新鲜的橙子。</p>
+      <h2>想改一改</h2>
+      <ul><li><b>想更浓、更有劲：</b>粉加到 19 克或者 20 克。</li><li><b>有点酸，想更甜：</b>再磨细一点。</li><li><b>想更清爽、更透亮：</b>磨粗一点点，比如 20 格。</li></ul>
+      <p>为什么这么改，见<a href="#note-chill">冰咖啡为什么要冲得浓、磨得细</a>。换什么豆子，见<a href="#note-icebean">做冰咖啡，挑什么豆子</a>。</p>
+      <h2>跟粕谷哲的四六冰咖啡比</h2>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">这一套</th><th scope="col">四六冰咖啡</th></tr></thead><tbody>
+        <tr><th scope="row">粉</th><td>18 克</td><td>20 克</td></tr>
+        <tr><th scope="row">热水</th><td>140 克</td><td>150 克</td></tr>
+        <tr><th scope="row">冰</th><td>80 克以上</td><td>80 克</td></tr>
+        <tr><th scope="row">水温</th><td>90°C</td><td>90°C</td></tr>
+        <tr><th scope="row">每次注到</th><td>40、80、110、140 克</td><td>30、60、90、120、150 克</td></tr>
+        <tr><th scope="row">滴完</th><td>2:20 到 2:30</td><td>3:00</td></tr></tbody></table>
+      <p>两套很像，前四次注水的时间一模一样。四六冰咖啡多注一次，在 2:10。</p>
+      <p class="small">小程序还不能给这一套计时，冲的时候自己看秒表。想让小程序带着冲，就用「冲一杯」里的四六冰咖啡。别的冰咖啡做法，他说以后还会拍。</p>`},
+  {id: "chill", by: "kawano", kind: "调味", at: "2027-01-02", from: COLD, title: "冰咖啡为什么要冲得浓、磨得细", art: meltPair,
+    brief: "冰会化成水，所以先冲一份浓的：粉多放，热水少放。再磨细一点，甜味才够。",
+    html: () => `<p class="lead">冰化开就是水，会把咖啡冲淡，所以一开始就要冲得比热咖啡浓。热水用得少，甜味不容易出够，所以还要磨细一点。</p>
+      ${meltPair()}
+      <h2>热的、冰的，各用多少</h2>
+      <table><colgroup><col style="width:5.6em"><col><col></colgroup><thead><tr><td></td><th scope="col">热咖啡</th><th scope="col">冰咖啡</th></tr></thead><tbody>
+        <tr><th scope="row">粉</th><td>14 克</td><td>18 克</td></tr>
+        <tr><th scope="row">热水</th><td>230 克</td><td>140 克</td></tr>
+        <tr><th scope="row">水是粉的</th><td>约 16.4 倍</td><td>约 7.8 倍</td></tr>
+        <tr><th scope="row">磨几格</th><td>25～27 格</td><td>19 格</td></tr></tbody></table>
+      <p class="small">都是川野自己用的数，格数说的是 Comandante 手摇磨豆机，倍数是照克数算的。整套步骤见<a href="#note-iced">急冷冰手冲</a>。</p>
+      <h2>少掉的热水，冰来补</h2>
+      ${fillBars()}
+      <p>热水少了 90 克，冰化开，差不多又补回来。粉还多放了 4 克，所以加了冰也不淡。</p>
+      <p class="small">这笔账是照他的配方算的，冰按 80 克、差不多化完算。冰剩得多，就更浓一点。</p>
+      <h2>为什么要磨细</h2>
+      ${notchShow()}
+      <p>磨得细，粉碰到水的面多，味道出得快。热水只有 140 克，还想要足够的甜味，就得比冲热咖啡磨得更细。这一条最要紧。</p>
+      <p>也别细过头，太细会有杂味。图见<a href="#note-dialin">味道不对，只改磨的粗细</a>。</p>
+      <p class="small">研磨那期视频里，他说 Comandante 放 24 格，这期说 25～27 格，差一点。磨豆机每台也不一样，所以别死记 19，比你平时冲热咖啡细一截就对了，喝了再调。</p>
+      <h2>冲完一杯，怎么调</h2>
+      <p>跟热咖啡一个办法：先定浓淡，定好不动，再调粗细。</p>
+      <table><colgroup><col style="width:50%"><col></colgroup><thead><tr><th scope="col">想要</th><th scope="col">下次</th></tr></thead><tbody>
+        <tr><td>更浓，更有劲</td><td>粉加到 <b>19、20 克</b></td></tr>
+        <tr><td>没那么酸，更甜</td><td><b>磨细一点</b></td></tr>
+        <tr><td>更清爽，更透亮</td><td><b>磨粗一点</b>，比如 20 格</td></tr></tbody></table>
+      <p>粉和水管浓淡，粗细管酸、甜、杂味各占多少。先后为什么不能反，见<a href="#note-strong">浓淡</a>。</p>`},
+  {id: "cubes", by: "kawano", kind: "常识", at: "2027-01-02", from: COLD, title: "冰什么时候放：三种放法", art: cubesTrio,
+    brief: "最好壶里先放冰，一滴下来就凉，香味留得住。天太热，冰放不住，就冲完再加。",
+    html: () => `<p class="lead">先放、后放都行，挑自己喜欢的。川野最推荐壶里先放冰：咖啡一滴下来就凉了，香味留得住。</p>
+      ${cubesTrio()}
+      <h2>三种放法</h2>
+      <ol><li><b>壶里先放冰：</b>滤杯架在上面冲，边滴边凉。</li><li><b>冲完，再往壶里加冰：</b>壶里先不放，冲出一份热的浓咖啡，再把冰加进去。</li><li><b>倒进装冰的杯子：</b>也是先冲出热的浓咖啡，直接倒进杯里，在杯里凉。</li></ol>
+      <h2>为什么先放最好</h2>
+      <ul><li><b>香味留得住：</b>热咖啡放着，香味会慢慢跑掉。</li><li><b>味道不走样：</b>热着放久了会氧化。一滴下来就凉，就躲开了。</li><li><b>少洗东西：</b>在家冲，这一条很实在。</li><li><b>好看，也好听：</b>看着咖啡滴在冰上，听冰咔嚓咔嚓地化，人也跟着凉快。</li></ul>
+      <h2>什么时候别先放</h2>
+      ${sunPair()}
+      <p>冲的地方晒着太阳，或者屋里很热，还在准备，冰就一直在化。这时候别勉强，用后两种。倒进杯子的话，杯里多放点冰，搅一搅。</p>
+      <p>粉和水都不用变，还是<a href="#note-iced">急冷冰手冲</a>那一套。</p>`},
+  {id: "icebean", by: "kawano", kind: "豆子", at: "2027-01-02", from: COLD, title: "做冰咖啡，挑什么豆子", art: tasteIcePair,
+    brief: "热着好喝的，冰着也好喝。想要甜，挑中南美的。想要清爽多汁，挑非洲浅烘的。",
+    html: () => `<p class="lead">没有哪支豆子非用不可，本来就好喝的，冰着也好喝。先想好要哪一种：扎实的甜，还是清爽的果味。</p>
+      ${tasteIcePair()}
+      <h2>照着挑</h2>
+      <table><colgroup><col style="width:4.2em"><col><col></colgroup><thead><tr><td></td><th scope="col">想喝甜的</th><th scope="col">想喝清爽的</th></tr></thead><tbody>
+        <tr><th scope="row">产地</th><td>巴西、危地马拉、萨尔瓦多、洪都拉斯、哥斯达黎加</td><td>埃塞俄比亚、肯尼亚、卢旺达，选浅烘的</td></tr>
+        <tr><th scope="row">为什么</th><td>多半种波旁这一系，甜味打底</td><td>种得高，品种有个性，果味扎实</td></tr>
+        <tr><th scope="row">冰着喝</th><td>甜味还很清楚，牛奶巧克力、焦糖的味道更明显</td><td>酸得明亮，多汁，爽口</td></tr></tbody></table>
+      <p>各个产地、品种的味道，见<a href="#note-origin">产区和品种</a>。</p>
+      <h2>怕酸，就挑中南美的</h2>
+      <p>川野说，东西一凉，人更容易尝出酸。中南美的豆子甜味打底，冰了也匀称，不会觉得酸得扎人。</p>
+      <p class="small">「凉了更显酸」是他的经验。有个实验拿 5°C 和 35°C 的酸水给人尝，反倒是热的更酸，见 ${link("https://www.scientificamerican.com/podcast/episode/flavors-fluctuate-with-temperature-12-05-18/", "《科学美国人》的介绍")}。咖啡不是酸水，不能直接套用，自己尝了最准。</p>
+      <h2>他自己挑哪种</h2>
+      <p>清爽的。平时喝热咖啡，他就爱喝出每个农园的个性：这个人，在这个地方，这样种，才有这个味道。他尤其喜欢像水果的那种酸，只要跟吃水果一样舒服，就很好喝。这一点看各人口味。</p>
+      <h2>热的放松，冰的提神</h2>
+      ${coolDownPair()}
+      <p>热咖啡让人慢慢松下来，冰咖啡喝一口就精神了。所以他觉得，果味、花香足的豆子，特别适合做冰的。</p>
+      <p>怎么冲，见<a href="#note-iced">急冷冰手冲</a>。平时喝热的怎么挑，见<a href="#note-mood">想喝什么样的，就挑哪种</a>。</p>`},
   /* 下面 7 篇是从川野优马讲怎么选豆子的两期视频里拆出来的，从「先挑店，再挑豆子」往下看。处理法、遮荫树、各国的味道、认单品，跟旧笔记讲的是同一件事，并进了「处理法」「种得越高」「产区和品种」「怎么找到爱喝的豆子」，没有另写 */
   {id: "shop", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "先挑店，再挑豆子", art: sameOriginPair,
     brief: "同样写着埃塞俄比亚，两家店能差很多。先找一家喜欢的店，再挑产地和处理法。",
@@ -2295,7 +2448,8 @@ const NOTES = [
       <h2>这张表，别当死规矩</h2>
       <p>每支豆子都不一样。同样是卢旺达，就有好多种味道。他喝过一杯洪都拉斯，以为是甜的，结果果香很足，很细腻，还像红茶，吓了一跳。</p>
       <p>同一个农园里，种的是瑰夏还是卡杜艾，是哪一批，水洗还是日晒，味道都会变。</p>
-      <p>所以店选对了，就放开试：没喝过的，或者喝过这个产地、可写的味道没见过，都点来尝尝。他说，自己能干这一行干到今天，就是因为总能喝到没喝过的味道。</p>`},
+      <p>所以店选对了，就放开试：没喝过的，或者喝过这个产地、可写的味道没见过，都点来尝尝。他说，自己能干这一行干到今天，就是因为总能喝到没喝过的味道。</p>
+      <p>想冰着喝，见<a href="#note-icebean">做冰咖啡，挑什么豆子</a>。</p>`},
   {id: "words", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "袋子上写的味道，怎么看", art: likePair,
     brief: "写「像橙子」，不是加了橙子，是喝着有那种酸甜。先分清是清爽、甜、个性强，还是匀称。",
     html: () => `<p class="lead">袋子上写「像橙子」，不是加了橙子，是喝着有橙子那种酸甜。这几个字，就是写给没喝过这支豆子的人看的。</p>
@@ -2521,7 +2675,7 @@ const NOTES = [
       <p>热的时候，太粗那杯还能顺口喝下去。放凉以后，太粗的变得非常难喝，反倒是太细那杯还能喝一点。</p>
       <p>自己喝着好，怎么冲都行。川野提醒这一句，是怕你错过更好喝的那一杯。</p>
       <p>冲的时候也看得出来：水下得特别快，见<a href="#note-steady">试粗细的时候，别的都别动</a>。</p>`},
-  {id: "clicks", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "磨豆机先放几格：川野的五台", art: clickShow,
+  {id: "clicks", by: "kawano", kind: "研磨", at: "2027-01-02", from: `${GRIND}、急冷冰手冲视频`, title: "磨豆机先放几格：川野的五台", art: clickShow,
     brief: "泰摩 C2 放 17～18 格，Comandante 放 24 格。这是起点，喝了再调。",
     html: () => `<p class="lead">这是川野平时冲手冲放的格数，拿来当起点。豆子、口味不一样，最后还要喝着调。</p>
       <table><colgroup><col style="width:44%"><col></colgroup><thead><tr><th scope="col">磨豆机</th><th scope="col">先放</th></tr></thead><tbody>
@@ -2539,7 +2693,8 @@ const NOTES = [
       <h2>他自己怎么微调</h2>
       <p>埃塞俄比亚这些非洲豆子味道细，他会再粗一点点。VS3 不分格，能一点点拧，就从 10.5 加 0.2～0.3，这次放的是 10.8。</p>
       <p>换了滤杯，也要改。还是这台 VS3，用<a href="#note-kalita">Kalita 波浪滤杯</a>放 9.7，<a href="#note-kawano">折纸滤杯配波浪滤纸</a>放 11.2。</p>
-      <p class="small">10.5 是配 V60 的。教科书视频里他推荐的是泰摩 C5，那台放几格，他没说。粕谷哲的配方磨得粗细不一样，四六法用 C40（就是 Comandante）约 30 格，见<a href="#note-grind">每个配方磨多粗</a>。用谁的配方，就照谁的格数。</p>`},
+      <p class="small">10.5 是配 V60 的。教科书视频里他推荐的是泰摩 C5，那台放几格，他没说。粕谷哲的配方磨得粗细不一样，四六法用 C40（就是 Comandante）约 30 格，见<a href="#note-grind">每个配方磨多粗</a>。用谁的配方，就照谁的格数。</p>
+      <p class="small">Comandante 冲热的，他在冰手冲那期又说放 25～27 格，跟这里的 24 差一点。冲冰的要细得多，放 19 格，见<a href="#note-chill">冰咖啡为什么要磨得细</a>。</p>`},
   {id: "steady", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "试粗细的时候，别的都别动", art: onlyTrio,
     brief: "粉、水、水温、注水都一样，才喝得出粗细的差别。滴完的时间只当线索。",
     html: () => `<p class="lead">在家调粗细，最要紧的一条：只动粗细。水温或者注水的快慢也跟着变了，就分不清味道是被谁改的。</p>
@@ -2567,7 +2722,7 @@ const NOTES = [
       <p>磨豆机里总会留一点上回的粉。换了豆子，或者粗细改了很多，先拿 1～2 粒新豆子磨掉、倒掉，把旧粉推出来，再磨正式的。这叫洗磨，英文是 Rinse。</p>
       <p>试粗细的时候更要做，不然这一杯里混着上一杯的粗细，就不准了，见<a href="#note-steady">试粗细的时候，别的都别动</a>。</p>`},
   /* 下面 10 篇是从川野优马的咖啡教科书视频（浓缩版）里拆出来的：菜单两篇，科普从「从零开始」往下看。跟旧笔记重的（养豆、存豆子、产区）并进了那几篇，没有另写 */
-  {id: "four", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: BOOK, title: "手冲教科书配方：分四次注，2 分钟注完", art: rinseTrio,
+  {id: "four", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: `${BOOK}、急冷冰手冲视频`, title: "手冲教科书配方：分四次注，2 分钟注完", art: rinseTrio,
     brief: "14 克粉、230 克水、90°C，注到 40、120、190、230 克，2 分半到 3 分钟滴完。",
     html: () => `<p class="lead">川野给新手的标准配方，每一步都有准数。看着秤和表，分四次注，2 分钟注完，等它滴干就能喝。</p>
       ${fourShow()}
@@ -2582,7 +2737,9 @@ const NOTES = [
       <p class="small">四次分别是 40、80、70、40 克。</p>
       <h2>放粉之前，先冲湿滤纸</h2>
       ${rinseTrio()}
-      <p>热水把滤纸淋一遍，再把壶里的水倒掉，然后放粉。方便的话，每次都做。</p>
+      <p>热水把滤纸淋一遍，再把壶里的水倒掉，然后放粉。嫌麻烦可以省掉，方便的话，最好每次都做。</p>
+      <p>棕色的滤纸纸味重，更该淋。白的纸味轻一些。豆子越好，越值得淋：没了纸味，豆子自己的香才闻得清楚。</p>
+      <p class="small">冲<a href="#note-iced">冰咖啡</a>的时候，别架在壶上淋，壶一热，冰就化得快。</p>
       <h2>看几分钟滴完</h2>
       ${finishGauge()}
       <ul><li><b>2 分半到 3 分钟：</b>通常很好喝。</li><li><b>拖得太久：</b>味道可能出过头了。</li><li><b>滴得太快：</b>味道可能没出来。</li></ul>
@@ -2697,7 +2854,8 @@ const NOTES = [
       <p class="small">克数是按倍数算的。他自己凑整，14 克粉用 230 克水。</p>
       <h2>先后别弄反</h2>
       <ol><li><b>先定浓淡：</b>嫌淡，多放一点粉。嫌浓，多加一点水。合适了就不再动。</li><li><b>再调粗细：</b>酸、甜、杂味不对，改<a href="#note-dialin">磨的粗细</a>。</li></ol>
-      <p>这两步做到了，只要豆子好，就能冲得好喝。</p>`},
+      <p>这两步做到了，只要豆子好，就能冲得好喝。</p>
+      <p>冰咖啡也是这两步，只是冰会化成水，一开始要冲得浓得多，见<a href="#note-chill">冰咖啡为什么要冲得浓、磨得细</a>。</p>`},
   {id: "hand", by: "kawano", kind: "注水", at: "2027-01-02", from: `${BOOK}、浅烘手冲视频`, title: "怎么注水：浇遍、贴近、每次一样", art: reachPair,
     brief: "第一次快一点，把粉一起浇湿。壶嘴贴近水面，水流就温和。手法不分好坏，每次一样就行。",
     html: () => `<p class="lead">注水没有标准手法。用自己顺手的就行，要紧的是每次都一样。</p>
