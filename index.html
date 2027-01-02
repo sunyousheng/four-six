@@ -527,6 +527,16 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .h-soak{transform-origin:60px 60px;animation:h-soak 6s linear infinite}.h-soak.slow{transform:scale(.58);animation-name:h-crawl}@keyframes h-soak{0%{transform:scale(.1)}14%,96%{transform:none}100%{transform:scale(.1)}}@keyframes h-crawl{0%{transform:scale(.1)}88%,96%{transform:none}100%{transform:scale(.1)}}
 .h-warm{transform-box:fill-box;transform-origin:bottom;animation:h-warm 5s ease-out infinite}@keyframes h-warm{0%{transform:scaleY(.1)}45%,94%{transform:none}100%{transform:scaleY(.1)}}
 .h-plop{animation:h-plop 2s ease-in infinite}@keyframes h-plop{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}75%{transform:translateY(38px);opacity:1}100%{transform:translateY(52px);opacity:0}}
+/* 川野优马讲研磨度那期的 7 篇：动画名 e- 开头。五次注水借 Kalita 那套时间，只换水位 */
+.e-vsix .o-lake,.e-vsix .o-pour,.e-vsix .o-drip,.e-vsix .o-cup{animation-duration:16s}.e-vsix .o-lake{animation-name:e-lake}.e-vsix .o-pour{animation-name:q-pour}.e-vsix .o-drip{animation-name:q-drip}.e-vsix .o-cup{animation-name:q-cup}.a-steps.fives.e-vsix>div+div{animation-name:q-now}
+@keyframes e-lake{0%{transform:translateY(18px)}4.2%{transform:translateY(9px)}12%,15.8%{transform:translateY(18px)}21%{transform:translateY(4px)}31.6%{transform:translateY(14px)}36.9%{transform:translateY(2px)}42.1%{transform:translateY(9px)}45.8%{transform:translateY(1px)}52.6%{transform:translateY(8px)}55.2%{transform:translateY(3px)}78.9%,100%{transform:translateY(18px)}}
+.e-mark{transform:translateX(124px);animation:e-mark 10s ease-in-out infinite}@keyframes e-mark{0%,17%{transform:none}20%,37%{transform:translateX(62px)}40%,57%{transform:translateX(124px)}60%,77%{transform:translateX(186px)}82%,98%{transform:translateX(124px)}100%{transform:none}}
+.a-steps.e-tune>div+div{clip-path:inset(0 25% 0 50%);animation:e-tune 10s step-end infinite}@keyframes e-tune{0%{clip-path:inset(0 75% 0 0)}20%{clip-path:inset(0 50% 0 25%)}40%{clip-path:inset(0 25% 0 50%)}60%{clip-path:inset(0 0 0 75%)}80%,100%{clip-path:inset(0 25% 0 50%)}}
+.e-grit{animation:e-grit .5s ease-in-out calc(var(--n)*-.17s) infinite alternate}@keyframes e-grit{from{transform:translate(-2px,1px)}to{transform:translate(2px,-2px)}}
+.e-sharp{transform-box:fill-box;transform-origin:center;animation:e-sharp 1.2s ease-in-out infinite alternate}@keyframes e-sharp{from{transform:scale(.85)}to{transform:scale(1.1)}}
+.e-dial{transform-origin:75px 66px;transform:rotate(-216deg);animation:e-dial 9s linear infinite}@keyframes e-dial{0%{transform:rotate(-96deg)}22%,33%{transform:none;animation-timing-function:steps(18,end)}72%,97%{transform:rotate(-216deg)}100%{transform:rotate(-96deg)}}
+.a-steps.three.e-click>div+div{animation:e-click 9s step-end infinite}@keyframes e-click{0%{clip-path:inset(0 66.6% 0 0)}33%{clip-path:inset(0 33.3% 0 33.3%)}72%,100%{clip-path:inset(0 0 0 66.6%)}}
+.e-fly{animation:e-fly 1.6s ease-out calc(var(--n)*-.27s) infinite}@keyframes e-fly{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
 /* 川野优马的圣诞手冲视频那 6 篇 */
 .xm .o-lake,.xm .o-pour,.xm .o-drip,.xm .o-cup{animation-duration:16s}.xm .o-lake{animation-name:y-lake2}.xm .o-pour{stroke-width:2.2;animation-name:y-jet2}.xm .o-drip{animation-name:y-drip2}.xm .o-cup{animation-name:y-cup2}.a-steps.xm>div+div{animation:y-xm 16s step-end infinite}
 @keyframes y-lake2{0%{transform:translateY(36px)}5%{transform:translateY(28px)}11%,15.8%{transform:translateY(36px)}30.5%{transform:translateY(20px)}39.5%{transform:translateY(30px)}51.6%{transform:translateY(18px)}58%{transform:translateY(25px)}70%{transform:translateY(15px)}94.7%,100%{transform:translateY(36px)}}
@@ -2051,9 +2061,182 @@ const stockShow = () => `<div class="show">${yo("0 0 300 124", `<path d="M4 116H
 const festBars = () => `<div class="c-bars" aria-hidden="true"><b>Tim Wendelboe 的浅烘</b><div><i style="flex:42">11 月中旬买，放 6 周</i><u></u></div><b>一般的浅烘</b><div><i class="rest" style="flex:21"></i><i style="flex:21">12 月买，放 2～3 周</i><u></u></div><p><span style="left:0;transform:none">11 月中旬</span><span style="left:50%">12 月上旬</span><span style="left:100%;transform:translateX(-100%)">过节喝</span></p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
+/* ---- 川野优马讲研磨度那期，7 篇用的小图。规矩同上，动画名 e- 开头 ---- */
+const gearSteps = [["0:00", "注 45"], ["0:30", "到 100"], ["1:00", "到 160"], ["1:20", "到 200"], ["1:40", "到 230"]];
+const vsixShow = () => stepShow(foldArt(false, "pour"), "e-vsix", gearSteps).replace('class="show"', 'class="show e-vsix"');
+/* 一杯比一杯磨得细：甜（黄柱）越来越高，杂味（灰柱）到第四杯一下冒出来，箭头就退回第三杯 */
+const tuneShow = () => stepShow(yo("0 0 260 150", `<path d="M6 128H254" stroke="var(--line)" stroke-width="2"/>${[[9, 26, 0], [6.5, 54, 0], [4.5, 78, 0], [3, 84, 62]].map(([r, sweet, bad], i) => {
+  const x = 37 + i * 62, grains = Array.from({length: 60}, (_, k) => [-18 + k % 10 * r * 2, 138 + (k / 10 | 0) * r * 2]).filter(([dx, y]) => dx <= 18 && y <= 150 - r + 3);
+  return `<rect x="${x - 21}" y="${128 - sweet}" width="19" height="${sweet}" rx="4" fill="#f0c64a"/>${bad ? `<rect x="${x + 2}" y="${128 - bad}" width="19" height="${bad}" rx="4" fill="#7d6f65"/>` : ""}<g fill="var(--bean)">${grains.map(([dx, y]) => `<circle cx="${(x + dx).toFixed(1)}" cy="${y}" r="${(r * .85).toFixed(1)}"/>`).join("")}</g>`;
+}).join("")}<path class="e-mark" d="M28 14H46L37 28Z" fill="var(--water)"/>`, " wide"), "e-tune", [["第 1 杯", "粗，淡"], ["第 2 杯", "甜一点"], ["第 3 杯", "最甜，停"], ["第 4 杯", "有杂味"]]);
+const tuneKey = () => `<p class="small">黄柱是甜，灰柱是杂味。第 4 杯喝到杂味了，就退回第 3 杯的粗细。</p>`;
+const LEAF = (x, y, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0 14C-9 4 -6 -8 0 -14C6 -8 9 4 0 14Z" fill="light-dark(#6f9a4c,#8fbb6a)"/><path d="M0 16V-8" stroke="#00000045" stroke-width="1.500"/></g>`;
+const cupOf = (fill, extra) => yo("0 0 120 124", `${mugOf(20, 46, 64, 70, "var(--paper)", 4)}<path d="M25 58H79L76 111H28Z" fill="${fill}"/>${extra}`);
+/* 三杯：太细的杯里全是粗糙的粉感，正好的一点点冒甜，太粗的淡得像水，带青味 */
+const cupTrio = () => figs([
+  [cupOf(SHADE[2], [[36, 70], [50, 66], [65, 72], [42, 84], [58, 82], [70, 88], [36, 98], [50, 100], [64, 102]].map(([x, y], i) => `<circle class="e-grit" style="--n:${i}" cx="${x}" cy="${y}" r="3" fill="#a58a76"/>`).join("")), "太细", "发闷，卡嗓子"],
+  [cupOf("var(--bean)", [[34, 50], [48, 44], [60, 50], [72, 44]].map(([x, y], i) => `<circle class="y-gas" style="--n:${i * 1.8}" cx="${x}" cy="${y}" r="5" fill="#f0c64a" stroke="#7a5a10"/>`).join("")), "正好", "透亮，越喝越甜"],
+  [cupOf("light-dark(#dcc3a3,#c9ab86)", `<g class="y-steam">${LEAF(40, 28, -18)}${LEAF(64, 26, 16)}</g>`), "太粗", "像白开水，发青"]], true);
+/* 太粗的那杯：热的时候只觉得清透，放凉了尖酸和青草味才出来 */
+const coolPair = () => figs([
+  [cupOf("light-dark(#dcc3a3,#c9ab86)", '<path class="y-steam" d="M40 38q-7-8 0-15t0-15M62 38q-7-8 0-15t0-15" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>'), "热的时候", "清透顺口，以为好喝"],
+  [cupOf("light-dark(#dcc3a3,#c9ab86)", `<path class="e-sharp" d="M52 64L57 77L70 72L64 84L76 91L62 93L62 107L52 97L42 107L42 93L28 91L40 84L34 72L47 77Z" fill="#f0c64a" stroke="#7a5a10" stroke-width="1.500"/>${LEAF(36, 28, -18)}${LEAF(68, 28, 18)}`), "放凉了", "尖酸、青草味都出来"]]);
+/* 手摇磨豆机底下的旋钮：先拧到底是 0，再往回拧，一格响一声；图上一格 12 度，正好转 18 格 */
+const clickShow = () => stepShow(yo("0 0 150 134", `${Array.from({length: 30}, (_, i) => { const a = (i * 12 - 90) * Math.PI / 180, on = i === 0 || i >= 12, r = i ? 52 : 48; return `<path d="M${(75 + r * Math.cos(a)).toFixed(1)} ${(66 + r * Math.sin(a)).toFixed(1)}L${(75 + 60 * Math.cos(a)).toFixed(1)} ${(66 + 60 * Math.sin(a)).toFixed(1)}" stroke="var(${i ? on ? "--water" : "--line" : "--warm"})" stroke-width="${i ? 3.5 : 6}" stroke-linecap="round"/>`; }).join("")}
+  <circle cx="75" cy="66" r="42" fill="var(--paper)" stroke="var(--soft)" stroke-width="3"/><g class="e-dial"><path d="M75 60V32" stroke="#22343b" stroke-width="8" stroke-linecap="round"/><circle cx="75" cy="66" r="9" fill="var(--soft)"/></g>`, " tall"), "e-click", [["往细拧", "拧不动，是 0"], ["往回拧", "数响几声"], ["响 18 声", "就是 18 格"]]);
+/* 固定两样，只动一样 */
+const onlyTrio = () => figs([[scaleArt(), "粉、水、时间", "不动"], [heatArt(44, [], []), "水温", "不动"], [knobArt(-1), "磨的粗细", "只动它"]], true);
+const nearBars = () => `<div class="w-bars">${[["太细", "9 档", "2:40", 160], ["正好", "10.8 档", "2:30", 150], ["太粗", "13 档", "2:23", 143]].map(([name, at, t, s]) => `<b>${name}<span>${at}</span></b><div style="width:${(s / 1.7).toFixed(1)}%"><i class="cof" style="flex:${s}">${t} 滴完</i></div>`).join("")}</div>`;
+const drainPair = () => figs([[grindArt(8, "mid", true), "正常", "该注下一次了，还剩一点水"], [grindArt(13), "太粗", "还没到时间，已经流干"]]);
+/* 磨豆机出粉口：干着磨，粉带静电到处飞；喷点水，粉直直往下掉 */
+const spoutArt = wet => yo("0 0 120 124", `<path d="M30 6H90V40H72V52H48V40H30Z" fill="light-dark(#3c4c53,#6d8089)"/><path d="M34 88H86L82 118H38Z" fill="none" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/><path d="M37 ${wet ? 100 : 108}H83L81 116H39Z" fill="var(--bean)"/>
+  ${(wet ? [[0, 44], [-5, 44], [5, 44], [-2, 44], [3, 44], [0, 44]] : [[-46, 8], [44, 2], [-36, 40], [40, 36], [0, 44], [-52, 26]]).map(([x, y], i) => `<circle class="e-fly" style="--n:${i};--x:${x}px;--y:${y}px" cx="${56 + i * 1.6}" cy="56" r="2.600" fill="var(--bean)"/>`).join("")}
+  ${wet ? "" : [[16, 62], [104, 58], [20, 92], [100, 90], [10, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.400" fill="var(--bean)"/>`).join("")}`);
+const mistPair = () => figs([[spoutArt(), "干着磨", "有静电，粉乱飞"], [spoutArt(true), "先喷一点水", "粉乖乖往下掉"]]);
+/* 磨豆机里留着旧粉（灰点）：直接磨会混进这一杯，先磨一两粒就推出去了 */
+const rinseArt = clean => yo("0 0 120 124", `<path d="M26 6H94L74 42H46Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/>${(clean ? [[52, 24], [68, 24]] : [[44, 18], [60, 16], [76, 18], [52, 30], [68, 30]]).map(([x, y], i) => bean(x, y, 8, "var(--bean)", i * 50)).join("")}<path d="M44 42H76V72H44Z" fill="light-dark(#3c4c53,#6d8089)"/>
+  ${[0, 1, 2, 3, 4, 5].map(i => `<circle class="e-fly" style="--n:${i};--x:${(i % 3 - 1) * 5}px;--y:30px" cx="${54 + i * 2.4}" cy="76" r="3" fill="${clean || i % 2 ? "#9aa3a6" : "var(--bean)"}"/>`).join("")}<path d="M36 ${clean ? 112 : 94}H84L81 120H39Z" fill="${clean ? "#9aa3a6" : "var(--bean)"}"/>${clean ? "" : [[46, 102], [58, 108], [70, 101], [64, 115], [49, 114]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#9aa3a6"/>`).join("")}<path d="M34 88H86L82 121H38Z" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/>`);
+const rinsePair = () => figs([[rinseArt(), "直接磨", "旧粉（灰点）混进来"], [rinseArt(true), "先磨一两粒", "旧粉推出来，倒掉"]]);
 const LONG = "川野优马的咖啡入门长视频", XMAS = "川野优马的圣诞手冲视频";
-const BOOK = "川野优马的咖啡教科书视频（浓缩版）";
+const BOOK = "川野优马的咖啡教科书视频（浓缩版）", GRIND = "川野优马讲研磨度的视频";
 const NOTES = [
+  /* 下面 7 篇是从川野优马讲研磨度的那期视频里拆出来的：一篇照着冲，六篇讲道理，从「磨多细最好」往下看。先酸后甜再杂味的道理「味道不对，只改磨的粗细」讲过，这里只补没讲到的 */
+  {id: "five", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: GRIND, title: "V60 五次注水：他在家平时就这么冲", art: vsixShow,
+    brief: "14 克粉、230 克水、90°C，注到 45、100、160、200、230 克，2:30 到 2:50 滴完。",
+    html: () => `<p class="lead">川野平时在家的配方是固定的：14 克粉，230 克水，分五次注，1:40 注到头，2 分半多一点滴完。</p>
+      ${vsixShow()}
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>14 克，粗细看<a href="#note-clicks">磨豆机先放几格</a></li><li><b>水：</b>230 克，大约是粉的 16.5 倍</li><li><b>水温：</b>90°C</li><li><b>滤杯：</b>Hario V60</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>快一点把粉都浇湿，注到 45 克，等 30 秒</td></tr>
+        <tr><th scope="row">0:30</th><td>注到 100 克</td></tr>
+        <tr><th scope="row">1:00</th><td>注到 160 克</td></tr>
+        <tr><th scope="row">1:20</th><td>注到 200 克</td></tr>
+        <tr><th scope="row">1:40</th><td>注到 230 克，再轻轻晃一下滤杯，把粉晃平</td></tr>
+        <tr><th scope="row">2:30</th><td>差不多滴完，粉面是平的，到 2:50 都正常</td></tr></tbody></table>
+      <p class="small">五次分别是 45、55、60、40、30 克。</p>
+      <h2>注水之前</h2>
+      <ol><li>热水把滤纸冲湿，滤杯和壶也烫热，再把水倒掉。纸味和灰冲走了，每次开始时的温度也一样。</li><li>放粉，轻轻拍平。</li></ol>
+      <h2>注水的手法</h2>
+      <ul><li><b>每次都浇遍：</b>水均匀洒在所有的粉上，用自己顺手的手法。</li><li><b>第一次绕 4 圈：</b>他快快地绕 4 圈，正好 45 克左右。练熟了，不用一直盯着秤。</li><li><b>看还剩多少水：</b>该注下一次的时候，滤杯里一般还剩一点水。要是早就流干了，就是磨粗了。</li></ul>
+      <h2>什么时候改一改</h2>
+      <p>冲埃塞俄比亚这种味道细的豆子，他有时少注一次，只注四次，或者稍微动一动水温。平时不改，只调粗细，见<a href="#note-edge">磨多细最好</a>。</p>
+      <h2>跟他另外两套比</h2>
+      <p>都是 14 克粉、230 克水、90°C，注法不一样：</p>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">每次注到</th><th scope="col">滴完</th></tr></thead><tbody>
+        <tr><th scope="row">这一套</th><td>45、100、160、200、230 克</td><td>2:30 到 2:50</td></tr>
+        <tr><th scope="row"><a href="#note-kalita">Kalita</a></th><td>40、100、160、200、230 克</td><td>2:30 到 2:40</td></tr>
+        <tr><th scope="row"><a href="#note-four">教科书</a></th><td>40、120、190、230 克</td><td>2:30 到 3:00</td></tr></tbody></table>
+      <p>新手嫌五次多，就用教科书那套，只注四次。</p>
+      <p class="small">小程序还不能给这个配方计时，冲的时候自己看秒表。</p>`},
+  {id: "edge", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "磨多细最好：细到快有杂味，就停", art: tuneShow,
+    brief: "从粗一点开始，一杯比一杯细。刚喝到粉感、卡嗓子，就退回一点，那儿最好喝。",
+    html: () => `<p class="lead">从粗一点开始，每冲一杯就磨细一点点。刚喝出一点粉感、有点卡嗓子，就停，退回一点。那儿就是最合适的粗细。</p>
+      ${tuneShow()}
+      ${tuneKey()}
+      <p>川野说，店里和手冲课上，大家问得最多的就是粗细，他自己有时也觉得难调。调粗了像是过头，调细了又不对，越调越乱。有了这个办法，就知道往哪边走、走到哪停。</p>
+      <h2>为什么要尽量磨细</h2>
+      <p>为了甜。趁杂味还没出来，把甜味尽量冲出来：</p>
+      <ul><li><b>放凉了也好喝：</b>不会发酸。</li><li><b>余味长：</b>咽下去，还有柔和的甜慢慢留着。</li><li><b>酸变圆：</b>甜把酸裹住，就不尖了。</li><li><b>更香：</b>甜味连着甜香。</li></ul>
+      <h2>为什么不能再细</h2>
+      <p>味道大致先酸、再甜、最后是杂味，这是为了好懂，说得简单了些。甜味出来以后再往下冲，甜只多一点点，杂味却一下子涌出来。道理见<a href="#note-dialin">味道不对，只改磨的粗细</a>。</p>
+      <h2>什么叫杂味</h2>
+      <p>卡在喉咙里的刺、粉感、粗糙的颗粒感，还有一种又沉又暗的味道，把细的好味道都盖住了。</p>
+      <h2>记住这两条</h2>
+      <table><colgroup><col style="width:66%"><col></colgroup><thead><tr><th scope="col">想要</th><th scope="col">下次</th></tr></thead><tbody>
+        <tr><td>更甜，更厚实，更熟，余味更长</td><td><b>磨细一点</b></td></tr>
+        <tr><td>少点杂味，不卡嗓子，不发暗，更透亮</td><td><b>磨粗一点</b></td></tr></tbody></table>
+      <p>会了这个，头一回买的豆子，第一杯喝完想一想，第二杯就能调对，不浪费豆子。用什么磨豆机都一样。</p>
+      <h2>接着看</h2>
+      <ul><li><a href="#note-cups">三杯对着喝：太细、正好、太粗</a>，各是什么味道</li><li><a href="#note-trap">太粗，容易误以为好喝</a></li><li><a href="#note-clicks">磨豆机先放几格</a></li><li><a href="#note-steady">试粗细的时候，别的都别动</a></li></ul>`},
+  {id: "cups", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "三杯对着喝：太细、正好、太粗", art: cupTrio,
+    brief: "太细，发闷、卡嗓子。太粗，像白开水。正好，又透亮又甜，余味长。",
+    html: () => `<p class="lead">同一支豆子，同一个配方，只改粗细，冲三杯。记住这三种味道，以后喝一口，就知道该往哪边调。</p>
+      ${cupTrio()}
+      <p>先闻再喝，凑在壶口闻更明显。稍微晾一晾再尝。</p>
+      <table><colgroup><col style="width:3.2em"><col><col><col></colgroup><thead><tr><td></td><th scope="col">太细</th><th scope="col">正好</th><th scope="col">太粗</th></tr></thead><tbody>
+        <tr><th scope="row">闻着</th><td>发闷，发暗</td><td>熟水果的甜香</td><td>青，像没熟的水果</td></tr>
+        <tr><th scope="row">入口</th><td>卡嗓子，有粉感</td><td>顺滑，水润</td><td>像白开水</td></tr>
+        <tr><th scope="row">甜</th><td>有，但不顺</td><td>慢慢涨开</td><td>没有</td></tr>
+        <tr><th scope="row">酸</th><td>被压没了</td><td>像果汁，舒服</td><td>放凉了发尖</td></tr>
+        <tr><th scope="row">余味</th><td>嘴里发干</td><td>又甜又长</td><td>一下就没</td></tr>
+        <tr><th scope="row">下次</th><td><b>磨粗</b></td><td><b>不动</b></td><td><b>磨细</b></td></tr></tbody></table>
+      <h2>太细：又闷又刺</h2>
+      <p>香味还在，可是像被压扁了。舌头和喉咙又刺又糙，有粉感，发涩，喝完嘴里沙沙的，特别干，想喝水。好咖啡正相反，喝完嘴里清爽，不急着喝水。</p>
+      <p>甜是有的，也不酸。可是甜得不顺，像被卡住了，不会像牛奶巧克力那样化开。底下也没有一点酸来撑着，喝不出层次，豆子的个性也模糊了。川野说，他脑子里冒出来的颜色是深焦褐色。</p>
+      <h2>太粗：又淡又青</h2>
+      <p>原来的柑橘、水蜜桃，闻着成了没熟的水果，还有点蔬菜味，单调，闻了也不想喝。喝着像白开水，不浓也不甜，咽下去味道就没了。热的时候不容易发现，见<a href="#note-trap">太粗，容易误以为好喝</a>。</p>
+      <h2>正好：透亮，还越来越甜</h2>
+      <p>一闻就精神了：水蜜桃的甜香很清楚，后面带着柑橘，是熟透的水果，又很清亮。</p>
+      <p>入口跟太粗那杯一样清透，不卡嗓子，也不想喝水。不一样的是后面：甜味、分量一点一点涨开，一直留到咽下去以后。果酸还在，安安静静挨着甜。柑橘、水蜜桃、红茶都喝得出来，最后还有一点小豆蔻的香料味，华丽，不呛。</p>
+      <h2>在家练一遍</h2>
+      <p>有放久了、不打算喝的豆子，别扔。特意冲一杯极细的，再冲一杯极粗的，把这两种味道记在嘴里。以后喝到像的，马上知道往哪边调。</p>
+      <h2>他用的豆子</h2>
+      <p>埃塞俄比亚西南部的 Biftu Gudina，少见的原生种，有很浓的水蜜桃和小豆蔻香。味道细，粗细差一点就喝得出来，所以特意选了它。</p>
+      <p class="small">磨豆机是 Varia VS3，三杯分别放 9、10.8、13。配方见<a href="#note-five">V60 五次注水</a>。</p>`},
+  {id: "trap", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "太粗，容易误以为好喝：放凉再尝", art: coolPair,
+    brief: "太细一喝就知道不对。太粗的清透、顺口，常被当成好喝，放凉了才露馅。",
+    html: () => `<p class="lead">磨太细，谁喝都知道不好喝。磨太粗，没有杂味，清透顺口，很多人就当成好喝了。放凉一点再尝，就分得出来。</p>
+      ${coolPair()}
+      <h2>放凉了，看这几样</h2>
+      <ul><li><b>舌头两边发尖：</b>底子薄得像水，酸孤零零地冒出来，没有甜托着。</li><li><b>咽下去，鼻子里有青草、稻草味：</b>行话叫 Grassy。</li><li><b>发青、发涩：</b>像葡萄柚皮里面那层白的，甚至有纸味。</li><li><b>余味很短：</b>不浓，不甜，一咽就没了。</li></ul>
+      <p>有这几样，下次<b>磨细一点</b>。</p>
+      <h2>清透，不等于好喝</h2>
+      <p>磨得正好的那杯，也一样清透。差别在甜：</p>
+      <table><colgroup><col style="width:3.2em"><col><col></colgroup><thead><tr><td></td><th scope="col">太粗</th><th scope="col">正好</th></tr></thead><tbody>
+        <tr><th scope="row">清透</th><td>有</td><td>有</td></tr>
+        <tr><th scope="row">甜</th><td>没有</td><td>慢慢涨开</td></tr>
+        <tr><th scope="row">酸</th><td>孤零零，尖</td><td>挨着甜，舒服</td></tr>
+        <tr><th scope="row">余味</th><td>短</td><td>长</td></tr></tbody></table>
+      <h2>太细、太粗，哪杯更难喝</h2>
+      <p>热的时候，太粗那杯还能顺口喝下去。放凉以后，太粗的变得非常难喝，反倒是太细那杯还能喝一点。</p>
+      <p>自己喝着好，怎么冲都行。川野提醒这一句，是怕你错过更好喝的那一杯。</p>
+      <p>冲的时候也看得出来：水下得特别快，见<a href="#note-steady">试粗细的时候，别的都别动</a>。</p>`},
+  {id: "clicks", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "磨豆机先放几格：川野的五台", art: clickShow,
+    brief: "泰摩 C2 放 17～18 格，Comandante 放 24 格。这是起点，喝了再调。",
+    html: () => `<p class="lead">这是川野平时冲手冲放的格数，拿来当起点。豆子、口味不一样，最后还要喝着调。</p>
+      <table><colgroup><col style="width:44%"><col></colgroup><thead><tr><th scope="col">磨豆机</th><th scope="col">先放</th></tr></thead><tbody>
+        <tr><td>泰摩 C2，手摇</td><td><b>17～18 格</b></td></tr>
+        <tr><td>Comandante，手摇</td><td><b>24 格</b></td></tr>
+        <tr><td>Varia VS3，电动</td><td><b>10.5</b></td></tr>
+        <tr><td>Fellow Ode Gen 2，电动</td><td><b>6</b></td></tr>
+        <tr><td>Wilfa，电动</td><td><b>Filter 那条线，再细一格</b></td></tr></tbody></table>
+      <ul><li><b>泰摩 C2：</b>入门的价位里，他最推荐泰摩的手摇磨豆机。浅烘想更甜，放 17。水下得慢的豆子，或者中烘，放 18。</li><li><b>Comandante：</b>听说每台会差一点，他这台是 24。</li><li><b>Varia VS3：</b>他在家用得最多。不便宜，但是很好，换了它，冲得更开心，也更好喝。</li></ul>
+      <h2>手摇的，格数怎么数</h2>
+      ${clickShow()}
+      <ol><li>取下装粉的小罐，看磨豆机底下，有个能拧的旋钮，一拧就咔哒响。</li><li>往细的方向拧，拧到完全拧不动，这是 0。</li><li>从这儿往回拧松，响几声，就是几格。英文叫 Click。</li></ol>
+      <h2>别死记数字</h2>
+      <p>没有哪个数一定最好喝。会听自己的嘴，用什么磨豆机都能调好，见<a href="#note-edge">磨多细最好</a>。</p>
+      <h2>他自己怎么微调</h2>
+      <p>埃塞俄比亚这些非洲豆子味道细，他会再粗一点点。VS3 不分格，能一点点拧，就从 10.5 加 0.2～0.3，这次放的是 10.8。</p>
+      <p>换了滤杯，也要改。还是这台 VS3，用<a href="#note-kalita">Kalita 波浪滤杯</a>放 9.7，<a href="#note-kawano">折纸滤杯配波浪滤纸</a>放 11.2。</p>
+      <p class="small">10.5 是配 V60 的。教科书视频里他推荐的是泰摩 C5，那台放几格，他没说。粕谷哲的配方磨得粗细不一样，四六法用 C40（就是 Comandante）约 30 格，见<a href="#note-grind">每个配方磨多粗</a>。用谁的配方，就照谁的格数。</p>`},
+  {id: "steady", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "试粗细的时候，别的都别动", art: onlyTrio,
+    brief: "粉、水、水温、注水都一样，才喝得出粗细的差别。滴完的时间只当线索。",
+    html: () => `<p class="lead">在家调粗细，最要紧的一条：只动粗细。水温或者注水的快慢也跟着变了，就分不清味道是被谁改的。</p>
+      ${onlyTrio()}
+      <h2>要固定的</h2>
+      <ul><li><b>粉和水：</b>每次一样多，用秤称。</li><li><b>水温：</b>他一直用 90°C。</li><li><b>几分几秒注到多少：</b>看着秤或者手机的秒表。</li><li><b>注水的手法：</b>水流多大、往哪儿浇，也会改味道。先用自己顺手的，均匀浇遍。</li><li><b>开始时的温度：</b>每次都先冲湿滤纸，把滤杯和壶烫热。</li></ul>
+      <p>粗细调准了，再去试别的注水手法。整套步骤见<a href="#note-five">V60 五次注水</a>。</p>
+      <h2>光看时间，看不出好不好喝</h2>
+      ${nearBars()}
+      <p>三杯味道差很远，滴完的时间只差十几秒。太细那杯 2:40 滴完，正好在他说的 2:30 到 2:50 里，可是难喝。</p>
+      <p>一般是越细越慢，但有时候磨细了，时间也差不多。所以最后还是要喝。</p>
+      <h2>水流得特别快，就是太粗</h2>
+      ${drainPair()}
+      <p>正常的时候，该注下一次了，滤杯里还剩一点水。太粗那杯，到 1:00 已经流干，2:23 就滴完了，甜味还没来得及出来。看粉也看得出来，颗粒明显大。</p>
+      <p>三杯各是什么味道，见<a href="#note-cups">三杯对着喝</a>。</p>`},
+  {id: "prep", by: "kawano", kind: "研磨", at: "2027-01-02", from: GRIND, title: "磨豆前：喷点水，先磨一两粒", art: mistPair,
+    brief: "喷一点水，粉不乱飞。换豆子、大改粗细，先磨一两粒倒掉，把旧粉推出来。",
+    html: () => `<p class="lead">两件小事：豆子上喷一点水，粉不乱飞。换豆子的时候，先磨一两粒倒掉。</p>
+      <h2>喷一点水</h2>
+      ${mistPair()}
+      <p>天干的时候用电动磨豆机，粉带静电，会到处飞。拿喷雾瓶轻轻喷一点，豆子微微湿就行，再磨。英文缩写叫 RDT。</p>
+      <p>不喷也完全没问题。</p>
+      <h2>先磨一两粒</h2>
+      ${rinsePair()}
+      <p>磨豆机里总会留一点上回的粉。换了豆子，或者粗细改了很多，先拿 1～2 粒新豆子磨掉、倒掉，把旧粉推出来，再磨正式的。这叫洗磨，英文是 Rinse。</p>
+      <p>试粗细的时候更要做，不然这一杯里混着上一杯的粗细，就不准了，见<a href="#note-steady">试粗细的时候，别的都别动</a>。</p>`},
   /* 下面 10 篇是从川野优马的咖啡教科书视频（浓缩版）里拆出来的：菜单两篇，科普从「从零开始」往下看。跟旧笔记重的（养豆、存豆子、产区）并进了那几篇，没有另写 */
   {id: "four", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: BOOK, title: "手冲教科书配方：分四次注，2 分钟注完", art: rinseTrio,
     brief: "14 克粉、230 克水、90°C，注到 40、120、190、230 克，2 分半到 3 分钟滴完。",
@@ -2076,7 +2259,7 @@ const NOTES = [
       <ul><li><b>2 分半到 3 分钟：</b>通常很好喝。</li><li><b>拖得太久：</b>味道可能出过头了。</li><li><b>滴得太快：</b>味道可能没出来。</li></ul>
       <p>时间只是线索，还是要喝一口再定。怎么调，见<a href="#note-dialin">味道不对，只改磨的粗细</a>。</p>
       <h2>第一杯先别求完美</h2>
-      <p>磨多粗最合适，要看你的口味、豆子、磨豆机，连水都有关系。先照这个冲一杯，再慢慢调。</p>
+      <p>磨多粗最合适，要看你的口味、豆子、磨豆机，连水都有关系。先照这个冲一杯，再慢慢调。不知道从几格开始，见<a href="#note-clicks">磨豆机先放几格</a>。</p>
       <p>注水的手法，见<a href="#note-hand">怎么注水</a>。人多的时候，见<a href="#note-more">两到四人份</a>。</p>
       <h2>跟他另一支视频里的配方比</h2>
       <p><a href="#note-basic">手冲基础配方</a>也是他的。粉、水、水温、滴完的时间都一样，只是每次注多少不一样：</p>
@@ -2126,7 +2309,7 @@ const NOTES = [
       <p>注了多少克、过了几分几秒，都看得见，好喝的那一杯才能再冲出来。搜「手冲秤」就能找到。</p>
       <ul><li><b>他推荐的：</b>泰摩（Timemore）的手冲秤</li><li><b>他自己用的：</b>Varia AKU</li></ul>
       <h2>磨豆机：养成习惯再买</h2>
-      <p>店里的磨豆机好，一开始买磨好的粉，完全没问题。等习惯了在家冲，想更好喝，再买一台，手摇的也行。有了它，才能自己调粗细，调成自己爱喝的味道。</p>
+      <p>店里的磨豆机好，一开始买磨好的粉，完全没问题。等习惯了在家冲，想更好喝，再买一台，手摇的也行。有了它，才能自己调粗细，调成自己爱喝的味道。头一回放几格，见<a href="#note-clicks">磨豆机先放几格</a>。</p>
       <table><colgroup><col style="width:4.7em"><col><col></colgroup><tbody>
         <tr><th scope="row">手摇</th><td>泰摩 C5</td><td>这个价钱里磨得很匀，入门先看它</td></tr>
         <tr><th scope="row">电动</th><td>Lagom Casa</td><td>刀盘大，性能好，他自己用</td></tr>
@@ -2171,6 +2354,8 @@ const NOTES = [
         <tr><th scope="row">注水</th><td><a href="#note-hand">自己顺手的手法，每次一样</a></td></tr>
         <tr><th scope="row">时间</th><td>2 分钟注完，2 分半到 3 分钟滴完，只当参考</td></tr></tbody></table>
       <p>能改的太多了。同时改水温和粗细，专业咖啡师也很难拿准，在家更难。粗细对味道的影响最直接，所以只动它。</p>
+      <h2>想再细一点看</h2>
+      <p>他另有一期专门讲粗细：<a href="#note-edge">磨多细最好</a>，<a href="#note-cups">三杯对着喝</a>，<a href="#note-clicks">磨豆机先放几格</a>。</p>
       <p class="small">粕谷哲也说一次只改一样，他还动了粉量，见<a href="#note-dial">新豆子怎么调</a>。</p>`},
   {id: "strong", by: "kawano", kind: "调味", at: "2027-01-02", from: BOOK, title: "浓淡：先定粉和水，再调粗细", art: inkTrio,
     brief: "水是粉的 16 到 17 倍，大多数人喝着舒服。想浓就多放粉，想淡就多加水。",
