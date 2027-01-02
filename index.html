@@ -593,6 +593,18 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .b-slip{animation:b-slip 2.4s linear calc(var(--n)*-.6s) infinite}@keyframes b-slip{0%{transform:none;opacity:0}12%,90%{opacity:1}100%{transform:translate(-25px,64px);opacity:0}}
 .b-wind{transform-origin:85px 80px;transform:rotate(255deg);animation:b-wind 10s ease-in-out infinite}@keyframes b-wind{0%,4%{transform:none}22%,34%{transform:rotate(150deg)}44%,68%{transform:rotate(255deg)}78%,96%{transform:rotate(315deg)}100%{transform:rotate(360deg)}}
 .a-steps.three.b-wound>div+div{clip-path:inset(0 33.3% 0 33.3%);animation:b-wound 10s step-end infinite}@keyframes b-wound{0%{clip-path:inset(0 66.6% 0 0)}40%{clip-path:inset(0 33.3% 0 33.3%)}73%,100%{clip-path:inset(0 0 0 66.6%)}}
+/* 川野优马的咖啡问答视频（前 5 题）那 4 篇：动画名 s- 开头 */
+.s-float{animation:s-float 2.8s ease-in-out infinite alternate}@keyframes s-float{from{transform:translateY(-1.5px)}to{transform:translateY(3px)}}
+.s-run{animation:s-run 1.8s linear calc(var(--n)*-.3s) infinite}@keyframes s-run{0%{transform:none;opacity:0}15%,80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.s-roam{animation:s-roam 3.2s linear calc(var(--n)*-.45s) infinite}@keyframes s-roam{0%,100%{transform:none}25%{transform:translate(calc(var(--d)*6px),-6px)}50%{transform:translate(calc(var(--d)*11px),0)}75%{transform:translate(calc(var(--d)*5px),7px)}}
+.yo .drop.s-quick{animation-duration:1s}
+.s-puff{transform-origin:60px 47px;animation:s-puff 5s ease-in-out infinite}@keyframes s-puff{0%,8%{transform:scaleY(.06)}45%,86%{transform:none}100%{transform:scaleY(.06)}}
+.s-fine{stroke-dasharray:3 5;animation:s-fine 1s linear infinite}@keyframes s-fine{to{stroke-dashoffset:-8}}
+.s-big{animation:s-big 5s step-end infinite}@keyframes s-big{0%{opacity:0}50%,100%{opacity:1}}.s-slim{opacity:0;animation:s-slim 5s step-end infinite}@keyframes s-slim{0%{opacity:1}50%,100%{opacity:0}}
+.s-tip{transform:rotate(-7deg);transform-origin:47px 36px;animation:s-tip 5s ease-in-out infinite}@keyframes s-tip{0%,44%{transform:none}52%,94%{transform:rotate(-7deg)}100%{transform:none}}
+.s-ring{transform-origin:60px 60px;animation:s-ring 4s linear infinite}.s-ring.near{transform:scale(.52)}@keyframes s-ring{0%{transform:scale(.06)}70%,94%{transform:none}100%{transform:scale(.06)}}
+.s-tint{animation:s-tint 8s linear infinite}@keyframes s-tint{0%,6%{opacity:0}75%,96%{opacity:1}100%{opacity:0}}
+.s-sink{animation:s-sink 1.2s linear calc(var(--n)*-.3s) infinite}@keyframes s-sink{0%{transform:none;opacity:0}20%,80%{opacity:1}100%{transform:translateY(60px);opacity:0}}
 /* 川野优马的圣诞手冲视频那 6 篇 */
 .xm .o-lake,.xm .o-pour,.xm .o-drip,.xm .o-cup{animation-duration:16s}.xm .o-lake{animation-name:y-lake2}.xm .o-pour{stroke-width:2.2;animation-name:y-jet2}.xm .o-drip{animation-name:y-drip2}.xm .o-cup{animation-name:y-cup2}.a-steps.xm>div+div{animation:y-xm 16s step-end infinite}
 @keyframes y-lake2{0%{transform:translateY(36px)}5%{transform:translateY(28px)}11%,15.8%{transform:translateY(36px)}30.5%{transform:translateY(20px)}39.5%{transform:translateY(30px)}51.6%{transform:translateY(18px)}58%{transform:translateY(25px)}70%{transform:translateY(15px)}94.7%,100%{transform:translateY(36px)}}
@@ -2345,10 +2357,150 @@ const doneShow = () => {
     ${[0, 1, 2, 2.5, 3].map(m => `<path d="M${at(m, 41)}L${at(m, 59)}" stroke="#22343b" stroke-width="2.500"/>`).join("")}<g fill="currentColor" font-size="14" font-weight="700"><text x="85" y="159" text-anchor="middle">2 分</text><text x="34" y="142" text-anchor="end">2 分半</text><text x="18" y="85" text-anchor="end">3 分</text></g>
     <g class="b-wind"><path d="M85 90V36" stroke="#22343b" stroke-width="5" stroke-linecap="round"/></g><circle cx="85" cy="80" r="7" fill="#22343b"/>`), "three b-wound", [["2 分以前", "酸，发青"], ["2 分半到 3 分", "正好"], ["3 分以后", "涩，有杂味"]]);
 };
+/* ---- 川野优马的咖啡问答视频（前 5 题），4 篇用的小图。规矩同上，动画名 s- 开头 ---- */
+const CONE = '<path d="M6 14L45 108M114 14L75 108" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>', SHEETV = '<path d="M17 16H103L70 100H50Z" fill="var(--paper)" stroke="#00000030" stroke-width="1.200"/>';
+/* 五个问题，一圈 10 秒：袋子、注水、鼓包、秤和滤杯、一杯带花香的 */
+const askedShow = () => stepShow(yo("0 0 160 120", [
+  `<g transform="translate(20 -10)">${bagArt(fiveBeans)}</g>`,
+  `<path d="M148 24Q122 20 106 8Q92 -3 80 6V12" fill="none" stroke="var(--soft)" stroke-width="7" stroke-linecap="round"/><path d="M28 34H132L98 110H62Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M40 52H120L97 106H63Z" fill="var(--bean)"/>${STREAM(80, 18, 50, 4)}`,
+  `<path d="M28 34H132L98 110H62Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M40 54H120L97 106H63Z" fill="var(--bean)"/><path d="M40 55Q80 6 120 55Z" fill="var(--bean)"/>${[[62, 38, 5], [80, 28, 6], [98, 40, 4.5]].map(([x, y, r], i) => `<circle class="y-gas" style="--n:${i * 2}" cx="${x}" cy="${y}" r="${r}" fill="var(--crema)"/>`).join("")}`,
+  `<path d="M44 2H116L90 50H70Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M58 54H102L108 78H52Z" fill="none" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/><path d="M54.500 68H105.500L107 76H53Z" fill="var(--bean)"/><path d="M26 82H134Q140 82 140 88V108Q140 114 134 114H26Q20 114 20 108V88Q20 82 26 82Z" fill="light-dark(#22343b,#0b1316)" stroke="var(--soft)" stroke-width="1.500"/><text x="80" y="105" text-anchor="middle" fill="#eaf6fa" font-size="18" font-weight="700">230 克</text>`,
+  `${mugOf(36, 48, 72, 62, "var(--paper)", 4)}<path d="M42 60H103L100 106H44Z" fill="light-dark(#a8713f,#c08a55)"/>${BLOOM(58, 24, 17)}${ORANGE(92, 26, 15)}`,
+].map((x, i) => `<g class="y-stop" style="--n:${i}">${x}</g>`).join("")), "y-five", [["怎么放", "封好就行"], ["轻轻注", "浇匀要紧"], ["鼓包", "只是气多"], ["器具", "先买秤"], ["产区", "先试埃塞"]]);
+/* 粉浮成圆顶：上面的还是干的，水全从下面那层穿过去；浇遍混匀：每一粒都在水里 */
+function domeArt(mixed) {
+  const id = "dm" + ++cones, bed = "M27 42H93L70 100H50Z";
+  return yo("0 -14 120 180", `${SHEETV}<clipPath id="${id}"><path d="${bed}"/></clipPath>
+    ${mixed ? `<g clip-path="url(#${id})"><path d="M0 40H120V102H0Z" fill="var(--crema)"/><g fill="var(--bean)">${Array.from({length: 8}, (_, r) => { const y = 47 + r * 7, w = 31 - (y - 42) * .4, n = Math.max(2, Math.round(w / 4)); return Array.from({length: n}, (_, i) => `<circle class="s-roam" style="--n:${(r * 3 + i * 2) % 7};--d:${(r + i) % 2 ? 1 : -1}" cx="${(60 - w + (i + .5) * 2 * w / n).toFixed(1)}" cy="${y + (i % 2) * 2}" r="3.200"/>`).join(""); }).join("")}</g></g>`
+      : `<g clip-path="url(#${id})"><path d="M0 40H120V102H0Z" fill="${WATER}" opacity=".6"/><path d="M0 66H120V102H0Z" fill="var(--dark-wet)"/>${[[50, 56, 0], [70, 56, 2], [55, 60, 4], [65, 58, 5], [60, 54, 1]].map(([x, y, n]) => `<circle class="s-run" style="--n:${n}" cx="${x}" cy="${y}" r="3.400" fill="${WATER}" stroke="#fff"/>`).join("")}</g><path class="s-float" d="M29 46Q36 16 60 16Q84 16 91 46Q60 56 29 46Z" fill="var(--dry)" stroke="#00000030"/>`}${CONE}
+    ${mixed ? `<g class="b-sweep">${STREAM(60, -10, 40)}</g>` : STREAM(60, -10, 15, 3)}${[0, 1, 2].map(i => fall(60, 106, "drop", `animation-delay:${-i * .8}s`)).join("")}
+    <path d="M33 142H87L84 162H36Z" fill="var(--bean)"/><path d="M30 126H90L84 163H36Z" fill="none" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/>`);
+}
+const domePair = () => figs([[domeArt(), "粉浮成圆顶", "上面没碰到水，下面出过头"], [domeArt(true), "浇遍，混匀", "每一粒都泡到了"]]);
+/* 轻、猛、猛过头：粉翻不翻，水积多高，滴得多快，杯里多深 */
+function forceArt(n) {
+  const id = "fc" + ++cones, top = [44, 34, 22][n], bed = [60, 54, 50][n], grit = [];
+  for (let y = bed + 4, row = 0; y < 100; y += 6, row++) for (let x = 30 + row % 2 * 3; x < 93; x += 6) grit.push(`<circle cx="${x}" cy="${y}" r="2.600"/>`);
+  const toss = [[], [[40, 50], [50, 46], [70, 46], [80, 50]], [[38, 42], [48, 36], [58, 44], [66, 36], [74, 42], [84, 38]]][n];
+  return yo("0 -14 120 180", `${SHEETV}<clipPath id="${id}"><path d="M17 16H103L70 100H50Z"/></clipPath><g clip-path="url(#${id})"><path d="M0 ${top}H120V102H0Z" fill="${WATER}" opacity=".6"/><path d="M0 ${bed}H120V102H0Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g>${n === 2 ? '<path d="M30 48L50 100H70L90 48" fill="none" stroke="var(--dark-wet)" stroke-width="9"/><path d="M44 90H76V102H44Z" fill="var(--dark-wet)"/>' : ""}</g>${CONE}
+    ${STREAM(60, -10, top + 4, [3, 7, 12][n])}<g fill="var(--bean)">${toss.map(([x, y], i) => `<circle class="swirl" style="--n:${i};--d:${i % 2 ? -1 : 1}" cx="${x}" cy="${y}" r="3.200"/>`).join("")}</g>
+    ${(n === 2 ? [0] : [0, 1, 2]).map(i => fall(60, 106, `drop${[" s-quick", "", " y-slow"][n]}`, `animation-delay:${-i * [.33, .8, 1][n]}s`)).join("")}<path d="M33 142H87L84 162H36Z" fill="${SHADE[n]}"/><path d="M30 126H90L84 163H36Z" fill="none" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/>`);
+}
+const forceTrio = () => figs([[forceArt(0), "轻轻地注", "水下得快，味道柔和"], [forceArt(1), "冲得猛", "粉翻起来，更甜更浓"], [forceArt(2), "猛过头", "细粉堵住，出涩味"]], true);
+/* 闷蒸鼓包：烘得深的、刚烘好的鼓得高，浅烘放够了的不怎么鼓，照样好喝 */
+function puffArt(kind) {
+  const fill = {dark: "var(--dark-wet)", fresh: "var(--bean)", light: "var(--light-wet)"}[kind], flat = kind === "light", gas = flat ? [[60, 42, 2.6]] : [[42, 32, 4], [52, 24, 5], [62, 20, 6], [74, 26, 4.5], [82, 34, 3.5]];
+  return yo("0 -24 120 180", `<path d="M7 20H113L73 108H47Z" fill="var(--paper)"/><path d="M19 46H101L72 106H48Z" fill="${fill}"/><path class="s-puff" d="M19 47Q60 ${flat ? 38 : -14} 101 47Z" fill="${fill}"/>
+    ${gas.map(([x, y, r], i) => `<circle class="y-gas" style="--n:${i * 1.6}" cx="${x}" cy="${y}" r="${r}" fill="var(--crema)" stroke="#00000030"/>`).join("")}<path d="M4 18L45 110M116 18L75 110" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>
+    ${flat ? `<g class="y-pop" style="--n:0">${STAR(60, 136, 15)}</g>` : `<text x="60" y="143" text-anchor="middle" font-size="19" font-weight="700" fill="var(--soft)">气多</text>`}`);
+}
+const puffTrio = () => figs([[puffArt("dark"), "烘得深", "气本来就多"], [puffArt("fresh"), "刚烘好", "气还没散"], [puffArt("light"), "浅烘的好豆子", "不怎么鼓，照样好喝"]], true);
+/* 壶嘴太细，只有一小股水，浇到一点点；根部宽的，想细就细，想大就大 */
+function pourerArt(wide) {
+  const id = "pr" + ++cones, skin = 'fill="var(--paper)" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"';
+  const pot = `<path d="M${wide ? "92 74Q76 72 69 46Q64 29 45 30V40Q53 41 56 52Q64 104 92 110Z" : "92 88Q72 84 64 48Q60 32 46 32V38Q55 39 58 50Q66 92 92 96Z"}" ${skin}/><path d="M90 26H134L138 116H86Z" ${skin}/><path d="M96 26Q112 10 128 26" ${skin}/><circle cx="112" cy="14" r="4.500" fill="var(--soft)"/><path d="M135 40Q158 40 156 68T138 98" fill="none" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>`;
+  return yo("-4 0 170 214", `
+    <clipPath id="${id}"><path d="M8 156H92L62 206H38Z"/></clipPath><path d="M0 146H100L64 208H36Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/>
+    <g clip-path="url(#${id})"><path d="M0 156H100V210H0Z" fill="var(--dry)"/>${wide ? '<path class="s-big" d="M0 156H100V210H0Z" fill="var(--bean)"/><path class="s-slim" d="M43 156H57L60 210H40Z" fill="var(--bean)"/>' : '<path d="M43 156H57L60 210H40Z" fill="var(--bean)"/>'}</g>
+    ${wide ? `<g class="s-slim">${STREAM(47, 40, 156, 3)}</g><g class="s-big">${STREAM(47, 40, 156, 12)}</g>` : STREAM(48, 38, 156, 3)}<g class="${wide ? "s-tip" : ""}">${pot}</g>`);
+}
+const spoutPair = () => figs([[pourerArt(), "太细", "只有一小股，浇不遍"], [pourerArt(true), "根部宽", "想细就细，想大就大"]]);
+/* 磨好的粉：刚磨好的鼓着气，水慢慢渗；放了 10 分钟，气没了，水直接穿过去 */
+const staleArt = old => yo("0 -14 120 158", `<path d="M7 16H113L73 108H47Z" fill="var(--paper)"/><path d="M21 46H99L72 104H48Z" fill="var(--${old ? "mud" : "bean"})"/>${old ? "" : '<path d="M21 47Q60 22 99 47Z" fill="var(--bean)"/>'}
+  ${old ? [52, 68, 60, 55, 65].map((x, i) => `<circle class="s-sink" style="--n:${i * .8}" cx="${x}" cy="44" r="3.400" fill="${WATER}" stroke="#fff"/>`).join("") : [[46, 32, 4], [60, 26, 5], [74, 33, 4], [54, 38, 3], [68, 38, 3]].map(([x, y, r], i) => `<circle class="y-gas" style="--n:${i * 1.5}" cx="${x}" cy="${y}" r="${r}" fill="var(--crema)" stroke="#00000030"/>`).join("")}
+  <path d="M4 14L45 110M116 14L75 110" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/>${(old ? [0, 1, 2] : [0]).map(i => fall(60, 112, `drop${old ? " s-quick" : " y-slow"}`, `animation-delay:${-i * .33}s`)).join("")}`);
+const stalePair = () => figs([[staleArt(), "刚磨好", "有气，水慢慢往下渗"], [staleArt(true), "放了 10 分钟", "气没了，水一下穿过去"]]);
+/* 从上往下看：圆的，从中心到边上都一样远；梯形的，有的近有的远 */
+function roundArt(round) {
+  const id = "rn" + ++cones, bed = round ? '<circle cx="60" cy="60" r="46"/>' : '<rect x="11" y="30" width="98" height="60" rx="27"/>', ways = round ? Array.from({length: 8}, (_, i) => [Math.cos(i * Math.PI / 4) * 46, Math.sin(i * Math.PI / 4) * 46]) : [[0, -30], [0, 30], [49, 0], [-49, 0], [41, -23], [-41, -23], [41, 23], [-41, 23]];
+  return yo("0 0 120 120", `<clipPath id="${id}">${bed}</clipPath>${round ? '<circle cx="60" cy="60" r="55" fill="var(--paper)" stroke="var(--soft)" stroke-width="3"/>' : '<rect x="3" y="22" width="114" height="76" rx="34" fill="var(--paper)" stroke="var(--soft)" stroke-width="3"/>'}
+    <g clip-path="url(#${id})"><path d="M0 0H120V120H0Z" fill="var(--dry)"/><circle class="s-ring${round ? "" : " near"}" cx="60" cy="60" r="${round ? 46 : 52}" fill="var(--bean)" stroke="${WATER}" stroke-width="4"/></g>
+    ${round ? "" : '<g fill="var(--paper)" stroke="#00000050"><circle cx="40" cy="60" r="4.500"/><circle cx="60" cy="60" r="4.500"/><circle cx="80" cy="60" r="4.500"/></g>'}<path d="${ways.map(([x, y]) => `M60 60l${x.toFixed(1)} ${y.toFixed(1)}`).join("")}" stroke="#ffffffb0" stroke-width="1.800" stroke-dasharray="3 4"/>`);
+}
+const roundPair = () => figs([[roundArt(true), "圆的", "到哪边都一样远，好浇匀"], [roundArt(), "梯形的，3 个孔", "有的近，有的远"]]);
+/* 两张滤纸各泡 3 分钟：棕色的把水染出味道 */
+function steepArt(brown) {
+  const id = "sp" + ++cones, cup = "M18 30H102L94 112Q93 118 87 118H33Q27 118 26 112Z";
+  return yo("0 -14 120 138", `<clipPath id="${id}"><path d="${cup}"/></clipPath><g clip-path="url(#${id})"><path d="M0 46H120V120H0Z" fill="${WATER}" opacity=".35"/><path class="s-tint" d="M0 46H120V120H0Z" fill="${brown ? "light-dark(#c9975c,#b8854d)" : "light-dark(#f3ecd9,#cfc6ae)"}" opacity="${brown ? 1 : .9}"/></g>
+    <path d="M32 20H88L68 98H52Z" fill="${brown ? "light-dark(#a9773f,#94683a)" : "light-dark(#fffdf9,#f1ece2)"}" stroke="var(--soft)" stroke-width="2.500" stroke-linejoin="round"/><path d="${cup}" fill="none" stroke="var(--soft)" stroke-width="3.500" stroke-linejoin="round"/>${brown ? '<path class="y-steam" d="M44 12q-6-7 0-13M76 12q-6-7 0-13" fill="none" stroke="light-dark(#a9773f,#c9975c)" stroke-width="3.500" stroke-linecap="round"/>' : ""}`);
+}
+const steepPair = () => figs([[steepArt(), "白色滤纸", "泡 3 分钟，味道很轻"], [steepArt(true), "棕色滤纸", "泡 3 分钟，纸味很重"]]);
+/* 一样 15 克粉：水多的那杯淡，可是甜味（黄点）出来得更多 */
+const yieldArt = (top, fill, n, dots) => glassArt(top, fill, n).replace(/<path class="y-fill"([^>]*?) (d="[^>]*)\/>/, (_, how, shape) => `<g class="y-fill"${how}><path ${shape}/><g fill="#f0c64a" stroke="#7a5a10">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500"/>`).join("")}</g></g>`);
+const yieldPair = () => figs([[yieldArt(54, "var(--dark-wet)", 0, [[48, 92], [72, 82]]), "注 200 克水", "粉的 13 倍，浓"], [yieldArt(38, "light-dark(#a8713f,#b9783f)", 1, [[42, 96], [60, 102], [78, 94], [48, 74], [70, 72], [60, 56]]), "注 250 克水", "粉的 17 倍，淡，可是甜味更足"]]);
+const FAQ = "川野优马的咖啡问答视频（前 5 题）";
 const NEWBIE = "川野优马给新手讲手冲的视频", PICK = "川野优马讲怎么选豆子的视频（前篇、后篇）", COLD = "川野优马的急冷冰手冲视频（2026 年版）";
 const LONG = "川野优马的咖啡入门长视频", XMAS = "川野优马的圣诞手冲视频";
 const BOOK = "川野优马的咖啡教科书视频（浓缩版）", GRIND = "川野优马讲研磨度的视频", LIGHT = "川野优马的浅烘手冲视频";
 const NOTES = [
+  /* 下面 4 篇是从川野优马的咖啡问答视频（前 5 题）里拆出来的，「店里最常被问的五个问题」是总入口。跟旧笔记讲同一件事的，并进了「豆子怎么放」「养豆」「滤杯怎么选」「滤纸怎么折」「手冲器具」「先买秤」「浓淡」「想喝什么样的」「产区和品种」，没有另写。后 5 题在他的下一期，来了接着加 */
+  {id: "asked", by: "kawano", kind: "常识", at: "2027-01-02", from: FAQ, title: "店里最常被问的五个问题", art: askedShow,
+    brief: "豆子怎么放，水要不要轻轻注，鼓包好不好，买什么器具，喝哪里的。先看短的答案。",
+    html: () => `<p class="lead">川野开店、发视频，总被问到这五件事。先看短的答案，想细看，再点进去。</p>
+      ${askedShow()}
+      <h2>1. 豆子和粉，怎么放？</h2>
+      <p><b>拉紧袋口，放在晒不到太阳的架子上。</b>浅烘到中烘的豆子，从烘好那天算，一般至少能放 1 个月。磨好的粉变得快，一周内喝完。</p>
+      <p>细看：<a href="#note-store">豆子怎么放</a>、<a href="#note-rest">养豆</a></p>
+      <h2>2. 轻轻地注水，更好喝吗？</h2>
+      <p><b>不一定。要紧的是所有的粉都碰到水。</b>冲得猛一点，味道出得多。让粉都混匀，更容易又匀又甜。</p>
+      <p>细看：<a href="#note-gentle">轻轻地注，更好喝吗</a>、<a href="#note-hand">怎么注水</a></p>
+      <h2>3. 闷蒸时鼓包，就是好喝吗？</h2>
+      <p><b>不是，只说明豆子里气多。</b>浅烘的好豆子，有时候根本不鼓，照样很好喝。</p>
+      <p>细看：<a href="#note-puff">闷蒸鼓包，就是好喝吗</a></p>
+      <h2>4. 买什么器具？</h2>
+      <p><b>最要紧的是秤。</b>滤杯选从上面看是圆的，滤纸选白的。水壶顺手就行，壶嘴别太细。接咖啡的壶，挑每天都想用的。</p>
+      <p>细看：<a href="#note-kit">先买秤</a>、<a href="#note-shape">滤杯怎么选</a>、<a href="#note-fold">滤纸</a>、<a href="#note-spout">手冲壶</a>，一样一样对着买见<a href="#note-tools">手冲器具</a></p>
+      <h2>5. 哪个产区好喝？</h2>
+      <p><b>先试埃塞俄比亚，再试肯尼亚。</b>这一问他觉得最难答，因为各人口味不同。可他不想拿「看个人口味」打发人，就照「喝了最容易吃惊」来排，他自己也是这么爱上咖啡的。</p>
+      <p>细看：<a href="#note-mood">想喝什么样的，就挑哪种</a>、<a href="#note-origin">产区和品种</a>、<a href="#note-choose">怎么找到爱喝的豆子</a></p>
+      <p class="small">他一共挑了 10 个问题，这是前 5 个，后 5 个在他的下一期。</p>`},
+  {id: "gentle", by: "kawano", kind: "注水", at: "2027-01-02", from: FAQ, title: "轻轻地注，更好喝吗", art: domePair,
+    brief: "不一定。要紧的是所有的粉都碰到水。粉浮成一个圆顶，看着漂亮，反而冲不匀。",
+    html: () => `<p class="lead">不一定。轻有轻的味道，猛有猛的味道。比轻重更要紧的，是让所有的粉都碰到水，出一样多的味道。</p>
+      <h2>粉浮成圆顶，不见得好</h2>
+      ${domePair()}
+      <p>有人喜欢让粉鼓成一个圆顶，浮在上面，不去冲散。川野在意的是，这样冲不匀：</p>
+      <ul><li><b>浮在上面的粉：</b>没怎么碰到水，味道没出来。</li><li><b>沉在下面的粉：</b>水全从这儿穿过去，味道出得太多。</li></ul>
+      <h2>轻和猛，差在哪</h2>
+      ${forceTrio()}
+      <ul><li><b>轻轻地注：</b>粉不翻，像泡茶时不去晃茶叶。细粉不容易堵住滤纸，水下得快，味道出得柔和。</li><li><b>冲得猛：</b>粉翻起来，混得开，味道更容易出来，甜味也是。</li><li><b>猛过头：</b>细粉堵住滤纸，水下得慢，时间拖长。甜味出来以后，涩味也跟着来了。</li></ul>
+      <h2>他自己怎么注</h2>
+      <p>从闷蒸那一次，到后面每一次，他都把水均匀地浇遍整层粉。浅烘到中烘的豆子，要把甜味冲出来才好喝。让粉都动起来、混匀，更容易又匀又甜。</p>
+      <p>所以别记「轻就好喝」，也别记「猛就好喝」。猛一点，味道出得多。都混到，味道才匀。</p>
+      <h2>什么时候反过来，水流放细</h2>
+      <p>粉磨得特别细，总是堵，就把水流放细，别去搅它，见<a href="#note-thin">磨细也不堵</a>。</p>
+      <h2>想再细看</h2>
+      <ul><li><a href="#note-hand">怎么注水</a>：第一次怎么浇遍，壶嘴离水面多高</li><li><a href="#note-stir">闷蒸时搅一搅</a>：干粉团怎么化开</li><li><a href="#note-pour">绕圈还是中心</a>：两种注法，量出来差多少</li><li><a href="#note-spout">手冲壶的嘴，别太细</a>：想浇大一点，壶也得跟得上</li></ul>
+      <p class="small">他另有一期视频，专门比较不同的注水法，味道差很多。</p>`},
+  {id: "puff", by: "kawano", kind: "注水", at: "2027-01-02", from: FAQ, title: "闷蒸鼓包，就是好喝吗", art: puffTrio,
+    brief: "不是，只说明豆子里气多：烘得深，或者刚烘好。浅烘的好豆子不怎么鼓，照样很好喝。",
+    html: () => `<p class="lead">不是。热水一浇，粉「噗」地鼓起来，只说明豆子里气多，不说明好喝。</p>
+      ${puffTrio()}
+      <h2>气是哪儿来的</h2>
+      <p>烘豆子的时候，豆子里会生出二氧化碳，存在里面。磨成粉，碰到热水，气就冒出来。冒得特别多，多半是这两样：</p>
+      <ul><li><b>烘得深：</b>烘得越深，气越多。</li><li><b>刚烘好：</b>气还没散掉，说明豆子新鲜。</li></ul>
+      <p>大家说「鼓起来才好喝」，多半是拿它当「豆子不陈」的凭证。</p>
+      <h2>可是太新鲜，反而不好喝</h2>
+      ${restPair()}
+      <ul><li><b>有烟味：</b>喝着像蒙了一层雾，只有烟味，分不清细节。</li><li><b>甜味出不来：</b>气太多，粉浮起来，碰到的水就少了。</li></ul>
+      <p>放一放，雾散了，花香、果味、甜味才清楚。浅烘的一般放 2 到 3 周开始最好喝，到第 5 周左右都还很好，见<a href="#note-rest">养豆</a>。</p>
+      <h2>不鼓，也别担心</h2>
+      <p>烘得深浅不同，气本来就不一样多。浅烘的好豆子，有时候根本鼓不起来，照样好喝得不得了。</p>
+      <h2>那该看什么</h2>
+      <ul><li><b>喝一口：</b>好不好喝，嘴说了算。</li><li><b>看几分几秒滴完：</b>从第一次注水到滴完，是水和粉碰在一起的时间，跟味道的关系最大。见<a href="#note-done">看几分几秒滴完</a>，不对就<a href="#note-dialin">调粗细</a>。</li></ul>
+      <p class="small">闷蒸该放多少水、多热，见<a href="#note-bloom">闷蒸：水量和水温</a>，那篇是粕谷哲讲的。</p>`},
+  {id: "spout", by: "kawano", gear: "手冲壶", kind: "器具", at: "2027-01-02", from: FAQ, title: "手冲壶的嘴，别太细", art: spoutPair,
+    brief: "细嘴好轻轻注，可太细了，想大一点浇遍就做不到。壶嘴根部宽的，想细想大都行。",
+    html: () => `<p class="lead">常有人觉得，壶嘴越细越好。细嘴确实好轻轻注，可是太细了，想哗地一下浇遍所有的粉，或者把粉冲得翻起来，就做不到了。</p>
+      ${spoutPair()}
+      <h2>他用的是哪把</h2>
+      <p>月兔印的珐琅壶，他一直用，特别喜欢。好在两样：</p>
+      <ul><li><b>壶身瘦高：</b>装的水正好够用。</li><li><b>壶嘴根部宽：</b>能细细地、轻轻地注，也能冲得有力道。换着注，味道也跟着变。</li></ul>
+      <h2>别的壶也行</h2>
+      <p>天天要用的东西，挑自己喜欢的。只要倒得出热水，什么牌子都能照着方子冲好喝。</p>
+      <h2>细嘴什么时候好用</h2>
+      <p>粉磨得特别细、怕堵的时候，水流就要细，见<a href="#note-thin">磨细也不堵</a>。只冲一杯，他也用过一把细嘴的小壶，见<a href="#note-kettle">冲一杯用小壶</a>。</p>
+      <p>水流大一点好在哪，见<a href="#note-gentle">轻轻地注，更好喝吗</a>。</p>`},
   /* 下面 6 篇是从川野优马给新手讲手冲的视频里拆出来的，从「新手第一杯」往下看。没磨豆机就改注水时间、磨豆机、滤杯、水温、冲顺以后玩什么，跟旧笔记讲的是同一件事，并进了「没有磨豆机」「先买秤」「滤杯怎么选」「水温」「从零开始」，没有另写 */
   {id: "first", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: NEWBIE, title: "新手第一杯：只记三个数", art: numsTrio,
     brief: "14 克粉、230 克水、2 分钟注完。分四次，注到 40、120、180、230 克。",
@@ -2390,7 +2542,7 @@ const NOTES = [
         <tr><th scope="row">第四次</th><td>1:45 到 230 克</td><td>1:50 到 230 克</td></tr></tbody></table>
       <p>挑一套，一直用它就好，别来回换。</p>
       <p class="small">小程序还不能给这个配方计时，冲的时候自己看秒表。</p>`},
-  {id: "fold", by: "kawano", gear: "普通滤杯", kind: "器具", at: "2027-01-02", from: NEWBIE, title: "滤纸怎么折，要不要先冲湿", art: creaseShow,
+  {id: "fold", by: "kawano", gear: "普通滤杯", kind: "器具", at: "2027-01-02", from: `${NEWBIE}、${FAQ}`, title: "滤纸怎么折，要不要先冲湿", art: creaseShow,
     brief: "沿着压过的边折，再把底下的尖捏扁一点。棕色的先冲一遍，白色的嫌麻烦可以省。",
     html: () => `<p class="lead">沿着压过的那条边折过去，再把底下的尖捏扁一点，放进滤杯就撑得开、贴得住。先冲湿更好，嫌麻烦也可以省。</p>
       ${creaseShow()}
@@ -2400,6 +2552,10 @@ const NOTES = [
       ${shadePair()}
       <p>拿热水把滤纸淋一遍，纸味和灰就冲走了。冲完，把壶里的水倒掉再放粉。</p>
       <ul><li><b>棕色滤纸：</b>有一点纸味。想留住咖啡细腻的香气，就先冲一遍。</li><li><b>白色滤纸：</b>纸味少。两种都能用，能挑就挑白的。</li><li><b>刚开始学：</b>步骤多了觉得难，省掉完全没问题。</li></ul>
+      <h2>纸味有多重，自己喝一口就知道</h2>
+      ${steepPair()}
+      <p>白的、棕的各拿一张，用热水各泡 3 分钟，平常冲一杯也是这么久。再喝一口泡过的水，棕色的纸味有多重，马上就喝得出来。</p>
+      <p>白色的是漂白过的，也有一点点味道，很轻。川野觉得纸味会盖住咖啡的香，很多咖啡店只用白的，也是因为这个。</p>
       <h2>他在别的视频里说，这步很要紧</h2>
       <p>说的是<a href="#note-light">浅烘手冲</a>那一套。那套拿刚烧开的水冲，淋滤纸也是为了把滤杯和壶烫热，冲的时候水温不往下掉。</p>
       <p>所以先求简单，就省掉。冲顺手了，或者冲浅烘的豆子，再把它加回来。冲湿有哪三样好处，见<a href="#note-four">手冲教科书配方</a>里的图。</p>
@@ -2610,7 +2766,7 @@ const NOTES = [
       ${nextPair()}
       <ol><li><b>不合口味：</b>换一家店试。</li><li><b>好喝：</b>下次试它家别的豆子，看看味道能差多少。</li><li><b>有了最爱的：</b>比如最爱埃塞俄比亚，就去喝别家的埃塞俄比亚，顺便多认识几家店。</li></ol>
       <p>这么喝几轮，心里就有数了。他觉得，跟着店家的推荐选，最快，也最准。</p>`},
-  {id: "mood", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "想喝什么样的，就挑哪种", art: () => moodFigs(2),
+  {id: "mood", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${PICK}、${FAQ}`, title: "想喝什么样的，就挑哪种", art: () => moodFigs(2),
     brief: "只选一款，先喝埃塞俄比亚的日晒。想喝香的、像果汁的、放松的，各有推荐。",
     html: () => `<p class="lead">要是你走进川野的店，他会先看你今天想喝什么样的。没怎么喝过好咖啡，又只选一款，他先推荐埃塞俄比亚的日晒。</p>
       ${moodFigs(4)}
@@ -2618,10 +2774,14 @@ const NOTES = [
       <table><colgroup><col style="width:5.2em"><col></colgroup><tbody>
         <tr><th scope="row">埃塞俄比亚，日晒</th><td>一口就记住。有草莓味，像草莓红茶，喝过的人常会吃惊：咖啡这么有意思</td></tr>
         <tr><th scope="row">埃塞俄比亚，水洗</th><td>柔和，细腻，华丽。跟「又苦又浓」的咖啡正好相反，去浅烘的店一定要试试</td></tr>
-        <tr><th scope="row">肯尼亚</th><td>果味炸开，像喝果汁。酸味通常比埃塞俄比亚重。大多是水洗，几乎没有日晒</td></tr>
+        <tr><th scope="row">肯尼亚</th><td>果味炸开，像喝果汁。像啤酒里的 IPA，爱的人特别爱，也有人嫌它太冲。酸味通常比埃塞俄比亚重。大多是水洗，几乎没有日晒</td></tr>
         <tr><th scope="row">中南美，波旁系的</th><td>甜得柔和、圆润，谁都喝得惯，配甜点也好。危地马拉、哥斯达黎加、哥伦比亚、洪都拉斯都是</td></tr></tbody></table>
       <h2>看心情</h2>
-      <ul><li><b>想慢慢喝，放松：</b>中南美。</li><li><b>想提神，来点劲：</b>肯尼亚，或者埃塞俄比亚的日晒。</li></ul>
+      <ul><li><b>早上，想提提神：</b>肯尼亚，或者埃塞俄比亚的日晒。</li><li><b>下午，想慢慢喝，放松：</b>中南美，比如危地马拉、洪都拉斯。</li></ul>
+      <p>他最爱埃塞俄比亚，也不是天天只喝它。看当天的心情换着喝，这才是咖啡好玩的地方。</p>
+      <h2>只想先试一个</h2>
+      <p>总觉得咖啡就是苦，或者嫌味道太冲，就先喝埃塞俄比亚。它透亮，像红茶，果味柔和。处理法不同，有的像柠檬，有的像草莓，跟又浓又苦的正好相反。很多人就是从它开始爱上咖啡的。</p>
+      <p>喜欢上了，再试个性更强的肯尼亚。旁边的卢旺达水润多汁，果味也有意思。别死盯着一个产区，几个地方比着喝，才知道咖啡有这么多味道。</p>
       <h2>怕酸，又想试肯尼亚</h2>
       <p>不常喝酸的人，头一口会觉得「好酸」。粉稍微多放一点，冲得甜一些，就好接受了。</p>
       <h2>这张表，别当死规矩</h2>
@@ -2752,19 +2912,19 @@ const NOTES = [
       <ul><li><b>有杂味、粉感：</b>改成 1:50，再不行就 1:40 注完，喝着更清爽。</li><li><b>太酸、不够甜：</b>甜味还没出来，慢慢注，多花点时间。</li></ul>
       <p class="small">慢多少他没说，照上面的办法，一次 10 秒地试。</p>
       <p>有磨豆机的，还是调粗细最直接，见<a href="#note-dialin">味道不对，只改磨的粗细</a>。</p>`},
-  {id: "tools", by: "kawano", kind: "器具", at: "2027-01-02", from: `${LIGHT}、新手手冲视频`, title: "手冲器具：哪几样要讲究，哪几样随便", art: toolsTrio,
+  {id: "tools", by: "kawano", kind: "器具", at: "2027-01-02", from: `${LIGHT}、新手手冲视频、${FAQ}`, title: "手冲器具：哪几样要讲究，哪几样随便", art: toolsTrio,
     brief: "滤杯选圆的，滤纸选白的，要有秤和秒表。水壶、材质、牌子，顺手就行。",
     html: () => `<p class="lead">要讲究的就三样：滤杯从上面看是圆的，滤纸选白的，手边有秤和秒表。别的，自己用着顺手就行。</p>
       ${toolsTrio()}
       <h2>这几样要讲究</h2>
       <ul><li><b>滤杯：</b>从上往下看是圆的。绕着中心画圈注水，水容易浇匀。Hario V60 最常见，很多咖啡店都用，塑料的大约 300 日元，选它不会错。</li><li><b>滤纸：</b>跟滤杯一个尺寸。白的、棕的都有，就选白的，纸味少一点。怎么折，见<a href="#note-fold">滤纸怎么折</a>。</li><li><b>秤和秒表：</b>最关键。量准了重量和时间，店里的配方在家也冲得出来。带计时的手冲秤方便，家里普通的秤加手机秒表，也完全够用。</li></ul>
       <h2>这几样随便</h2>
-      <ul><li><b>接咖啡的壶：</b>什么牌子都行。没有的话，架在杯子上冲也行，见<a href="#note-mug">冲进杯子，还是分享壶</a>。</li><li><b>滤杯的材质：</b>玻璃、塑料、陶瓷，保温差一点点，可是手冲才 3 分钟，差不了多少。冲的时候心情好，更要紧。</li><li><b>水壶：</b>壶嘴粗细没那么要紧，几秒注到多少克才要紧。挑每次都想拿起来用的。没有手冲壶，普通烧水壶、量杯也行。不过手冲壶好控制水流，想冲得更细、更轻松，他很推荐买一把。</li></ul>
+      <ul><li><b>接咖啡的壶：</b>什么牌子都行。没有的话，架在杯子上冲也行，见<a href="#note-mug">冲进杯子，还是分享壶</a>。</li><li><b>滤杯的材质：</b>玻璃、塑料、陶瓷，保温差一点点，可是手冲才 3 分钟，差不了多少。冲的时候心情好，更要紧。</li><li><b>水壶：</b>壶嘴粗细没那么要紧，几秒注到多少克才要紧。只是<a href="#note-spout">别太细</a>，太细了水流大不起来。挑每次都想拿起来用的。没有手冲壶，普通烧水壶、量杯也行。不过手冲壶好控制水流，想冲得更细、更轻松，他很推荐买一把。</li></ul>
       <p>他自己喜欢玻璃滤杯：从旁边看得见里面，拿着也有分量。</p>
       <h2>最要紧的是豆子</h2>
       <p>豆子好喝，用什么器具都好喝。选自己打心底喜欢的，见<a href="#note-choose">怎么找到爱喝的豆子</a>。</p>
       <h2>想再细看</h2>
-      <ul><li><a href="#note-kit">先买秤，再买磨豆机</a>：他推荐的型号</li><li><a href="#note-shape">滤杯怎么选</a>：锥形和平底差在哪</li><li><a href="#note-thin">磨细也不堵</a>：粉磨得特别细的时候，水流细一点的壶就有用了</li></ul>
+      <ul><li><a href="#note-kit">先买秤，再买磨豆机</a>：他推荐的型号</li><li><a href="#note-shape">滤杯怎么选</a>：锥形和平底差在哪，他推荐哪三款</li><li><a href="#note-thin">磨细也不堵</a>：粉磨得特别细的时候，水流细一点的壶就有用了</li></ul>
       <p class="small">价钱是他说的，现在多少钱没有查。</p>`},
   /* 下面 7 篇是从川野优马讲研磨度的那期视频里拆出来的：一篇照着冲，六篇讲道理，从「磨多细最好」往下看。先酸后甜再杂味的道理「味道不对，只改磨的粗细」讲过，这里只补没讲到的 */
   {id: "five", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: GRIND, title: "V60 五次注水：他在家平时就这么冲", art: vsixShow,
@@ -2962,6 +3122,7 @@ const NOTES = [
       ${beginShow()}
       <h2>五步</h2>
       <ol><li><b>买个秤：</b>每次才能冲得一样。见<a href="#note-kit">先买秤，再买磨豆机</a>。</li><li><b>照着方子冲：</b>14 克粉，230 克水，注四次。见<a href="#note-first">新手第一杯</a>，或者<a href="#note-four">手冲教科书配方</a>。</li><li><b>喝一口：</b>有没有杂味，够不够甜。</li><li><b>只调粗细：</b>有杂味磨粗，不够甜磨细。见<a href="#note-dialin">味道不对，只改磨的粗细</a>。</li><li><b>换着豆子喝：</b>找到自己爱喝的。见<a href="#note-choose">怎么找到爱喝的豆子</a>。</li></ol>
+      <p>心里还有疑问，先看<a href="#note-asked">店里最常被问的五个问题</a>。</p>
       <h2>冲法越简单越好</h2>
       <p>咖啡的味道，是种豆子的人给的。冲法固定下来，才喝得出这支豆子、这个农园哪里不一样。这才是最好玩的地方。</p>
       <h2>没有标准答案</h2>
@@ -2972,7 +3133,7 @@ const NOTES = [
       <h2>为什么喝不腻</h2>
       <p>咖啡是农作物，同一个农园，每年的味道也会变。豆子从赤道附近的中南美、非洲山里运过来，每一杯都带着那块地、那个人的特点。</p>
       <p class="small">这期视频是他「咖啡教科书」的浓缩版。他还出了一本讲怎么冲咖啡的书，写得更细：味道是怎么来的，豆子怎么种、怎么处理、怎么运过来，还有牛奶咖啡、冷萃、冰咖啡的配方，和他开店、去产地的见闻。水温、滤杯、注水、研磨，他也各有专门的视频。</p>`},
-  {id: "kit", by: "kawano", kind: "器具", at: "2027-01-02", from: `${BOOK}、浅烘手冲视频、新手手冲视频`, title: "先买秤，再买磨豆机", art: kitTrio,
+  {id: "kit", by: "kawano", kind: "器具", at: "2027-01-02", from: `${BOOK}、浅烘手冲视频、新手手冲视频、${FAQ}`, title: "先买秤，再买磨豆机", art: kitTrio,
     brief: "有了秤，每次才能冲得一样。磨豆机不急，先用店里磨好的粉。",
     html: () => `<p class="lead">刚开始，先买一个带计时的秤。磨豆机不急，先用店里磨好的粉，等天天都冲了再买。</p>
       ${kitTrio()}
@@ -2980,6 +3141,13 @@ const NOTES = [
       ${samePairs()}
       <p>注了多少克、过了几分几秒，都看得见，好喝的那一杯才能再冲出来。搜「手冲秤」就能找到。不想专门买，家里普通的秤加手机秒表，也完全够用。</p>
       <ul><li><b>他推荐的：</b>泰摩（Timemore）的手冲秤</li><li><b>他自己用的：</b>Varia AKU</li></ul>
+      <p>他在问答那期说，家里平时用的是泰摩的秤，会自己走秒。专用的不想买，1000 日元左右的厨房秤，加上手机计时，也够。他每次都这么看着冲：</p>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>开始注水，按下计时</td></tr>
+        <tr><th scope="row">0:30</th><td>闷蒸完，接着注</td></tr>
+        <tr><th scope="row">1:30</th><td>注完</td></tr>
+        <tr><th scope="row">2:40</th><td>滴完</td></tr></tbody></table>
+      <p>时间、克数每次都一样，味道就稳。跟做菜一样，先称再下锅。</p>
       <h2>磨豆机：养成习惯再买</h2>
       <p>店里的磨豆机好，一开始买磨好的粉，完全没问题。等习惯了在家冲，想更好喝，再买一台，手摇的也行。有了它，才能自己调粗细，调成自己爱喝的味道。头一回放几格，见<a href="#note-clicks">磨豆机先放几格</a>。</p>
       <ul><li><b>现磨的香：</b>刚磨出来的香气，跟买来的粉完全不一样，更新鲜，豆子的个性也更清楚。</li><li><b>磨豆机越好：</b>粉磨得越匀、越干净，味道也跟着变。店里的咖啡特别好喝，这是一个原因。不过刚开始，手摇的完全够用。打算长期喝，也可以直接买电动的。</li></ul>
@@ -2990,7 +3158,7 @@ const NOTES = [
       <h2>滤杯：挑顺眼的</h2>
       <p>豆子好，用哪种都好喝。差别在哪，见<a href="#note-shape">滤杯怎么选</a>。滤纸、水壶怎么挑，见<a href="#note-tools">手冲器具</a>。</p>
       <p class="small">型号照他说的写，现在卖多少钱没有查。</p>`},
-  {id: "shape", by: "kawano", gear: ["普通滤杯", "Kalita 滤杯"], kind: "器具", at: "2027-01-02", from: `${BOOK}、新手手冲视频`, title: "滤杯怎么选：锥形显个性，平底更稳", art: shapePair,
+  {id: "shape", by: "kawano", gear: ["普通滤杯", "Kalita 滤杯"], kind: "器具", at: "2027-01-02", from: `${BOOK}、新手手冲视频、${FAQ}`, title: "滤杯怎么选：锥形显个性，平底更稳", art: shapePair,
     brief: "豆子好，用什么滤杯都好喝，挑顺眼的就行。想喝出豆子的特点用锥形，想省心用平底。",
     html: () => `<p class="lead">没有「不用这款就冲不好」的滤杯。豆子好，用哪种都好喝，挑自己看着喜欢的。真要比，锥形更显豆子的个性，平底每次更稳。</p>
       ${shapePair()}
@@ -3001,7 +3169,16 @@ const NOTES = [
         <tr><th scope="row">滤纸</th><td>锥形的</td><td>底是平的波浪滤纸</td></tr>
         <tr><th scope="row">比如</th><td>Hario V60、V60 NEO</td><td>Kalita Wave、Orea</td></tr></tbody></table>
       <p class="small">形状看着差很多，味道只差一点。</p>
-      <p>还有一种梯形的，用梯形滤纸，一样能冲得好喝。看他视频的人里，大约 75% 用锥形。</p>
+      <p>看他视频的人里，大约 75% 用锥形。</p>
+      <h2>从上面看，最好是圆的</h2>
+      ${roundPair()}
+      <p>圆的，从中心到边上，哪边都一样远。绕着中心画圈，水就均匀地穿过所有的粉。</p>
+      <p>还有一种梯形的，底下一排 3 个孔。水从中间往外走，有的边近，有的边远，容易冲不匀。不过豆子好，一样能冲得好喝。</p>
+      <h2>要买新的，他推荐这三款</h2>
+      <table><colgroup><col style="width:6.2em"><col></colgroup><tbody>
+        <tr><th scope="row">Hario V60</th><td>咖啡店里最常见，最经典</td></tr>
+        <tr><th scope="row">Kalita Wave</th><td>金属的，小巧好看，他就是看中这个才买的</td></tr>
+        <tr><th scope="row">折纸滤杯</th><td>他特别喜欢它的样子，平时配木头的底座</td></tr></tbody></table>
       <h2>他自己怎么挑</h2>
       <p>这次用的是 V60 NEO，就因为喜欢它琥珀色的样子。经典的 V60 里，他最推荐陶瓷的。另一支浅烘手冲视频里，他又说自己喜欢玻璃的，看得见里面。材质差别不大，见<a href="#note-tools">手冲器具</a>。</p>
       <p>平底的为什么不容易堵，见<a href="#note-kalita">Kalita 波浪滤杯</a>。同一个折纸滤杯换两种滤纸，见<a href="#note-origami">折纸滤杯</a>。</p>`},
@@ -3032,7 +3209,7 @@ const NOTES = [
       <h2>想再细一点看</h2>
       <p>他另有一期专门讲粗细：<a href="#note-edge">磨多细最好</a>，<a href="#note-cups">三杯对着喝</a>，<a href="#note-clicks">磨豆机先放几格</a>。</p>
       <p class="small">粕谷哲也说一次只改一样，他还动了粉量，见<a href="#note-dial">新豆子怎么调</a>。</p>`},
-  {id: "strong", by: "kawano", kind: "调味", at: "2027-01-02", from: `${BOOK}、新手手冲视频`, title: "浓淡：先定粉和水，再调粗细", art: inkTrio,
+  {id: "strong", by: "kawano", kind: "调味", at: "2027-01-02", from: `${BOOK}、新手手冲视频、${FAQ}`, title: "浓淡：先定粉和水，再调粗细", art: inkTrio,
     brief: "水是粉的 16 到 17 倍，大多数人喝着舒服。想浓就多放粉，想淡就多加水。",
     html: () => `<p class="lead">水是粉的多少倍，决定浓淡。16 到 17 倍，一般人喝着最舒服，川野自己用 16.5 倍左右。</p>
       ${inkTrio()}
@@ -3041,6 +3218,10 @@ const NOTES = [
         <tr><td>16 倍</td><td>224 克水</td><td>浓一点</td></tr><tr><td>16.5 倍</td><td>231 克水</td><td>正中间</td></tr><tr><td>17 倍</td><td>238 克水</td><td>淡一点</td></tr></tbody></table>
       <p class="small">克数是按倍数算的。他自己凑整，14 克粉用 230 克水。</p>
       <p>只要倍数不变，冲多冲少都一样浓。想少喝一点，就 12 克粉配 200 克水，见<a href="#note-first">新手第一杯</a>。</p>
+      <h2>多注 50 克水，差多少</h2>
+      ${yieldPair()}
+      <p>同样 15 克粉，注 250 克水的那杯更淡。可是穿过粉的水多了，味道也冲出来得更多，尤其是后面才出来的甜味。所以不称，味道就稳不住，见<a href="#note-kit">先买秤</a>。</p>
+      <p class="small">13 倍、17 倍是按克数算的，他只报了克数。</p>
       <h2>先后别弄反</h2>
       <ol><li><b>先定浓淡：</b>嫌淡，多放一点粉。嫌浓，多加一点水。合适了就不再动。</li><li><b>再调粗细：</b>酸、甜、杂味不对，改<a href="#note-dialin">磨的粗细</a>。</li></ol>
       <p>这两步做到了，只要豆子好，就能冲得好喝。</p>
@@ -3057,7 +3238,7 @@ const NOTES = [
       <p>离得近，水流温和。离得高，冲得深，粉搅得厉害。想搅多少，就看离多高。川野自己贴得很近。</p>
       <h2>水流多大</h2>
       <ul><li><b>冲得猛：</b>像泡茶时晃茶叶，味道出得多。</li><li><b>轻轻地注：</b>味道更干净，更柔和。</li></ul>
-      <p>粉磨得细、怕堵的时候，也是水流放细，见<a href="#note-thin">磨细也不堵</a>。</p>
+      <p>该轻还是该猛，见<a href="#note-gentle">轻轻地注，更好喝吗</a>。粉磨得细、怕堵的时候，水流放细，见<a href="#note-thin">磨细也不堵</a>。</p>
       <h2>照自己的性子来</h2>
       <p>有人爽快，画着圈注得快。有人小心，慢慢地注。川野说，这是每个人自己的风格，都行。守住一条就好：2 分钟注到 230 克。</p>
       <p>每次都一样，味道才稳，再靠<a href="#note-dialin">磨的粗细</a>来调。</p>
@@ -3134,7 +3315,7 @@ const NOTES = [
       <h2>怎么注</h2>
       <ul><li>用细嘴的壶，壶嘴靠近水面。</li><li>像把水轻轻放在粉上，不要冲下去。</li><li>一直一样细，别忽大忽小。</li></ul>
       <h2>滤杯也帮忙</h2>
-      <p>用波浪滤纸的平底滤杯，水下得稳。Orea、Kalita 都行，差别不大。Kalita 为什么不容易堵，见<a href="#note-kalita">Kalita 波浪滤杯</a>。</p>
+      <p>用波浪滤纸的平底滤杯，水下得稳。Orea、Kalita 都行，差别不大。不怕堵的时候，水流大一点也有好处，见<a href="#note-gentle">轻轻地注，更好喝吗</a>。Kalita 为什么不容易堵，见<a href="#note-kalita">Kalita 波浪滤杯</a>。</p>
       <p>什么时候用：想让咖啡更甜，又怕有杂味，比如冲日晒豆。整套做法见<a href="#note-sweet">埃塞日晒</a>。水注得慢，时间拉长了为什么也没有杂味，见<a href="#note-kettle">冲一杯用小壶</a>。</p>`},
   {id: "kettle", by: "kawano", gear: "手冲壶", kind: "器具", at: "2027-01-02", from: XMAS, title: "冲一杯用小壶：水越冲越凉，正好", art: kettlePair,
     brief: "小壶只装 300 克水，从 90°C 自己降到 83～84°C，最后那段没有杂味。",
@@ -3154,6 +3335,7 @@ const NOTES = [
       <p>他以前在家用的是 Kalita 的 SS Kettle 700，装 700 毫升。粗水流、细水流都能注，冲 1 杯、2 杯都方便。不过装七分满也有 500 克水，凉得没这么快。</p>
       <h2>握着壶身注，更好控制</h2>
       <p>这把小壶没有把手，手直接握着壶身，离壶嘴很近。注水就像用手指着，指哪儿注哪儿，他觉得这样冲也更好玩。有把手的壶，手跟壶嘴总隔着一段。</p>
+      <p>平常那种有把手的壶怎么挑，见<a href="#note-spout">手冲壶的嘴，别太细</a>。</p>
       <h2>他用的是哪把</h2>
       <p>Cores 的小壶，细嘴，里面有刻度，最多装 300 毫升。</p>
       <p class="small">型号他没说，照样子和容量查，应该是 ${link("https://prtimes.jp/main/html/rd/p/000000046.000003172.html", "C470")}。壶身外面包着一层套子，防烫。它不能烧水，要先在别的壶里烧好，再倒进来。</p>`},
@@ -3290,7 +3472,7 @@ const NOTES = [
       <p>他自己在家更爱手冲，因为喜欢透亮的味道。两种的做法，见<a href="#note-press">法压壶</a>和<a href="#note-basic">手冲基础配方</a>。</p>
       <h2>别急着趁热喝</h2>
       <p>太烫的时候，舌头尝不出味道，只闻得到香。放到温热，豆子的味道才清楚。放凉了还好喝的，才是真好喝。</p>`},
-  {id: "origin", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}、${PICK}`, title: "产区和品种：非洲香，中南美匀，亚洲厚", art: placeTrio,
+  {id: "origin", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}、${PICK}、${FAQ}`, title: "产区和品种：非洲香，中南美匀，亚洲厚", art: placeTrio,
     brief: "咖啡是农作物，种的是什么品种、长在哪儿，味道就不一样。先按产区挑，很快能找到自己爱喝的。",
     html: () => `<p class="lead">咖啡豆是果子里的种子，是农作物。品种不同、长的地方不同，味道就不同。想喝花香、果味，先试非洲的；想喝匀称的，试中南美的；想喝厚的，试亚洲的。</p>
       ${placeTrio()}
@@ -3305,7 +3487,7 @@ const NOTES = [
       <p>危地马拉、哥斯达黎加、洪都拉斯、萨尔瓦多、哥伦比亚、巴西、秘鲁、玻利维亚。种的多半是波旁这一系，所以以甜味为主，有一点厚，喝着柔和、匀称。有两个不太一样：</p>
       <ul><li><b>巴西：</b>种得低，传统的做法也不同，常有坚果香。</li><li><b>哥伦比亚：</b>种得高，果香往往更足。</li></ul>
       <h2>光看国家，现在不准了</h2>
-      <p>各家农园种的品种越来越杂。哥斯达黎加也种埃塞俄比亚的品种，非洲也种中南美的品种。有名的「瑰夏」老家在埃塞俄比亚，现在世界各地都种，香得很华丽。</p>
+      <p>各家农园种的品种越来越杂。哥斯达黎加、危地马拉也种埃塞俄比亚的品种，非洲也种中南美的品种。有名的「瑰夏」老家在埃塞俄比亚，现在世界各地都种，香得很华丽。</p>
       <p>所以国家只能看个大概，买的时候再看看品种和农园。为什么国家跟品种连在一起，见<a href="#note-spread">按国家挑，其实是在挑品种</a>。怎么挑，见<a href="#note-choose">怎么找到爱喝的豆子</a>。</p>
       <h2>阿拉比卡和罗布斯塔</h2>
       <p>咖啡树主要分这两大类。</p>
@@ -3379,14 +3561,15 @@ const NOTES = [
       <h2>怎么挑一家店</h2>
       <p>别只看烘得深还是浅、用什么机器。看这家店想做的味道，你喜不喜欢。店为什么比产地还要紧，见<a href="#note-shop">先挑店，再挑豆子</a>。</p>
       <p class="small">讲出口商和烘焙机的那一段，稿子里缺了。</p>`},
-  {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、教科书视频、圣诞手冲视频`, title: "养豆：烘好先放两周", art: restPair,
+  {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、教科书视频、圣诞手冲视频、${FAQ}`, title: "养豆：烘好先放两周", art: restPair,
     brief: "刚烘好的豆子一直冒气，有烟味，甜味出不来。浅烘、中浅烘放两周左右更好喝。",
     html: () => `<p class="lead">豆子烘好以后，味道一天天在变，这叫「养豆」。不是越新鲜越好喝：刚烘好的有烟味，甜味出不来。浅烘到中浅烘，放两周左右，更柔和，也更甜。</p>
       ${restPair()}
       <h2>为什么要放</h2>
       <p>刚烘好的豆子一直往外冒气。冲的时候，气把水顶开，水泡不透粉，甜味和余味就出不来。放一放，气散了，烟味也淡了，果香才清楚。</p>
+      <p>有人爱看粉「噗」地鼓起来，觉得那才新鲜。鼓包只说明气多，见<a href="#note-puff">闷蒸鼓包，就是好喝吗</a>。</p>
       <h2>放多久</h2>
-      <p>没有统一的天数，每家烘法不一样。很多店建议放 2 到 3 周，也有刚烘好就好喝的。他在教科书视频里说，偏浅的烘焙，2 到 4 周最好喝。最稳的是照店家写的日子喝。</p>
+      <p>没有统一的天数，每家烘法不一样。很多店建议放 2 到 3 周，也有刚烘好就好喝的。他在教科书视频里说，偏浅的烘焙，2 到 4 周最好喝。问答那期又说，浅烘的放 2 到 3 周，味道才打开，到第 5 周左右都还很好喝。最稳的是照店家写的日子喝。</p>
       <p>他自己买回刚烘好的豆子，也是先在家放 2 周左右再冲。</p>
       <p>想自己试，可以这么来：</p>
       <ul><li><b>买的时候：</b>问店家，第几天最好喝。</li><li><b>冲之前：</b>看袋子上的烘焙日期，算算第几天了。</li><li><b>第一次：</b>先放 1 周，尝一次，以后隔几天再尝。</li><li><b>记下来：</b>第几天变好喝，第几天开始变差，下次就知道什么时候买。</li></ul>
@@ -3397,17 +3580,22 @@ const NOTES = [
       <h2>在家冲的，为什么跟店里不一样</h2>
       <p>常常不是手法的事。店里用的是放了 2 到 3 周的豆子，家里用的是刚买回来的，味道还没打开。</p>
       <p>豆子怎么放，见<a href="#note-store">豆子怎么放</a>。</p>`},
-  {id: "store", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}`, title: "豆子怎么放：封好，别晒，别买多", art: keepTrio,
-    brief: "平时拉紧袋口放架子上就行。喝不完，挤掉空气再冷冻。磨好的粉，买回来就冻。",
-    html: () => `<p class="lead">平时拉紧袋口，放在晒不到太阳的架子上就行。一次别买太多，喝不完的再冷冻。</p>
+  {id: "store", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}、${FAQ}`, title: "豆子怎么放：封好，别晒，别买多", art: keepTrio,
+    brief: "平时拉紧袋口放架子上就行。喝不完，挤掉空气再冷冻。磨好的粉，一周内喝完。",
+    html: () => `<p class="lead">平时拉紧袋口，放在晒不到太阳的架子上就行。一次别买太多，喝不完的再冷冻。浅烘到中烘的，从烘好那天算，一般至少能放 1 个月。</p>
       ${keepTrio()}
       <h2>平时</h2>
-      <p>用带拉链的密封袋，拉紧。豆子怕忽冷忽热，厨房的架子上就很好。他自己就放在磨豆机旁边。</p>
+      <p>用带拉链的密封袋，拉紧。倒进密封罐、铁罐也行，盖紧。豆子怕忽冷忽热，厨房的架子上就很好。他自己就放在磨豆机旁边。</p>
+      <p>能放多久，从烘好那天算起，不是从买的那天。日子一般印在袋子背面。哪天最好喝，就问店里的咖啡师，他们都知道。</p>
       <h2>喝不完，或者要出远门</h2>
-      <ul><li>趁最好喝的时候就冻，别等味道掉下去。冻住了，能留得久一点。他自己觉得喝不完，也是封好直接冻。</li><li>把袋子里的空气挤出来，封好，放冷冻。</li><li>冷冻比冷藏好，温度更低，坏得更慢。</li><li>一定要封好，不然会串味，也会受潮。</li></ul>
+      <ul><li>只出门一两个星期，不冻也没事，回来照样喝。想留住最好喝的味道，再冻。</li><li>趁最好喝的时候就冻，别等味道掉下去。冻住了，能留得久一点。他自己觉得喝不完，也是封好直接冻。</li><li>把袋子里的空气挤出来，封好，放冷冻。</li><li>冷冻比冷藏好，温度更低，坏得更慢。</li><li>一定要封好，不然会串味，也会受潮。</li></ul>
       <p>冷冻也不能一直放，香味还是会慢慢变少。最好是<a href="#note-rest">养好了</a>就尽快喝完。</p>
       <h2>磨好的粉</h2>
-      <p>磨成粉，香味跑得更快。买回来就放冷冻，尽早喝完。</p>`},
+      ${stalePair()}
+      <p>粉比豆子难存得多。磨好才放 5 到 10 分钟，就不一样了：气跑掉了，水穿过去得更快，味道变了，杂味也更容易出来。店里都是点了才磨，就是这个道理。</p>
+      <ul><li><b>越早喝完越好：</b>味道是一点点变淡的，没有哪一天突然就不能喝了。</li><li><b>少买一点：</b>一次只买一周能喝完的，喝完再去买。</li><li><b>喝不完就冻：</b>挤掉空气，封好。冻过的粉不用化开，拿出来直接冲。</li></ul>
+      <p>他在入门那支视频里说得更干脆：磨好的粉，买回来就冻。</p>
+      <p>刚开始买磨好的粉，省事，他很赞成。等冲成习惯了，再买豆子自己磨，见<a href="#note-kit">先买秤，再买磨豆机</a>。</p>`},
   {id: "milk", by: "kawano", gear: "意式咖啡机", kind: "器具", at: "2027-01-02", from: LONG, title: "打奶泡：先进空气，再转漩涡", art: milkPair,
     brief: "进空气要快，留更多时间转漩涡，奶泡才细。到 60°C 左右停。",
     html: () => `<p class="lead">打奶泡分两步：先让空气进去，再转漩涡，把粗泡打碎。第一步越快，留给第二步的时间越多，奶泡越细。</p>
@@ -3822,6 +4010,7 @@ const NOTES = [
       <ul><li><b>深烘：</b>水太烫，比如 95°C，会一下子浸透，带出涩味。</li><li><b>浅烘：</b>酸味先出来，甜味后出来。水不够热就闷不透，甜味出不来，咖啡发酸。</li></ul>
       <h2>怎么注</h2>
       <ul><li>水流要轻，均匀浇透所有的粉。</li><li>这一步不求冲出多少味道，全部湿透就行。</li><li>喝着明显偏酸，先看是不是闷蒸的水多了。</li></ul>
+      <p>粉鼓得高不高，跟好不好喝没关系，见<a href="#note-puff">闷蒸鼓包，就是好喝吗</a>。</p>
       <p class="small">跟小程序里的配方比一比，第一段的水是粉的几倍：新混合法 2.25 倍，四六法偏甜 2.5 倍、均衡 3 倍，十次注水 1.5 倍。这几个数是按配方算的，不是他在这段里说的。</p>`},
   {id: "pour", by: "misc", kind: "注水", at: "2027-01-01", from: "视频笔记", title: "注水技法：绕圈还是中心", recipe: "46", art: pourPair,
     brief: "绕圈搅动大、更浓；中心搅动小、杂味少。也可以前半绕圈、后半中心。",
