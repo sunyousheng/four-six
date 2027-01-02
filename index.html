@@ -504,6 +504,24 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .a-steps.y-mix>div+div{animation:y-mix 8s step-end infinite}@keyframes y-mix{0%{clip-path:inset(0 66.6% 0 0)}33%{clip-path:inset(0 33.3% 0 33.3%)}74%,100%{clip-path:inset(0 0 0 66.6%)}}
 .y-bub{transform-box:fill-box;transform-origin:center;animation:y-bub 1.6s ease-out calc(var(--n)*-.32s) infinite}@keyframes y-bub{0%{transform:translateY(-14px) scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 .y-whirl{animation:y-turn 1.6s linear infinite}
+/* 川野优马的圣诞手冲视频那 6 篇 */
+.xm .o-lake,.xm .o-pour,.xm .o-drip,.xm .o-cup{animation-duration:16s}.xm .o-lake{animation-name:y-lake2}.xm .o-pour{stroke-width:2.2;animation-name:y-jet2}.xm .o-drip{animation-name:y-drip2}.xm .o-cup{animation-name:y-cup2}.a-steps.xm>div+div{animation:y-xm 16s step-end infinite}
+@keyframes y-lake2{0%{transform:translateY(36px)}5%{transform:translateY(28px)}11%,15.8%{transform:translateY(36px)}30.5%{transform:translateY(20px)}39.5%{transform:translateY(30px)}51.6%{transform:translateY(18px)}58%{transform:translateY(25px)}70%{transform:translateY(15px)}94.7%,100%{transform:translateY(36px)}}
+@keyframes y-jet2{0%{opacity:1}5%{opacity:0}15.8%{opacity:1}30.5%{opacity:0}39.5%{opacity:1}51.6%{opacity:0}58%{opacity:1}70%,100%{opacity:0}}
+@keyframes y-drip2{0%{opacity:0}4%{opacity:1}12%{opacity:0}17%{opacity:1}94.7%,100%{opacity:0}}
+@keyframes y-cup2{0%,4%{transform:scaleY(0)}12%,17%{transform:scaleY(.05)}39.5%{transform:scaleY(.3)}58%{transform:scaleY(.5)}70%{transform:scaleY(.64)}94.7%,98%{transform:scaleY(.85)}100%{transform:scaleY(0)}}
+@keyframes y-xm{0%{clip-path:inset(0 75% 0 0)}15.8%{clip-path:inset(0 50% 0 25%)}39.5%{clip-path:inset(0 25% 0 50%)}58%,100%{clip-path:inset(0 0 0 75%)}}
+.y-toss{animation:y-toss 2.1s ease-in-out calc(var(--n)*-.35s) infinite}@keyframes y-toss{0%,100%{transform:none}30%{transform:translate(calc(var(--d)*-9px),-26px)}60%{transform:translate(calc(var(--d)*-16px),-14px)}85%{transform:translate(calc(var(--d)*-12px),6px)}}
+.yo .drop.y-slow{animation-duration:3.2s}
+.y-drain{transform:translateY(calc(var(--h)*.8));animation:y-drain 9s linear infinite}@keyframes y-drain{0%,3%{transform:none}8%,18%{transform:translateY(calc(var(--h)*.117))}30%,40%{transform:translateY(calc(var(--h)*.367))}52%,62%{transform:translateY(calc(var(--h)*.6))}75%,97%{transform:translateY(calc(var(--h)*.8))}100%{transform:none}}
+.y-cool{animation:y-cool 9s linear infinite}@keyframes y-cool{0%,3%{transform:translateY(-48px)}75%,97%{transform:none}100%{transform:translateY(-48px)}}
+.y-fade{opacity:.25;animation:y-fade 9s linear infinite}@keyframes y-fade{0%,10%{opacity:1}70%,97%{opacity:.1}100%{opacity:1}}
+.y-fill{animation:y-fill 7s ease-out calc(var(--n)*.4s) infinite backwards}@keyframes y-fill{0%{transform:translateY(90px)}45%,94%{transform:none}100%{transform:translateY(90px)}}
+.y-rise{animation:y-rise 7s ease-out calc(var(--n)*.7s) infinite backwards}@keyframes y-rise{0%{transform:translateY(40px);opacity:0}14%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.y-blob{animation:y-blob 2.6s ease-in-out infinite alternate}@keyframes y-blob{from{transform:scale(.94) rotate(-4deg)}to{transform:scale(1.06) rotate(4deg)}}
+.y-set{animation:y-set 9s ease-out calc(var(--n)*.5s) infinite backwards}@keyframes y-set{0%{transform:translateY(-26px);opacity:0}6%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.y-star{animation:y-star 1.4s ease-in-out infinite alternate}@keyframes y-star{from{transform:scale(.88)}to{transform:scale(1.12)}}
+#text .show svg.yo.wide,.leaf .show svg.wide{height:auto;width:100%;max-width:340px}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -972,7 +990,7 @@ const HOSTS = [
   {id: "nas", name: "Nas Jaafar", about: "2026 年世界咖啡冲煮大赛冠军，马来西亚人。"},
   {id: "misc", name: "其他资料", mark: "…", about: "没说是谁讲的，或者不是一个人讲的。"},
 ];
-const GEARS = ["普通滤杯", "带阀门的滤杯", "折纸滤杯", "Kalita 滤杯", "爱乐压", "法压壶", "意式咖啡机"];
+const GEARS = ["普通滤杯", "带阀门的滤杯", "折纸滤杯", "Kalita 滤杯", "Orea 滤杯", "爱乐压", "法压壶", "意式咖啡机", "手冲壶"];
 const listOf = x => x === undefined ? [] : [x].flat();
 /* 一个咖啡师名下的东西：菜单里先放带计时的配方，再放照着冲的笔记 */
 const dishesOf = id => ({
@@ -1872,10 +1890,154 @@ function milkArt(spin) {
     <path d="M26 26H94L102 110Q102 118 94 118H26Q18 118 18 110ZM97 48q26 4 22 30t-20 22" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M${spin ? 84 : 72} -4L${spin ? 74 : 64} ${spin ? 66 : 58}" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>`);
 }
 const milkPair = () => figs([[milkArt(), "先进空气", "缸往下放，喷嘴到奶面"], [milkArt(true), "再转漩涡", "抬回去，把粗泡打碎"]]);
+/* ---- 川野优马的圣诞手冲视频那 6 篇的小图，规矩同上 ---- */
+/* 埃塞日晒的快放：平底滤杯那张图换一套时间（样式里的 .xm），一圈 16 秒，1% 是 1.9 秒；他没报第三次几分几秒，图上按 1:15 左右画 */
+const sweetShow = () => stepShow(foldArt(true, "pour", true), "xm", [["0:00", "注 35"], ["0:30", "到 110"], ["接着", "到 180"], ["2:13", "注满 240"]]).replace('class="show"', 'class="show xm"');
+/* 大水流把粉翻起来，细粉沉下去糊住滤纸；细水流贴着水面，粉不动 */
+function streamArt(thick) {
+  const id = "st" + ++cones, sheet = "M21 16L39 90H81L99 16Z", grit = [];
+  for (let y = 64, row = 0; y < 90; y += 4.4, row++) for (let x = 28 + row % 2 * 2.5; x < 93; x += 5) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.100"/>`);
+  return yo("0 -22 120 182", `<clipPath id="${id}"><path d="${sheet}"/></clipPath><path d="${sheet}" fill="var(--paper)" stroke="#00000030" stroke-width="1.200"/>
+    <g clip-path="url(#${id})"><path d="M0 ${thick ? 24 : 48}H120V63H0Z" fill="${WATER}" opacity=".6"/><path d="M0 62H120V92H0Z" fill="var(--crema)"/><g fill="var(--bean)">${grit.join("")}</g>
+      ${thick ? `<path d="M0 84H120V92H0Z" fill="var(--dark-wet)"/>${[[44, 1, 0], [52, 1, 3], [70, -1, 1], [78, -1, 4], [60, 1, 2], [64, -1, 5]].map(([x, d, n]) => `<circle class="y-toss" style="--d:${d};--n:${n}" cx="${x}" cy="60" r="3" fill="var(--bean)"/>`).join("")}` : ""}</g>${KAL_BODY}
+    <path d="${thick ? "M118 -18Q86 -24 62 -12" : "M118 -6Q88 2 61 32"}" fill="none" stroke="var(--soft)" stroke-width="${thick ? 9 : 4}" stroke-linecap="round"/><path d="M60 ${thick ? "-8V58" : "36V50"}" stroke="${WATER}" stroke-width="${thick ? 11 : 2.5}" stroke-linecap="round"/>
+    ${(thick ? [60] : [45, 60, 75]).map((x, i) => `<path class="drop${thick ? " y-slow" : ""}" style="animation-delay:${-i * .3}s" d="M${x} 112c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}`);
+}
+const streamPair = () => figs([[streamArt(true), "水流粗，冲得猛", "粉翻起来，细粉堵住滤纸"], [streamArt(), "水流细，贴着水面", "粉不动，水下得稳"]]);
+/* 小壶装 300 克，冲到最后只剩 60 克，水温掉下来；大壶装 600 克，剩 360 克，水温不动 */
+function kettleArt(big) {
+  const id = "kt" + ++cones, body = big ? "M26 30H86L94 112H18Z" : "M34 58H78L82 112H30Z", top = big ? 34 : 62, deep = big ? 78 : 50;
+  return yo("-14 -10 148 134", `<clipPath id="${id}"><path d="${body}"/></clipPath><path d="${body}" fill="var(--bg)"/><g clip-path="url(#${id})"><path class="y-drain" style="--h:${big ? deep / 2 : deep}px" d="M0 ${top}H120V190H0Z" fill="${WATER}" opacity=".75"/></g>
+    <path d="${body}" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="${big ? "M21 92Q4 84 4 60T-10 34M90 46Q112 46 110 70T92 96" : "M31 100Q14 94 14 76T0 54"}" fill="none" stroke="var(--soft)" stroke-width="${big ? 6 : 4}" stroke-linecap="round"/>
+    <g fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"${big ? "" : ' class="y-fade"'}><path class="y-steam" d="M${big ? 46 : 48} ${top - 10}q-5-6 0-12t0-10M${big ? 66 : 64} ${top - 10}q-5-6 0-12t0-10"/></g>
+    <path d="M122 14V96" stroke="var(--soft)" stroke-width="11" stroke-linecap="round"/><path d="M122 14V96" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/><clipPath id="${id}t"><path d="M118 12H126V104H118Z"/></clipPath><g clip-path="url(#${id}t)"><path class="${big ? "" : "y-cool"}" d="M118 ${big ? 24 : 72}H126V160H118Z" fill="#d9532c"/></g><circle cx="122" cy="104" r="9" fill="#d9532c" stroke="var(--soft)" stroke-width="2"/>`);
+}
+const kettlePair = () => figs([[kettleArt(), "小壶，装 300 克", "从 90°C 降到 83～84°C"], [kettleArt(true), "大壶，装 600 克", "冲到最后还是一样热"]]);
+/* 一样 14 克粉，水越少颜色越深 */
+const glassArt = (top, fill, n) => { const id = "gl" + ++cones, cup = "M28 24H92L98 110Q98 116 92 116H28Q22 116 22 110Z"; return yo("0 0 120 124", `<clipPath id="${id}"><path d="${cup}"/></clipPath><g clip-path="url(#${id})"><path class="y-fill" style="--n:${n}" d="M10 ${top}H110V120H10Z" fill="${fill}"/></g><path d="${cup}" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M84 36H94M84 48H94M84 60H94" stroke="var(--soft)" stroke-width="2.500" stroke-linecap="round"/>`); };
+const doseTrio = () => figs([[glassArt(60, "var(--dark-wet)", 0), "225～230 克", "中南美日晒，甜得扎实"], [glassArt(48, "var(--bean)", 1), "230 克", "他平时的量"], [glassArt(36, "light-dark(#b5713c,#b9783f)", 2), "240 克", "埃塞日晒，香得细腻"]], true);
+/* 干净的日晒，几种味道一样一样冒出来；发酵过头的，混成一团 */
+const FRUIT = [["#ecc94b", 20, 50], ["#ef8f2f", 40, 24], ["#f2a58a", 66, 16], ["#d5434a", 92, 28], ["#6b3a22", 106, 54]];
+const clearArt = clean => yo("0 0 126 130", clean ? `${FRUIT.map(([c, x, y], i) => `<g class="y-rise" style="--n:${i}"><circle cx="${x}" cy="${y}" r="11" fill="${c}"/><circle cx="${x - 3.5}" cy="${y - 4}" r="2.500" fill="#fff" opacity=".7"/></g>`).join("")}${mugOf(32, 72, 54, 50, "var(--paper)", 4)}<path d="M37 82H82L79 118H40Z" fill="light-dark(#b5563a,#c0664a)"/>`
+  : `<g class="y-blob" style="transform-origin:62px 42px">${FRUIT.map(([c], i) => `<circle cx="${46 + i * 8}" cy="${40 + (i % 2 ? -9 : 7)}" r="14" fill="${c}"/>`).join("")}<ellipse cx="62" cy="41" rx="36" ry="27" fill="#6a3348" opacity=".82"/></g>${mugOf(32, 72, 54, 50, "var(--paper)", 4)}<path d="M37 82H82L79 118H40Z" fill="#4a2233"/>`);
+const clearPair = () => figs([[clearArt(true), "干净的日晒", "每种味道都喝得清楚"], [clearArt(), "发酵味太重", "混成一团，只剩甜腻"]]);
+/* 架子上的八包豆子，一包一包摆上去，带星的是他最推荐的 */
+const stockShow = () => `<div class="show">${yo("0 0 300 124", `<path d="M4 116H296" stroke="light-dark(#8d6a48,#a98560)" stroke-width="7" stroke-linecap="round"/>${[["#b23a3a", 0, 62], ["#4f7a5a", 0, 70, 1], ["#2f5d7c", 1, 58], ["#27333a", 0, 66], ["#d9a441", 1, 52], ["#e59aa5", 1, 56], ["#8a6bb0", 0, 62], ["#c8763f", 0, 58]].map(([c, box, h, star], i) => { const x = 10 + i * 36, y = 112 - h; return `<g class="y-set" style="--n:${i}">${box ? `<path d="M${x} ${y}H${x + 29}V112H${x}Z" fill="${c}"/><path d="M${x} ${y + 9}H${x + 29}" stroke="#ffffff80" stroke-width="2"/>` : `<path d="M${x + 2} ${y}H${x + 27}L${x + 30} 112H${x - 1}Z" fill="${c}"/><path d="M${x + 1} ${y + 7}H${x + 28}" stroke="#ffffff80" stroke-width="3"/>`}<path d="M${x + 6} ${y + 24}H${x + 23}V${y + 40}H${x + 6}Z" fill="#ffffffd0"/>${star ? `<path class="y-star" style="transform-origin:${x + 14.5}px ${y - 16}px" d="M${x + 14.5} ${y - 28}l3.500 8 8.500.8-6.400 5.700 1.900 8.400-7.500-4.400-7.500 4.400 1.900-8.400-6.400-5.700 8.500-.8z" fill="#f0b840"/>` : ""}</g>`; }).join("")}`, " wide")}</div>`;
+/* 过节的豆子倒着算：整条是 6 周，右头是年末 */
+const festBars = () => `<div class="c-bars" aria-hidden="true"><b>Tim Wendelboe 的浅烘</b><div><i style="flex:42">11 月中旬买，放 6 周</i><u></u></div><b>一般的浅烘</b><div><i class="rest" style="flex:21"></i><i style="flex:21">12 月买，放 2～3 周</i><u></u></div><p><span style="left:0;transform:none">11 月中旬</span><span style="left:50%">12 月上旬</span><span style="left:100%;transform:translateX(-100%)">过节喝</span></p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
-const LONG = "川野优马的咖啡入门长视频";
+const LONG = "川野优马的咖啡入门长视频", XMAS = "川野优马的圣诞手冲视频";
 const NOTES = [
+  /* 下面 6 篇是从川野优马的圣诞手冲视频里拆出来的：一篇照着冲，五篇讲道理；养豆那段并进了「养豆」那篇 */
+  {id: "sweet", by: "kawano", gear: ["Orea 滤杯", "Kalita 滤杯"], menu: true, kind: "注水", at: "2027-01-02", from: XMAS, title: "埃塞日晒：磨细一点，水流细一点", art: sweetShow,
+    brief: "14 克粉、240 克水、90°C，分四次注，3 分钟滴完。很甜，又没有杂味。",
+    html: () => `<p class="lead">想把日晒豆的甜冲出来，又不要杂味：比平时磨细一点，水流也放细，慢慢注，3 分钟左右滴完。</p>
+      ${sweetShow()}
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>14 克，比平时磨细 1～2 格</li><li><b>水：</b>240 克，大约 1 比 17</li><li><b>水温：</b>90°C 开始，中间不再加热</li><li><b>滤杯：</b>平底的波浪滤杯。他用 Orea 的 Baby O，用 Kalita 也行</li><li><b>壶：</b>细嘴的小壶，装到 300 毫升</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>绕 10 圈左右，把粉都浇湿，注到 35 克，等 30 秒</td></tr>
+        <tr><th scope="row">0:30</th><td>水流放细，轻轻注到 110 克</td></tr>
+        <tr><th scope="row">接着</th><td>像把水放在粉上那样，注到 180 克</td></tr>
+        <tr><th scope="row">2:13</th><td>最后一次，注到 240 克，这时候注完</td></tr>
+        <tr><th scope="row">3:00</th><td>差不多滴完，把滤杯斜一下，让剩下的滴干净</td></tr></tbody></table>
+      <p class="small">第三次从几分几秒开始，他没说。最后一次过了 2 分钟才注完，没关系。</p>
+      <h2>为什么这么冲</h2>
+      <ul><li><b>磨细：</b>甜味出得多。</li><li><b>水流细：</b>粉不翻，磨细了也不堵，见<a href="#note-thin">磨细也不堵</a>。</li><li><b>用小壶：</b>水越冲越凉，时间长一点也没有杂味，见<a href="#note-kettle">冲一杯用小壶</a>。</li><li><b>水多 10 克：</b>埃塞俄比亚的豆子好在香和细腻，淡一点才喝得出来，见<a href="#note-strength">日晒豆冲多浓</a>。</li></ul>
+      <h2>喝起来怎么样</h2>
+      <table><colgroup><col style="width:4.7em"><col></colgroup><tbody>
+        <tr><th scope="row">闻着</th><td>桃子香</td></tr>
+        <tr><th scope="row">喝着</th><td>清爽，有桃子、柚子、草莓、覆盆子，还有一点苹果</td></tr>
+        <tr><th scope="row">咽下去</th><td>舌头上留着很浓的巧克力甜</td></tr></tbody></table>
+      <p class="small">豆子是他自己店里烘的圣诞款，埃塞俄比亚 Chelchele Tariku，日晒，种在 2000 米以上，烘好放了 2 周左右。</p>
+      <h2>跟他另外三套比</h2>
+      <table><colgroup><col style="width:4.7em"><col style="width:8em"><col></colgroup><thead><tr><td></td><th scope="col">水，滴完</th><th scope="col">什么时候用</th></tr></thead><tbody>
+        <tr><th scope="row">这一套</th><td>240 克，3:00</td><td>日晒豆，想要甜</td></tr>
+        <tr><th scope="row"><a href="#note-basic">手冲基础</a></th><td>230 克，2:50</td><td>刚开始学</td></tr>
+        <tr><th scope="row"><a href="#note-kalita">Kalita</a></th><td>230 克，2:30</td><td>浅烘老是堵，想喝圆润的</td></tr>
+        <tr><th scope="row"><a href="#note-kawano">折纸滤杯</a></th><td>230 克，2:45</td><td>想喝清爽的，像果汁</td></tr></tbody></table>
+      <p class="small">四套都是 14 克粉。水温都是 90°C，只有折纸滤杯那套是 89°C。</p>
+      <h2>不这么冲也行</h2>
+      <p>同一支豆子，磨粗一点，用平时的壶、大水流冲，也好喝。豆子好，用什么壶都能冲好。他说，冲的时候开心，也一样要紧。</p>
+      <p class="small">小程序还不能给这个配方计时，冲的时候自己看秒表。</p>`},
+  {id: "thin", by: "kawano", gear: ["Orea 滤杯", "Kalita 滤杯"], kind: "注水", at: "2027-01-02", from: XMAS, title: "磨细也不堵：水流放细，贴着水面注", art: streamPair,
+    brief: "磨细更甜，但容易堵。水流放细，粉不翻，水就一直下得去。",
+    html: () => `<p class="lead">粉磨细了更甜，但容易堵。把水流放细，贴着水面慢慢注，粉不翻，就不容易堵。</p>
+      ${streamPair()}
+      <h2>水流粗，毛病在哪</h2>
+      <ul><li><b>会堵：</b>水一冲，粉翻起来，细粉也跟着搅起来，堵住滤纸。</li><li><b>快慢差很多：</b>容易堵的豆子，堵得更死；不容易堵的，一下就流完了。换一支豆子，时间就对不上。</li></ul>
+      <p>水流细，这两样都少，换了豆子也差不多快。</p>
+      <h2>怎么注</h2>
+      <ul><li>用细嘴的壶，壶嘴靠近水面。</li><li>像把水轻轻放在粉上，不要冲下去。</li><li>一直一样细，别忽大忽小。</li></ul>
+      <h2>滤杯也帮忙</h2>
+      <p>用波浪滤纸的平底滤杯，水下得稳。Orea、Kalita 都行，差别不大。Kalita 为什么不容易堵，见<a href="#note-kalita">Kalita 波浪滤杯</a>。</p>
+      <p>什么时候用：想让咖啡更甜，又怕有杂味，比如冲日晒豆。整套做法见<a href="#note-sweet">埃塞日晒</a>。水注得慢，时间拉长了为什么也没有杂味，见<a href="#note-kettle">冲一杯用小壶</a>。</p>`},
+  {id: "kettle", by: "kawano", gear: "手冲壶", kind: "器具", at: "2027-01-02", from: XMAS, title: "冲一杯用小壶：水越冲越凉，正好", art: kettlePair,
+    brief: "小壶只装 300 克水，从 90°C 自己降到 83～84°C，最后那段没有杂味。",
+    html: () => `<p class="lead">只冲一杯，用 300 毫升的小壶就很好。水少，凉得快，最后那段水不那么热，冲久一点也没有杂味。</p>
+      ${kettlePair()}
+      <h2>水温怎么变</h2>
+      <ul><li><b>开始：</b>90°C</li><li><b>最后一次注水：</b>83～84°C</li></ul>
+      <p>中间什么都不用做，壶里水越来越少，自己就凉下来。最后那段本来最容易冲出杂味和涩味，水凉一点，就柔和了，所以冲到 3 分钟也不怕。</p>
+      <p>想开头更热，用 92°C 开始也行，后面照样会降。</p>
+      <h2>那店里为什么用大壶</h2>
+      <p>店里要每杯都一样，谁来冲都一样。所以只冲 1 杯，也装 600 克水，四次注水都一样热。在家不用管这个，可以反过来，让它自己凉。</p>
+      <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">小壶</th><th scope="col">大壶</th></tr></thead><tbody>
+        <tr><th scope="row">装多少</th><td>300 克</td><td>600 克</td></tr>
+        <tr><th scope="row">水温</th><td>慢慢降</td><td>一直稳</td></tr>
+        <tr><th scope="row">好在哪</th><td>最后那段没杂味</td><td>每杯味道一样</td></tr>
+        <tr><th scope="row">适合</th><td>在家冲 1 杯</td><td>开店</td></tr></tbody></table>
+      <p>他以前在家用的是 Kalita 的 SS Kettle 700，装 700 毫升。粗水流、细水流都能注，冲 1 杯、2 杯都方便。不过装七分满也有 500 克水，凉得没这么快。</p>
+      <h2>握着壶身注，更好控制</h2>
+      <p>这把小壶没有把手，手直接握着壶身，离壶嘴很近。注水就像用手指着，指哪儿注哪儿，他觉得这样冲也更好玩。有把手的壶，手跟壶嘴总隔着一段。</p>
+      <h2>他用的是哪把</h2>
+      <p>Cores 的小壶，细嘴，里面有刻度，最多装 300 毫升。</p>
+      <p class="small">型号他没说，照样子和容量查，应该是 ${link("https://prtimes.jp/main/html/rd/p/000000046.000003172.html", "C470")}。壶身外面包着一层套子，防烫。它不能烧水，要先在别的壶里烧好，再倒进来。</p>`},
+  {id: "strength", by: "kawano", kind: "豆子", at: "2027-01-02", from: XMAS, title: "日晒豆冲多浓：中南美浓一点，埃塞淡一点", art: doseTrio,
+    brief: "都用 14 克粉。中南美的日晒放 225～230 克水，埃塞俄比亚的放 240 克。",
+    html: () => `<p class="lead">都是日晒，都用 14 克粉，水不一样。中南美的少放点水，更甜更扎实；埃塞俄比亚的多放点水，香味才细。</p>
+      ${doseTrio()}
+      <h2>为什么不一样</h2>
+      <table><colgroup><col style="width:5.2em"><col><col></colgroup><thead><tr><td></td><th scope="col">水</th><th scope="col">为什么</th></tr></thead><tbody>
+        <tr><th scope="row">中南美</th><td>225～230 克</td><td>好在甜、厚。浓一点，甜味更扎实</td></tr>
+        <tr><th scope="row">埃塞</th><td>240 克</td><td>好在香、细腻。清爽一点，反而慢慢喝得出来</td></tr></tbody></table>
+      <p class="small">中南美的，比如萨尔瓦多、危地马拉。图上水位的高低画得夸张了一点。</p>
+      <h2>怎么用</h2>
+      <p>拿不准就先照他平时的 230 克冲一次，再看产区往两边调。</p>
+      <p>整套做法见<a href="#note-sweet">埃塞日晒</a>。各个产区是什么味道，见<a href="#note-origin">产区和品种</a>。</p>`},
+  {id: "clean", by: "kawano", kind: "豆子", at: "2027-01-02", from: XMAS, title: "什么样的日晒算好喝：先要干净", art: clearPair,
+    brief: "像水洗那样清楚，再加上草莓和巧克力的甜。发酵味太重、只剩甜腻的，不算。",
+    html: () => `<p class="lead">川野喜欢的日晒，先要像水洗那样干净，再加上草莓、巧克力的甜。发酵味太重、只剩甜腻的，他不喜欢。</p>
+      ${clearPair()}
+      <h2>好的日晒有两层</h2>
+      <table><colgroup><col style="width:5.2em"><col></colgroup><tbody>
+        <tr><th scope="row">底下一层</th><td>柚子、橙子、桃子的香，还有红茶味。埃塞俄比亚的水洗也有这一层</td></tr>
+        <tr><th scope="row">上面一层</th><td>草莓、巧克力的甜，日晒才有</td></tr></tbody></table>
+      <p>又干净又甜，两边都不抢。他把这种叫「干净的日晒」。</p>
+      <h2>什么样的不算好</h2>
+      <ul><li>发酵味太重</li><li>味道太野</li><li>喝下去只剩甜腻</li></ul>
+      <h2>怎么喝</h2>
+      <p>先闻再喝。他说，凑近杯口闻到香气的那一下，就已经很美好了。</p>
+      <p>日晒是怎么做的，见<a href="#note-process">处理法</a>。怎么冲才又甜又干净，见<a href="#note-sweet">埃塞日晒</a>。</p>`},
+  {id: "stock", by: "kawano", kind: "豆子", at: "2027-01-02", from: XMAS, title: "川野年底囤了哪些豆子", art: stockShow,
+    brief: "最推荐 Three Cedars 的秘鲁。每年圣诞必买 Tim Wendelboe。",
+    html: () => `<p class="lead">他最推荐的是 Three Cedars 的秘鲁，说想让所有人都去喝喝看。家里多备几支，每天挑一支冲，过节也有好咖啡喝。</p>
+      ${stockShow()}
+      <h2>都有谁家的</h2>
+      <table><colgroup><col style="width:7.2em"><col></colgroup><tbody>
+        <tr><th scope="row">LIGHT UP COFFEE</th><td>他自己的店。圣诞款，埃塞俄比亚 Chelchele Tariku，日晒，种在 2000 米以上，巧克力和草莓味</td></tr>
+        <tr><th scope="row">Three Cedars</th><td>秘鲁，最推荐的一支</td></tr>
+        <tr><th scope="row">Tim Wendelboe</th><td>挪威的店，他每年圣诞都买。今年是圣诞款肯尼亚，还多买了一支波旁、帕卡斯这一系的</td></tr>
+        <tr><th scope="row">La Cabra</th><td>丹麦的店，没说是哪支</td></tr>
+        <tr><th scope="row">Clarimento</th><td>韩国的店，包装很可爱</td></tr>
+        <tr><th scope="row">Recovery</th><td>没细说</td></tr>
+        <tr><th scope="row">陆斗</th><td>他前阵子见过的人，没细说</td></tr>
+        <tr><th scope="row">还有一家</th><td>在英国爱丁堡，没说店名</td></tr></tbody></table>
+      <p>大多是参加咖啡活动带回来的，用盒子装的居多。</p>
+      <h2>什么时候买</h2>
+      <p>浅烘的要提前买，放几周才好喝，日子怎么算见<a href="#note-rest">养豆</a>。</p>
+      <p class="small">稿子里把那支肯尼亚写成 Gerube。查 ${link("https://timwendelboe.no/blogs/tims-choice-subscription-notes/tims-choice-december-2026", "Tim Wendelboe 的网站")}，2026 年的圣诞款来自 Ngerwe 处理厂，应该就是它。韩国那家稿子写成 Clariment，查到的是 Clarimento。Three Cedars 没查到是哪里的店，照稿子写的。</p>`},
   /* 下面 14 篇是从川野优马的入门长视频里拆出来的：先菜单四篇，再科普十篇，照着往下看就是一门课 */
   {id: "press", by: "kawano", gear: "法压壶", menu: true, kind: "器具", at: "2027-01-02", from: LONG, title: "法压壶：倒开水，等 4 分钟", art: pressShow,
     brief: "15 克粉、240 克开水，泡 4 分钟，压下去就能喝。不用练手法。",
@@ -2040,7 +2202,7 @@ const NOTES = [
       <h2>怎么挑一家店</h2>
       <p>别只看烘得深还是浅、用什么机器。看这家店想做的味道，你喜不喜欢。</p>
       <p class="small">讲出口商和烘焙机的那一段，稿子里缺了。</p>`},
-  {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "养豆：烘好先放两周", art: restPair,
+  {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、圣诞手冲视频`, title: "养豆：烘好先放两周", art: restPair,
     brief: "刚烘好的豆子一直冒气，有烟味，甜味出不来。浅烘、中浅烘放两周左右更好喝。",
     html: () => `<p class="lead">豆子不是越新鲜越好喝。刚烘好的有烟味，甜味出不来。浅烘到中浅烘，放两周左右，更柔和，也更甜。</p>
       ${restPair()}
@@ -2049,6 +2211,10 @@ const NOTES = [
       <h2>放多久</h2>
       <p>没有统一的天数，每家烘法不一样。很多店建议放 2 到 3 周，也有刚烘好就好喝的。可以这么试：</p>
       <ul><li><b>买的时候：</b>问店家，第几天最好喝。</li><li><b>冲之前：</b>看袋子上的烘焙日期，算算第几天了。</li><li><b>第一次：</b>先放 1 周，尝一次，以后隔几天再尝。</li><li><b>记下来：</b>第几天变好喝，第几天开始变差，下次就知道什么时候买。</li></ul>
+      <h2>过节想喝，倒着算日子</h2>
+      ${festBars()}
+      <p>想在圣诞、年末喝到最好的，一般的浅烘豆 12 月上旬、中旬就买。也有要放更久的：挪威 Tim Wendelboe 的浅烘，他觉得放 6 周左右最好，11 月中旬就买回来放着了。</p>
+      <p>他自己店里那支圣诞款，放了 2 周已经很甜，他说再放 1 周还会更甜。</p>
       <h2>在家冲的，为什么跟店里不一样</h2>
       <p>常常不是手法的事。店里用的是放了 2 到 3 周的豆子，家里用的是刚买回来的，味道还没打开。</p>
       <p>豆子怎么放，见<a href="#note-store">豆子怎么放</a>。</p>`},
