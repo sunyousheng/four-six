@@ -537,6 +537,22 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 .e-dial{transform-origin:75px 66px;transform:rotate(-216deg);animation:e-dial 9s linear infinite}@keyframes e-dial{0%{transform:rotate(-96deg)}22%,33%{transform:none;animation-timing-function:steps(18,end)}72%,97%{transform:rotate(-216deg)}100%{transform:rotate(-96deg)}}
 .a-steps.three.e-click>div+div{animation:e-click 9s step-end infinite}@keyframes e-click{0%{clip-path:inset(0 66.6% 0 0)}33%{clip-path:inset(0 33.3% 0 33.3%)}72%,100%{clip-path:inset(0 0 0 66.6%)}}
 .e-fly{animation:e-fly 1.6s ease-out calc(var(--n)*-.27s) infinite}@keyframes e-fly{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+/* 川野优马讲怎么选豆子的那 7 篇：动画名 v- 开头 */
+.v-drop{animation:v-drop 6s ease-in infinite}@keyframes v-drop{0%,15%{transform:none;opacity:1}40%{transform:translateY(54px);opacity:1}46%,92%{transform:translateY(60px);opacity:0}93%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.v-scent{transform-box:fill-box;transform-origin:bottom;animation:v-scent 3s ease-in-out infinite alternate}@keyframes v-scent{0%{transform:translateY(5px) scale(.84)}100%{transform:none}}
+.v-fill{transform-box:fill-box;transform-origin:bottom;animation:v-fill 6s ease-out infinite}@keyframes v-fill{0%,6%{transform:scaleY(0)}55%,94%{transform:none}100%{transform:scaleY(0)}}
+.v-ship{transform:translate(88px,40px);animation:v-ship 5s ease-in-out infinite}@keyframes v-ship{0%,8%{transform:translate(24px,54px)}26%{transform:translate(40px,35px)}45%{transform:translate(58px,28px)}62%{transform:translate(74px,32px)}78%,96%{transform:translate(88px,40px)}100%{transform:translate(24px,54px)}}
+.v-cup{animation:v-cup 9s step-end infinite}@keyframes v-cup{0%{opacity:0}33%,100%{opacity:1}}
+.v-dim{opacity:.35;animation:v-dim 9s linear infinite}@keyframes v-dim{0%,66%{opacity:1}72%,98%{opacity:.35}100%{opacity:1}}
+.v-heart{transform-origin:125px 14px;animation:v-heart 9s ease-out infinite}@keyframes v-heart{0%,66%{transform:scale(0)}71%{transform:scale(1.25)}75%,98%{transform:none}100%{transform:scale(0)}}
+.a-steps.three.v-find>div+div{animation:v-find 9s step-end infinite}@keyframes v-find{0%{clip-path:inset(0 66.6% 0 0)}33%{clip-path:inset(0 33.3% 0 33.3%)}66%,100%{clip-path:inset(0 0 0 66.6%)}}
+.v-line{animation:v-line 6s ease-out calc(var(--n)*.9s) infinite backwards}@keyframes v-line{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+.v-serve{animation:v-serve 2s ease-out infinite}@keyframes v-serve{0%,20%{transform:translate(56px,10px);opacity:0}45%,100%{transform:none;opacity:1}}
+.v-go{animation:v-go 1.2s ease-in-out infinite alternate}@keyframes v-go{from{transform:translateX(-4px)}to{transform:translateX(3px)}}
+.v-toss{animation:v-toss 2.4s ease-in infinite}@keyframes v-toss{0%{transform:translateY(-16px);opacity:0}20%{opacity:1}75%{transform:translateY(12px);opacity:1}100%{transform:translateY(20px);opacity:0}}
+.v-leg{stroke-dasharray:1 1;animation:v-leg1 12s linear infinite}.v-leg2{animation-name:v-leg2}.v-leg3{animation-name:v-leg3}.v-leg4{animation-name:v-leg4}
+@keyframes v-leg1{0%{stroke-dashoffset:1}15%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}@keyframes v-leg2{0%,25%{stroke-dashoffset:1}42%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}@keyframes v-leg3{0%,50%{stroke-dashoffset:1}67%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}@keyframes v-leg4{0%,75%{stroke-dashoffset:1}90%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.a-steps.v-map>div+div{animation:h-quad 12s step-end infinite}
 /* 川野优马的浅烘手冲视频那 5 篇：动画名 j- 开头。一次注完的快放还是锥形滤纸那张图，0:30 到 1:45 一直注 */
 .j-one .o-lake,.j-one .o-pour,.j-one .o-drip,.j-one .o-cup{animation-duration:16s}.j-one .o-lake{animation-name:j-lake}.j-one .o-pour{animation-name:j-jet}.j-one .o-drip{animation-name:j-drip}.j-one .o-cup{animation-name:j-cup}.a-steps.j-one>div+div{animation:j-one 16s step-end infinite}
 @keyframes j-lake{0%{transform:translateY(18px)}4.2%{transform:translateY(10px)}12%,15.8%{transform:translateY(18px)}26%{transform:translateY(7px)}55.3%{transform:translateY(3px)}89.5%,100%{transform:translateY(18px)}}
@@ -2139,9 +2155,199 @@ const toolsTrio = () => figs([
   [yo("0 0 120 120", `<circle cx="60" cy="60" r="55" fill="var(--paper)" stroke="var(--soft)" stroke-width="3"/><circle cx="60" cy="60" r="43" fill="var(--bean)"/><circle cx="60" cy="60" r="26" fill="none" stroke="${WATER}" stroke-width="9" opacity=".45"/><circle cx="60" cy="60" r="2.500" fill="#fff"/><g class="j-orbit"><circle cx="60" cy="34" r="8" fill="${WATER}" stroke="#fff" stroke-width="1.500"/></g>`), "滤杯要圆的", "从上往下看，绕圈好浇匀"],
   [yo("0 0 120 120", `<path class="y-steam" d="M26 24q-6-7 0-13M42 24q-6-7 0-13" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>${sheetOf(4, 32, "#b98a5e")}${sheetOf(50, 50, "light-dark(#fff,#f4f1ea)")}`), "滤纸要白的", "棕色的纸味重一点"],
   [yo("0 0 120 120", `<g class="h-half" style="--n:0"><path d="M36 40H84L94 108H26Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M46 38Q60 26 74 38" fill="none" stroke="var(--soft)" stroke-width="4"/><circle cx="60" cy="27" r="5" fill="var(--soft)"/><path d="M29 84L8 50H20L33 62" fill="var(--paper)" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M88 50Q112 52 108 76T92 96" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/></g><g class="h-half" style="--n:1"><path d="M30 62H84V102Q84 108 78 108H36Q30 108 30 102Z" fill="${WATER}" opacity=".6"/><path d="M22 24H84V102Q84 110 76 110H38Q30 110 30 102V36Z" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round"/><path d="M84 42H74M84 58H68M84 74H74M84 90H68" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M86 42Q108 42 108 66T86 90" fill="none" stroke="var(--soft)" stroke-width="5"/></g>`), "水壶随便", "烧水壶、量杯都行"]], true);
+/* ---- 川野优马讲怎么选豆子的两期视频，7 篇用的小图。都带 class="yo"，动画名 v- 开头 ---- */
+/* 一家小店：雨棚颜色不同就是不同的店，w 是店宽 */
+const stall = (x, y, w, color, more = "") => `<path d="M${x + w * .08} ${y + w * .16}H${x + w * .92}V${y + w * .86}H${x + w * .08}Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2.500"/>${more}<path d="M${x + w * .1} ${y}H${x + w * .9}L${x + w} ${y + w * .2}H${x}Z" fill="${color}"/>${[0, 1, 2, 3].map(i => `<circle cx="${x + w * (i + .5) / 4}" cy="${y + w * .2}" r="${w / 8}" fill="${color}"/>`).join("")}<g fill="#fff" opacity=".5">${[1, 3].map(i => `<path d="M${x + w * (.1 + i * .2)} ${y}H${x + w * (.3 + i * .2)}L${x + w * (i + 1) / 4} ${y + w * .2}a${w / 8} ${w / 8} 0 0 1 ${-w / 4} 0Z"/>`).join("")}</g>`;
+const TEAL = "light-dark(#2b7f97,#4fa9c2)", BRICK = "light-dark(#a8533a,#c46e53)", OLIVE = "light-dark(#6f7f3f,#93a35c)";
+/* 同样一包埃塞俄比亚，掉进两家店，出来两种味道 */
+const sameOrigin = (color, mark, fill) => yo("0 0 120 158", `<g class="v-drop">${sack(32, 2, 56, 50)}<text x="60" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#22343b">埃塞俄比亚</text></g>${stall(6, 62, 108, color)}${mugOf(36, 126, 40, 26, "var(--paper)", 3)}<path d="M40 133H73L71 149H42Z" fill="${fill}"/><g class="v-scent">${mark(57, 110, 11)}</g>`);
+const sameOriginPair = () => figs([[sameOrigin(TEAL, ORANGE, "light-dark(#b5713c,#b9783f)"), "这家店", "烘出橙子味，清爽"], [sameOrigin(BRICK, CANDY, "var(--dark-wet)"), "另一家店", "烘得深，像巧克力"]]);
+/* 葡萄酒在产地就装瓶了；咖啡是生豆运过来，店里烘、店里冲 */
+const winePair = () => figs([
+  [yo("0 0 120 120", `<path d="M0 112L26 62Q40 44 56 66L84 112Z" fill="light-dark(#8fb08a,#4f6f4c)"/><path d="M0 112H120" stroke="var(--soft)" stroke-width="3"/>${[[22, 84], [34, 84], [46, 84], [28, 95], [40, 95], [34, 106]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.500" fill="light-dark(#7a3f86,#a566aa)"/>`).join("")}<clipPath id="wn${++cones}"><path d="M86 30H98V54Q108 60 108 72V106Q108 110 104 110H80Q76 110 76 106V72Q76 60 86 54Z"/></clipPath><path d="M86 30H98V54Q108 60 108 72V106Q108 110 104 110H80Q76 110 76 106V72Q76 60 86 54Z" fill="var(--paper)"/><g clip-path="url(#wn${cones})"><path class="v-fill" d="M70 62H114V112H70Z" fill="light-dark(#7c2540,#a5405f)"/></g><path d="M86 30H98V54Q108 60 108 72V106Q108 110 104 110H80Q76 110 76 106V72Q76 60 86 54Z" fill="none" stroke="var(--soft)" stroke-width="3"/><path d="M85 24H99V34H85Z" fill="light-dark(#8d6a48,#a98560)"/>`), "葡萄酒", "在产地就装好瓶了"],
+  [yo("0 0 120 120", `<path d="M0 112L16 76Q24 62 34 78L50 112Z" fill="light-dark(#8fb08a,#4f6f4c)"/><path d="M0 112H120" stroke="var(--soft)" stroke-width="3"/><path d="M24 54Q54 8 88 44" fill="none" stroke="var(--soft)" stroke-width="2.500" stroke-dasharray="4 5" stroke-linecap="round"/><g class="v-ship">${sack(-11, -13, 22, 24)}${bean(0, 0, 6, "light-dark(#a9b583,#98a473)")}</g>${stall(64, 62, 52, TEAL)}${mugOf(78, 90, 18, 16, "var(--bean)", 2.5)}`), "咖啡", "生豆运过来，店里烘、店里冲"]]);
+/* 三家店比着喝：挑几家，一样的冲法，留下一家 */
+const findShow = () => stepShow(yo("0 0 250 136", `${[[6, BRICK], [90, TEAL], [174, OLIVE]].map(([x, c], i) => `<g class="${i === 1 ? "" : "v-dim"}"><g class="y-pop" style="--n:${i}">${stall(x, 26, 70, c)}</g><g class="v-cup">${mugOf(x + 19, 102, 26, 26, "var(--paper)", 2.5)}<path d="M${x + 22.5} 109H${x + 42}L${x + 40.500} 125.500H${x + 24}Z" fill="${SHADE[2 - i]}"/></g></g>`).join("")}<path class="v-heart" d="M125 22C117 15 112 10 112 5a6.500 6.500 0 0 1 13-1.500a6.500 6.500 0 0 1 13 1.500c0 5-5 10-13 17z" fill="#d9532f"/>`, " wide"), "v-find", [["挑几家", "风格不一样"], ["同样的冲法", "比着喝"], ["留下一家", "最对味的"]]);
+/* 袋子上只写国家，还是写到处理厂、批次 */
+const labelBag = (lines, more = "") => yo("0 0 120 124", `${sack(16, 8, 88, 110)}<path d="M21 20H99" stroke="var(--water)" stroke-width="5" stroke-linecap="round"/><rect x="26" y="32" width="68" height="${lines.length > 1 ? 72 : 30}" rx="7" fill="light-dark(#fff,#22343b)"/>${lines.map((t, i) => `<text class="${i ? "v-line" : ""}" style="--n:${i}" x="60" y="${52 + i * 21}" text-anchor="middle" font-size="12" font-weight="700" fill="${i ? "var(--water)" : "currentColor"}">${t}</text>`).join("")}${more}`);
+const labelPair = () => figs([
+  [labelBag(["埃塞俄比亚"], `<text class="y-star" style="transform-origin:60px 88px" x="60" y="99" text-anchor="middle" font-size="34" font-weight="700" fill="#5b6b72">?</text>`), "只写国家", "哪座山上的，不知道"],
+  [labelBag(["埃塞俄比亚", "某某处理厂", "第 12 批"]), "写到处理厂、批次", "多半是分开买的单品"]]);
+/* 开口问：左边客人换着问四句，店员递过来对得上的一杯 */
+const PEACH = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f2a58a"/><path d="M${x} ${y - r}Q${x - r * .7} ${y} ${x} ${y + r}" fill="none" stroke="#d57f63" stroke-width="2"/><path d="M${x} ${y - r}q${r * .2} ${-r * .5} ${r * .8} ${-r * .5}q${-r * .1} ${r * .5} ${-r * .8} ${r * .5}z" fill="light-dark(#4f7a3a,#7fa968)"/>`;
+const BERRY = (x, y, r) => `<path d="M${x - r} ${y - r * .4}Q${x - r} ${y - r * .9} ${x} ${y - r * .8}Q${x + r} ${y - r * .9} ${x + r} ${y - r * .4}Q${x + r * .8} ${y + r * .7} ${x} ${y + r * 1.1}Q${x - r * .8} ${y + r * .7} ${x - r} ${y - r * .4}Z" fill="#d5434a"/>${[[-.45, -.25], [.45, -.25], [0, .05], [-.3, .4], [.3, .4]].map(([a, b]) => `<circle cx="${x + a * r}" cy="${y + b * r}" r="${r * .09}" fill="#ffe3a3"/>`).join("")}<path d="M${x - r * .7} ${y - r * .95}L${x} ${y - r * .45}L${x + r * .7} ${y - r * .95}L${x} ${y - r * 1.15}Z" fill="light-dark(#4f7a3a,#7fa968)"/>`;
+const STAR = (x, y, r) => `<path d="M${Array.from({length: 10}, (_, i) => { const a = (i * 36 - 90) * Math.PI / 180, d = i % 2 ? r * .45 : r; return `${(x + d * Math.cos(a)).toFixed(1)} ${(y + d * Math.sin(a)).toFixed(1)}`; }).join("L")}Z" fill="#f0c64a" stroke="#b98a1e" stroke-width="1.500" stroke-linejoin="round"/>`;
+const person = (x, y, color) => `<circle cx="${x}" cy="${y}" r="14" fill="#e8b98f"/><path d="M${x - 24} ${y + 44}Q${x - 24} ${y + 18} ${x} ${y + 18}T${x + 24} ${y + 44}Z" fill="${color}"/>`;
+const askShow = () => `<div class="show">${yo("0 0 260 156", `${person(34, 106, TEAL)}${person(226, 106, "light-dark(#5f3a22,#7a4d30)")}<path d="M216 124H236V150H216Z" fill="light-dark(#fff,#e9e4da)" opacity=".85"/><path d="M18 6H206Q214 6 214 14V44Q214 52 206 52H62L44 74V52H18Q10 52 10 44V14Q10 6 18 6Z" fill="light-dark(#fff,#22343b)" stroke="var(--water)" stroke-width="2.500" stroke-linejoin="round"/>
+  <g>${mugOf(108, 108, 42, 40, "var(--paper)", 3.5)}<path d="M112.500 117H146L143.500 144.500H115Z" fill="var(--bean)"/></g>
+  ${[["今天哪款最好喝？", STAR], ["哪款最清爽？", ORANGE], ["哪款最甜？", PEACH], ["哪款最有个性？", BERRY]].map(([t, mark], i) => `<g class="h-num" style="--n:${i}"><text x="112" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${t}</text><g class="v-serve">${mark(132, 84, 12)}</g></g>`).join("")}`, " wide")}</div>`;
+/* 喝完以后：不合口味换一家；好喝，就试同一家别的豆子 */
+const nextPair = () => figs([
+  [yo("0 0 120 110", `<g opacity=".4">${stall(0, 30, 46, BRICK)}</g><path class="v-go" d="M50 54H68M61 47L68 54L61 61" fill="none" stroke="var(--water)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="y-pop" style="--n:1">${stall(74, 30, 46, OLIVE)}</g><path d="M14 90l12 12m0-12l-12 12" stroke="#d9532f" stroke-width="4" stroke-linecap="round"/><text x="97" y="103" text-anchor="middle" font-size="22" font-weight="700" fill="var(--water)">?</text>`), "不合口味", "换一家店试"],
+  [yo("0 0 120 110", `${stall(33, 4, 54, TEAL)}${[["#f09a2b", 0], ["#d5434a", 1], ["#8a6bb0", 2]].map(([c, i]) => `<g class="y-pop" style="--n:${i}">${sack(8 + i * 36, 64, 32, 40)}<circle cx="${24 + i * 36}" cy="86" r="8" fill="${c}"/></g>`).join("")}`), "好喝", "下次试它家别的豆子"]]);
+/* 想喝什么样的：四种各一杯。草莓是惊喜，花是细腻，水果溅出来是多汁，配蛋糕是放松 */
+const moodCup = (fill, more) => yo("0 0 120 124", `${more}${mugOf(28, 66, 54, 50, "var(--paper)", 4)}<path d="M33.500 76H78L75.500 112H36Z" fill="${fill}"/>`);
+const MOODS = [
+  ["light-dark(#a33b33,#bb5148)", `<g class="v-scent">${BERRY(54, 34, 19)}</g>`, "想喝个新鲜", "埃塞俄比亚，日晒"],
+  ["light-dark(#c98a4a,#d39a5c)", `<g class="v-scent">${BLOOM(40, 42, 15)}${BLOOM(68, 30, 18)}</g>`, "想喝细腻、香的", "埃塞俄比亚，水洗"],
+  ["light-dark(#8a2f45,#a84a60)", `${ORANGE(55, 40, 15)}${[[30, 44, -22, -26], [80, 44, 22, -26], [40, 26, -12, -24], [70, 26, 12, -24]].map(([x, y, a, b], i) => `<circle class="e-fly" style="--n:${i * 1.5};--x:${a}px;--y:${b}px" cx="${x}" cy="${y}" r="5" fill="${i % 2 ? "#f09a2b" : "light-dark(#3d2152,#8a5fb0)"}"/>`).join("")}`, "想喝果汁那样的", "肯尼亚"],
+  ["var(--bean)", `<path class="y-steam" d="M44 54q-7-8 0-15t0-15M64 54q-7-8 0-15t0-15" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M96 90L118 82V112H96Z" fill="light-dark(#f3dfb4,#e6cf9d)" stroke="var(--soft)" stroke-width="2" stroke-linejoin="round"/><path d="M96 90L118 82V88L96 96Z" fill="#fff"/><path d="M96 103H118" stroke="#d5434a" stroke-width="3"/><circle cx="110" cy="79" r="5" fill="#d5434a"/>`, "想放松，配甜点", "中南美，波旁"]];
+const moodFigs = n => figs(MOODS.slice(0, n).map(([fill, more, name, why]) => [moodCup(fill, more), name, why]));
+/* 「像橙子」：不是往里加，是喝着像 */
+const likePair = () => figs([
+  [yo("0 -8 120 132", `<g class="v-toss">${ORANGE(55, 30, 17)}</g>${mugOf(24, 62, 60, 54, "var(--paper)", 4)}<path d="M30 73H80L77 112H33Z" fill="var(--bean)"/><path d="M22 14L96 112" stroke="#d9532f" stroke-width="6" stroke-linecap="round"/>`), "不是加了橙子", "里面只有咖啡"],
+  [yo("0 -8 120 132", `<g class="v-scent"><circle cx="40" cy="48" r="5" fill="light-dark(#fff,#22343b)" stroke="var(--soft)" stroke-width="2"/><path d="M34 34a14 14 0 0 1 2-26a20 20 0 0 1 36-2a15 15 0 0 1 8 28a12 12 0 0 1-12 4H44a12 12 0 0 1-10-4Z" fill="light-dark(#fff,#22343b)" stroke="var(--soft)" stroke-width="2"/>${ORANGE(58, 21, 12)}</g>${mugOf(24, 62, 60, 54, "var(--paper)", 4)}<path d="M30 73H80L77 112H33Z" fill="var(--bean)"/>`), "喝着像橙子", "有橙子那种酸甜"]]);
+/* 品种走过的路：地图照经纬度画，四段一圈 12 秒 */
+const spreadShow = () => {
+  const at = ([lon, lat]) => [((lon + 120) * 1.185).toFixed(1), ((62 - lat) * 1.185 + 6).toFixed(1)], land = list => `M${list.map(p => at(p).join(" ")).join("L")}Z`;
+  const lands = [[[-120, 58], [-122, 38], [-106, 21], [-93, 15], [-80, 7], [-84, 15], [-88, 21], [-97, 23], [-95, 29], [-81, 26], [-75, 38], [-60, 47], [-66, 58]], [[-79, 7], [-62, 10], [-50, 0], [-35, -7], [-40, -22], [-54, -34], [-66, -44], [-73, -40], [-71, -18], [-80, -5]], [[-16, 16], [-6, 35], [10, 36], [31, 31], [43, 12], [50, 11], [40, -4], [39, -17], [32, -28], [19, -34], [12, -17], [9, 4], [-8, 5]], [[-9, 38], [-2, 45], [3, 51], [10, 57], [60, 60], [140, 59], [138, 46], [121, 32], [108, 20], [108, 11], [102, 4], [98, 15], [88, 22], [78, 8], [70, 22], [57, 25], [44, 14], [36, 30], [28, 38], [15, 40]], [[97, 5], [104, -5], [115, -8], [104, -2]], [[110, 2], [117, 5], [116, -3], [111, -2]], [[115, -22], [131, -12], [142, -12], [152, -26], [148, -37], [137, -33], [117, -34]]];
+  const spot = {a: at([38, 8]), b: at([46, 15]), c: at([110, -7]), d: at([2, 48]), e: at([-88, 14])}, dot = ([x, y], big) => `<circle cx="${x}" cy="${y}" r="${big ? 5.5 : 4}" fill="${big ? "#d9532f" : "var(--water)"}" stroke="#fff" stroke-width="1.500"/>`, name = ([x, y], dx, dy, t) => `<text x="${+x + dx}" y="${+y + dy}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${t}</text>`;
+  const leg = (n, d) => `<path class="v-leg v-leg${n}" pathLength="1" d="${d}" fill="none" stroke="#d9532f" stroke-width="3" stroke-linecap="round"/>`;
+  return stepShow(yo("0 0 320 136", `${lands.map(l => `<path d="${land(l)}" fill="light-dark(#cfdcc8,#3c4f40)" stroke="light-dark(#cfdcc8,#3c4f40)" stroke-width="5" stroke-linejoin="round"/>`).join("")}${leg(1, `M${spot.a}Q190 58 ${spot.b}`)}${leg(2, `M${spot.b}Q244 62 ${spot.c}`)}${leg(3, `M${spot.c}Q206 -18 ${spot.d}`)}${leg(4, `M${spot.d}Q84 6 ${spot.e}`)}${dot(spot.a, true)}${dot(spot.b)}${dot(spot.c)}${dot(spot.d)}${dot(spot.e)}${name(spot.a, 2, 19, "埃塞俄比亚")}${name(spot.b, 10, -9, "也门")}${name(spot.c, 6, 20, "爪哇")}${name(spot.d, -6, 18, "法国")}${name(spot.e, -2, 19, "中南美")}`, " wide"), "v-map", [["也门", "隔海先种开"], ["爪哇", "荷兰人带去"], ["法国", "送给国王"], ["中南美", "种到殖民地"]]);
+};
+/* 糖度：管子从 0 到 30，卡蒂姆到 18，波旁到 24；果子里的黄点是糖 */
+const sugarArt = (n, color) => { const top = 112 - n * 3.4; return yo("0 0 120 148", `<path d="M44 30q3-14 15-17" fill="none" stroke="light-dark(#4f7a3a,#7fa968)" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="66" r="36" fill="${color}"/><g class="y-taste" fill="#ffe3a3">${Array.from({length: n}, (_, i) => { const r = 30 * Math.sqrt((i + .5) / n), a = i * 2.4; return `<circle cx="${(42 + r * Math.cos(a)).toFixed(1)}" cy="${(66 + r * Math.sin(a)).toFixed(1)}" r="2.800"/>`; }).join("")}</g>
+  <clipPath id="sg${++cones}"><rect x="92" y="8" width="18" height="106" rx="9"/></clipPath><rect x="92" y="8" width="18" height="106" rx="9" fill="var(--paper)"/><g clip-path="url(#sg${cones})"><path class="v-fill" d="M90 ${top.toFixed(1)}H112V116H90Z" fill="#f0b840"/></g><rect x="92" y="8" width="18" height="106" rx="9" fill="none" stroke="var(--soft)" stroke-width="3"/><path d="M84 ${top.toFixed(1)}H90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="60" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">糖度 ${n}</text>`); };
+const sugarPair = () => figs([[sugarArt(18, CHERRY), "卡蒂姆", "果子熟透了，约 18"], [sugarArt(24, "light-dark(#a3273a,#c24a58)"), "波旁", "熟到最好，能到 24"]]);
+/* 水洗四步：去皮，放一两晚，冲干净，晒干。黄边是那层黏膜，绿色的是生豆 */
+const RAWBEAN = "light-dark(#b9c19a,#a7b088)", washSteps = () => stepShow(yo("0 0 160 120", [
+  `<path d="M58 26A34 34 0 0 0 58 94Z" fill="${CHERRY}"/><path d="M102 26A34 34 0 0 1 102 94Z" fill="${CHERRY}"/><path d="M12 60H4M12 46L6 40M12 74L6 80M148 60H156M148 46L154 40M148 74L154 80" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><ellipse cx="80" cy="60" rx="19" ry="27" fill="#e08f1f" opacity=".85"/>${bean(80, 60, 21, RAWBEAN, 0)}`,
+  `<path d="M22 44H138V106H22Z" fill="${WATER}" opacity=".5"/>${[[46, 84], [74, 76], [102, 86], [122, 70], [60, 62]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="15" transform="rotate(${i * 40} ${x} ${y})" fill="#e08f1f" opacity=".8"/>${bean(x, y, 11, RAWBEAN, i * 40)}`).join("")}${[[40, 60], [64, 46], [88, 56], [112, 50], [128, 58]].map(([x, y], i) => `<circle class="y-gas" style="--n:${i}" cx="${x}" cy="${y}" r="${4 + i % 2 * 2}" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.500"/>`).join("")}<path d="M18 34V108H142V34" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linejoin="round"/>`,
+  `<path class="y-wash" d="M-20 70Q-5 62 10 70T40 70T70 70T100 70T130 70T160 70T190 70V112H-20Z" fill="${WATER}" opacity=".55"/>${[[34, 74], [64, 84], [94, 74], [126, 86]].map(([x, y], i) => bean(x, y, 14, RAWBEAN, i * 40)).join("")}<path d="M80 2V72" stroke="${WATER}" stroke-width="10" stroke-linecap="round"/><path d="M62 8H98V-4H62Z" fill="var(--soft)"/>`,
+  `${sun(80, 26, 14)}<path d="M14 88H146" stroke="light-dark(#8d6a48,#a98560)" stroke-width="6" stroke-linecap="round"/><path d="M28 90V116M132 90V116" stroke="light-dark(#8d6a48,#a98560)" stroke-width="6" stroke-linecap="round"/>${[30, 50, 70, 90, 110, 130].map((x, i) => bean(x, 74, 10, "light-dark(#d8c48e,#c9b57f)", 60 + i * 30)).join("")}`,
+].map((x, i) => `<g class="h-num" style="--n:${i}">${x}</g>`).join("")), "h-quad", [["去皮", "挤掉果肉"], ["放一两晚", "黏膜化开"], ["冲洗", "洗干净"], ["晒干", "就是生豆"]]);
+const PICK = "川野优马讲怎么选豆子的视频（前篇、后篇）";
 const LONG = "川野优马的咖啡入门长视频", XMAS = "川野优马的圣诞手冲视频";
 const BOOK = "川野优马的咖啡教科书视频（浓缩版）", GRIND = "川野优马讲研磨度的视频", LIGHT = "川野优马的浅烘手冲视频";
 const NOTES = [
+  /* 下面 7 篇是从川野优马讲怎么选豆子的两期视频里拆出来的，从「先挑店，再挑豆子」往下看。处理法、遮荫树、各国的味道、认单品，跟旧笔记讲的是同一件事，并进了「处理法」「种得越高」「产区和品种」「怎么找到爱喝的豆子」，没有另写 */
+  {id: "shop", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "先挑店，再挑豆子", art: sameOriginPair,
+    brief: "同样写着埃塞俄比亚，两家店能差很多。先找一家喜欢的店，再挑产地和处理法。",
+    html: () => `<p class="lead">同样写着「埃塞俄比亚」，两家店卖的能差很多。所以先找一家你觉得好喝的店，再在它家挑产地和处理法，这样最快。</p>
+      ${sameOriginPair()}
+      <h2>店家替你定了两件事</h2>
+      <ul><li><b>买哪一批豆子：</b>同一个产区，哪怕同一家处理厂，也有 A 级、B 级，还有味道完全不同的批次。有的果味很足，有的便宜，带点杂味。做出好咖啡，说到底就是把好的挑出来。</li><li><b>烘成什么味道：</b>要不要苦味，甜和酸怎么配，香气留得多干净。</li></ul>
+      <p>每家店都有自己认准的味道，照着它去买豆、烘豆。你在一家店喝到一杯好喝的，它家别的豆子多半也合口味，不会只有一款好喝、别的都难喝。</p>
+      <h2>川野自己的店，看重两样</h2>
+      <ul><li><b>每支豆子的个性：</b>豆子里有橙子味，就把橙子味烘清楚。</li><li><b>明天还想喝：</b>甜味烘足，放凉了也好喝。</li></ul>
+      <p>这两样有点打架。个性太尖，第一口惊艳，可是又酸又冲，喝着累，他不要。他要的是喝得出差别，又天天喝不腻。</p>
+      <h2>为什么不能像买葡萄酒那样，只看产地</h2>
+      ${winePair()}
+      <p>葡萄酒从葡萄到装瓶，都在产地做完，看产地买就行。咖啡是把生豆运过来，再由店家烘、店家冲，所以店和产地，两样都要看。</p>
+      <ul><li><b>只看产地，不行：</b>同一支豆子，两家店烘出来，味道完全不同。</li><li><b>只看店，也不行：</b>同一家店里，埃塞俄比亚、萨尔瓦多、洪都拉斯，还是各有各的味道。</li></ul>
+      <p>两样都要紧，但是先看店：豆子的底子好不好，走的是哪一路味道，店家先定好了。合不合你口味，一喝就知道。</p>
+      <h2>照这个顺序挑</h2>
+      <ol><li><b>挑店：</b>见<a href="#note-find">怎么找到对味的店</a>。</li><li><b>挑产地：</b>产地不同，种的品种就不同，见<a href="#note-spread">按国家挑，其实是在挑品种</a>。</li><li><b>挑处理法：</b>想清爽就选水洗，想果味浓就选日晒，见<a href="#note-process">处理法</a>。</li><li><b>拿不准：</b>看<a href="#note-words">袋子上写的味道</a>，或者<a href="#note-ask">直接问店员</a>。</li></ol>
+      <p>后两步合起来，就是这样：</p>
+      <table><colgroup><col style="width:5.4em"><col><col></colgroup><thead><tr><td></td><th scope="col">选水洗</th><th scope="col">选日晒</th></tr></thead><tbody>
+        <tr><th scope="row">埃塞俄比亚，细腻</th><td>清爽</td><td>甜，果香浓</td></tr>
+        <tr><th scope="row">萨尔瓦多的波旁，甜</th><td>干净，匀称</td><td>更甜，更浓</td></tr></tbody></table>
+      <p>不知道自己想喝哪种，先看<a href="#note-mood">想喝什么样的，就挑哪种</a>。</p>
+      <p>他说，最幸福的是找到一家能放心交给它的店，不用再盯着国家的名字，各种味道都去喝一遍。</p>`},
+  {id: "find", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "怎么找到对味的店", art: findShow,
+    brief: "挑几家风格不一样的，用同一个方子冲，比着喝，留下最对味的那家。",
+    html: () => `<p class="lead">挑几家风格不一样的店，有烘得深的老派店，也有烘得浅、果香足的，各买一包，用同一个方子冲，比着喝。最对味的那家，就是你的店。</p>
+      ${findShow()}
+      <h2>去之前，先看两样</h2>
+      <ul><li><b>地图上的评论：</b>看看别人怎么说。</li><li><b>店家的 Instagram：</b>看他们平时怎么讲咖啡，是浅烘果香这一路，还是老派的深烘。</li></ul>
+      <p class="small">他说的是 Google 地图和 Instagram。国内的店，看平时用的地图、点评软件也一样。住得远也不怕，很多店能网购。</p>
+      <h2>怎么看出它认真做单品</h2>
+      ${labelPair()}
+      <p>看袋子，或者看菜单：国家后面，还写没写农园、处理厂、批次的名字。写了，多半是一小批一小批分开买的。只写「埃塞俄比亚」，连哪座山、哪个产区都不知道。什么叫单品，见<a href="#note-single">单品咖啡</a>。</p>
+      <h2>买回来，都用这个方子冲</h2>
+      <ul><li><b>粉：</b>14 克</li><li><b>水：</b>230 克，大约是粉的 16 倍</li><li><b>时间：</b>2 分钟左右注完，3 分钟左右滴完</li></ul>
+      <p>他说照这样冲，基本都好喝。这期他自己冲的埃塞俄比亚，就是这么冲的。每次注多少，见<a href="#note-four">手冲教科书配方</a>。</p>
+      <h2>找到一家以后</h2>
+      <ol><li>请店员再推荐几支，味道相近的，或者值得一试的。很快就知道自己爱喝哪一路。</li><li>再请他们推荐别的好店，风格相近的、值得去的。一家带一家，好店就越来越多。</li></ol>
+      <p>到了店里怎么开口，见<a href="#note-ask">到了店里，怎么问</a>。</p>`},
+  {id: "ask", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "到了店里，怎么问", art: askShow,
+    brief: "不懂行也能问。最省事的一句：今天哪款最好喝？店员不嫌烦，还很高兴。",
+    html: () => `<p class="lead">架子上那么多豆子，光看名字，谁也猜不出味道，川野自己也猜不出。直接问店员就行，第一次去的店也可以。</p>
+      ${askShow()}
+      <h2>可以这么说</h2>
+      <ul><li><b>没主意：</b>「今天哪款最好喝？」</li><li><b>知道想要什么：</b>「哪款最清爽？」「哪款最甜？」「哪款最有个性？」</li><li><b>说心情：</b>「今天想喝点放松的。」「想喝点提神的。」</li><li><b>刚开始喝：</b>「我还没怎么喝过，想试试。」</li></ul>
+      <p>不用懂行话。给一点线索，店员就能帮你挑。</p>
+      <h2>为什么要问「今天」</h2>
+      <p>豆子烘好以后，味道一天天在变，见<a href="#note-rest">养豆</a>。哪一支今天正好，店员最清楚。川野自己看好了几款，最后也爱问这一句，店员说「今天这支最好」，他就要这支。</p>
+      <h2>会不会麻烦人家</h2>
+      <p>不会，他们很高兴。在吧台里的人，最可惜的是客人觉得咖啡太难懂，随便买一包深烘，或者买包拼配就走。</p>
+      <p>你一开口，他们就知道你平时爱喝什么。说不定还会推荐一支你自己挑不到的，喝了才知道，咖啡还能是这个味道。开店、买豆子，想给客人的就是这个。</p>
+      <h2>店员会看人推荐</h2>
+      <ul><li><b>第一次喝：</b>多半推荐埃塞俄比亚。</li><li><b>喝惯了：</b>可以试味道更复杂的，比如哥伦比亚。</li></ul>
+      <h2>喝完以后，接着怎么挑</h2>
+      ${nextPair()}
+      <ol><li><b>不合口味：</b>换一家店试。</li><li><b>好喝：</b>下次试它家别的豆子，看看味道能差多少。</li><li><b>有了最爱的：</b>比如最爱埃塞俄比亚，就去喝别家的埃塞俄比亚，顺便多认识几家店。</li></ol>
+      <p>这么喝几轮，心里就有数了。他觉得，跟着店家的推荐选，最快，也最准。</p>`},
+  {id: "mood", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "想喝什么样的，就挑哪种", art: () => moodFigs(2),
+    brief: "只选一款，先喝埃塞俄比亚的日晒。想喝香的、像果汁的、放松的，各有推荐。",
+    html: () => `<p class="lead">要是你走进川野的店，他会先看你今天想喝什么样的。没怎么喝过好咖啡，又只选一款，他先推荐埃塞俄比亚的日晒。</p>
+      ${moodFigs(4)}
+      <h2>照着挑</h2>
+      <table><colgroup><col style="width:5.2em"><col></colgroup><tbody>
+        <tr><th scope="row">埃塞俄比亚，日晒</th><td>一口就记住。有草莓味，像草莓红茶，喝过的人常会吃惊：咖啡这么有意思</td></tr>
+        <tr><th scope="row">埃塞俄比亚，水洗</th><td>柔和，细腻，华丽。跟「又苦又浓」的咖啡正好相反，去浅烘的店一定要试试</td></tr>
+        <tr><th scope="row">肯尼亚</th><td>果味炸开，像喝果汁。酸味通常比埃塞俄比亚重。大多是水洗，几乎没有日晒</td></tr>
+        <tr><th scope="row">中南美，波旁系的</th><td>甜得柔和、圆润，谁都喝得惯，配甜点也好。危地马拉、哥斯达黎加、哥伦比亚、洪都拉斯都是</td></tr></tbody></table>
+      <h2>看心情</h2>
+      <ul><li><b>想慢慢喝，放松：</b>中南美。</li><li><b>想提神，来点劲：</b>肯尼亚，或者埃塞俄比亚的日晒。</li></ul>
+      <h2>怕酸，又想试肯尼亚</h2>
+      <p>不常喝酸的人，头一口会觉得「好酸」。粉稍微多放一点，冲得甜一些，就好接受了。</p>
+      <h2>这张表，别当死规矩</h2>
+      <p>每支豆子都不一样。同样是卢旺达，就有好多种味道。他喝过一杯洪都拉斯，以为是甜的，结果果香很足，很细腻，还像红茶，吓了一跳。</p>
+      <p>同一个农园里，种的是瑰夏还是卡杜艾，是哪一批，水洗还是日晒，味道都会变。</p>
+      <p>所以店选对了，就放开试：没喝过的，或者喝过这个产地、可写的味道没见过，都点来尝尝。他说，自己能干这一行干到今天，就是因为总能喝到没喝过的味道。</p>`},
+  {id: "words", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "袋子上写的味道，怎么看", art: likePair,
+    brief: "写「像橙子」，不是加了橙子，是喝着有那种酸甜。先分清是清爽、甜、个性强，还是匀称。",
+    html: () => `<p class="lead">袋子上写「像橙子」，不是加了橙子，是喝着有橙子那种酸甜。这几个字，就是写给没喝过这支豆子的人看的。</p>
+      ${likePair()}
+      <h2>写在哪儿</h2>
+      <ul><li><b>正面：</b>国家、农园或者处理厂，有的还写品种。</li><li><b>背面，或者旁边的小卡片：</b>是什么味道。</li></ul>
+      <h2>常见的几种写法</h2>
+      <table><colgroup><col style="width:5.4em"><col></colgroup><tbody>
+        <tr><th scope="row">像橙子、柠檬、葡萄柚</th><td>有这种水果的酸甜</td></tr>
+        <tr><th scope="row">像桃子</th><td>果香里带着甜，有点华丽</td></tr>
+        <tr><th scope="row">白花、花香</th><td>香，华丽</td></tr>
+        <tr><th scope="row">像红茶</th><td>清澈，顺滑，香得优雅</td></tr>
+        <tr><th scope="row">甜感充足</th><td>主要喝它的甜</td></tr></tbody></table>
+      <h2>看不懂，就先分四种</h2>
+      <p>清爽的，甜的，个性强的，匀称的。几个字看下来，至少分得出是哪一种。哪个看着好喝，就挑哪个。</p>
+      <p>刚开始喝不出橙子很正常。多喝几杯，写的字和嘴里的味道就对上了，以后越挑越顺手。</p>
+      <h2>川野自己怎么挑</h2>
+      <p>他爱喝细腻、华丽的，看到桃子、花香、红茶这几个词，多半就合心意。从国外的店网购没喝过的豆子，他也是看这几句话下单。</p>
+      <p>先分清自己喜欢哪种，见<a href="#note-choose">怎么找到爱喝的豆子</a>。字看完还拿不准，就<a href="#note-ask">问店员</a>。</p>`},
+  {id: "spread", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "按国家挑，其实是在挑品种", art: spreadShow,
+    brief: "味道差在哪，根子上是品种。每个国家从前种下的品种不一样，所以看着国家挑就行。",
+    html: () => `<p class="lead">味道差在哪，根子上是品种，跟葡萄酒看葡萄品种一个道理。可是袋子正面多半只写国家和农园。好在每个国家主要种什么，是历史上定下来的，看着国家挑，就等于挑了品种。</p>
+      ${spreadShow()}
+      <h2>一棵树，怎么走遍世界</h2>
+      <p>咖啡老家在埃塞俄比亚，先到了隔海的也门。1600 年代末再往外传，荷兰商人带到爪哇，后来送给了法国国王路易十四，又种到中南美的殖民地。</p>
+      <p>走到一个地方，就慢慢变了样：叶子的形状、果子圆不圆、熟了是什么颜色、树有多高，都不一样。味道也跟着变了。</p>
+      <p class="small">他说的是 1600 年代末才第一次传出埃塞俄比亚。${link("https://varieties.worldcoffeeresearch.org/arabica-2/history-of-arabica", "World Coffee Research")} 写的是，那以前已经在也门种开了，1600 年代末是从也门往外传，中间还经过印度。这里照后者写。</p>
+      <h2>现在主要有四大家</h2>
+      <table><colgroup><col style="width:5.6em"><col></colgroup><tbody>
+        <tr><th scope="row">埃塞俄比亚原生种</th><td>种在埃塞俄比亚。果香浓，华丽，细腻</td></tr>
+        <tr><th scope="row">波旁系</th><td>种在中南美，还有卢旺达。波旁、卡杜拉、卡杜艾都算。甜得扎实，圆润柔和，匀称</td></tr>
+        <tr><th scope="row">SL 系列</th><td>种在肯尼亚，1930 年代前后选出来的。像喝果汁，有橙子、葡萄柚、黑加仑、葡萄味</td></tr>
+        <tr><th scope="row">卡蒂姆</th><td>种在亚洲。厚，有点野，甜得扎实，见<a href="#note-asia">亚洲为什么多种卡蒂姆</a></td></tr></tbody></table>
+      <p>每个国家具体什么味道，见<a href="#note-origin">产区和品种</a>。</p>
+      <h2>除了品种，还有两样</h2>
+      <p>烘之前，生豆的味道由三样定：</p>
+      <ul><li><b>环境：</b>气温、雨水、土、晒不晒得到太阳。基本改不了，顶多种几棵树遮遮荫，见<a href="#note-height">种得越高，味道越丰富</a>。</li><li><b>品种：</b>种的人可以选。</li><li><b>处理法：</b>种的人也可以选，见<a href="#note-process">处理法</a>。</li></ul>
+      <h2>也有对不上的时候</h2>
+      <p>现在越来越多的农园，各种品种都种一点，同一个产区也会喝出好几种味道。国家只是最快、最好懂的一种挑法，不是死规矩。</p>`},
+  {id: "asia", by: "kawano", kind: "豆子", at: "2027-01-02", from: PICK, title: "亚洲为什么多种卡蒂姆", art: sugarPair,
+    brief: "不怕病，低的地方也能长，收成稳。就是果子没有波旁甜：糖度一个约 18，一个能到 24。",
+    html: () => `<p class="lead">卡蒂姆不怕病，低的地方也能长，天气变得厉害也扛得住，年年有收成。种咖啡的人家靠这个过日子。就是果子没有波旁那么甜。</p>
+      ${sugarPair()}
+      <h2>差多少</h2>
+      <p>他在产地自己测过：熟透的卡蒂姆，糖度约 18。熟到最好的波旁，能到 24，果子吃起来像洋梨、像桃子，又甜又润。</p>
+      <p class="small">糖度量的是鲜果子有多甜，不是冲好的咖啡有多甜。</p>
+      <h2>那它好喝吗</h2>
+      <p>有它自己的样子：口感厚，带一点野，甜得也扎实。想喝有劲的，可以试试。</p>
+      <h2>哪些地方种它</h2>
+      <p>印尼、越南、印度、泰国、老挝、缅甸、尼泊尔，都很常见。</p>
+      <p class="small">这说的是阿拉比卡里头的品种。越南、印尼产得最多的，其实是另一大类罗布斯塔，见${link("https://apps.fas.usda.gov/psdonline/circulars/2026/12/coffee.pdf", "美国农业部 2026 年 12 月的报告")}。</p>
+      <p>卡蒂姆是怎么来的，阿拉比卡和罗布斯塔又是什么，见<a href="#note-origin">产区和品种</a>。</p>`},
   /* 下面 5 篇是从川野优马的浅烘手冲视频里拆出来的：一篇照着冲，四篇讲道理。手法为什么要每次一样并进了「怎么注水」，普通的秤也行并进了「先买秤」，没有另写 */
   {id: "light", by: "kawano", gear: "普通滤杯", menu: true, kind: "注水", at: "2027-01-02", from: LIGHT, title: "浅烘手冲：开水冲，30 秒后一次注完", art: lightShow,
     brief: "14 克粉、230 克开水。浇湿搅匀，等 30 秒，一直注到 1:45，3 分钟以内滴完。",
@@ -2523,20 +2729,21 @@ const NOTES = [
       <h2>跟粕谷哲不一样</h2>
       <p>粕谷哲的四六法看豆子换水温：浅烘 93°C，中烘 88°C，深烘 83°C。川野基本不换，靠粗细来调，只有<a href="#note-light">浅烘手冲</a>那套，直接用刚烧开的水。用谁的配方，就照谁的水温。</p>
       <p class="small">粕谷哲各个配方的水温，见<a href="#note-heat">水温：豆子烘得越浅，水越热</a>。</p>`},
-  {id: "choose", by: "kawano", kind: "豆子", at: "2027-01-02", from: BOOK, title: "怎么找到爱喝的豆子", art: bagsTrio,
+  {id: "choose", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${BOOK}、${PICK}`, title: "怎么找到爱喝的豆子", art: bagsTrio,
     brief: "看店里写的味道，挑几款比着喝。没喝过非洲豆子的，先试埃塞俄比亚和肯尼亚。",
     html: () => `<p class="lead">店里每款豆子，一般都写着是什么味道。挑几款看着好喝的，买回来比着喝，慢慢就知道自己爱喝什么了。</p>
       ${bagsTrio()}
       <h2>怎么挑</h2>
-      <ol><li>去附近的咖啡店，或者网店，看豆子的介绍，比如「像橙子一样清爽」。</li><li>挑几款买来，比着喝。</li><li>记下自己喜欢哪个产区、多浓、哪支豆子。</li></ol>
+      <ol><li>去附近的咖啡店，或者网店，看豆子的介绍，比如「像橙子一样清爽」。这些话怎么看，见<a href="#note-words">袋子上写的味道</a>。</li><li>挑几款买来，比着喝。</li><li>记下自己喜欢哪个产区、多浓、哪支豆子。</li></ol>
       <h2>没喝过的话，先试这两个</h2>
       <ul><li><b>埃塞俄比亚：</b>轻盈，很香，像柠檬茶。</li><li><b>肯尼亚：</b>多汁，果味新鲜，一层一层的，个性很强。</li></ul>
-      <p>很多人就是喝了这样的豆子，才爱上咖啡的。川野也是：第一次喝埃塞俄比亚，吃惊怎么会这么轻、这么好闻。越喝越多，发现农园、品种、处理法不同，味道能差这么多，他就买了机器在家烘豆，烘了一年才好喝，再后来就开了店。</p>
+      <p>很多人就是喝了这样的豆子，才爱上咖啡的。川野也是：他以前以为咖啡就是又黑又苦的水，第一次喝埃塞俄比亚，吃惊怎么会这么轻、这么好闻。喝着顺口，可一点也不淡，味道很满。越喝越多，发现农园、品种、处理法不同，味道能差这么多，他就买了机器在家烘豆，烘了一年才好喝，再后来就开了店。</p>
       <h2>什么叫「多汁」</h2>
       ${juicyShow()}
       <p>果味又足又水润，喝着像果汁，就叫多汁，英文是 Juicy。他冲的这杯肯尼亚，有黑加仑、橙子，还有一点葡萄，呼气时满是花香，咽下去还是甜的。</p>
       <h2>光看国家，还不够</h2>
-      <p>大致上，非洲的香、果味足，中南美的甜、匀称。可是现在各家农园种的品种越来越多，同一个国家也会很不一样。各产区的味道，见<a href="#note-origin">产区和品种</a>。</p>`},
+      <p>大致上，非洲的香、果味足，中南美的甜、匀称。可是现在各家农园种的品种越来越多，同一个国家也会很不一样。各产区的味道，见<a href="#note-origin">产区和品种</a>。</p>
+      <p>比产地更要紧的，是先找一家对味的店，见<a href="#note-shop">先挑店，再挑豆子</a>。想照着心情挑，见<a href="#note-mood">想喝什么样的，就挑哪种</a>。</p>`},
   /* 下面 6 篇是从川野优马的圣诞手冲视频里拆出来的：一篇照着冲，五篇讲道理；养豆那段并进了「养豆」那篇 */
   {id: "sweet", by: "kawano", gear: ["Orea 滤杯", "Kalita 滤杯"], menu: true, kind: "注水", at: "2027-01-02", from: XMAS, title: "埃塞日晒：磨细一点，水流细一点", art: sweetShow,
     brief: "14 克粉、240 克水、90°C，分四次注，3 分钟滴完。很甜，又没有杂味。",
@@ -2735,22 +2942,23 @@ const NOTES = [
       <p>他自己在家更爱手冲，因为喜欢透亮的味道。两种的做法，见<a href="#note-press">法压壶</a>和<a href="#note-basic">手冲基础配方</a>。</p>
       <h2>别急着趁热喝</h2>
       <p>太烫的时候，舌头尝不出味道，只闻得到香。放到温热，豆子的味道才清楚。放凉了还好喝的，才是真好喝。</p>`},
-  {id: "origin", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}`, title: "产区和品种：非洲香，中南美匀，亚洲厚", art: placeTrio,
+  {id: "origin", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${BOOK}、${PICK}`, title: "产区和品种：非洲香，中南美匀，亚洲厚", art: placeTrio,
     brief: "咖啡是农作物，种的是什么品种、长在哪儿，味道就不一样。先按产区挑，很快能找到自己爱喝的。",
     html: () => `<p class="lead">咖啡豆是果子里的种子，是农作物。品种不同、长的地方不同，味道就不同。想喝花香、果味，先试非洲的；想喝匀称的，试中南美的；想喝厚的，试亚洲的。</p>
       ${placeTrio()}
       <h2>常见的品种，各是什么味道</h2>
       <table><colgroup><col style="width:6.2em"><col></colgroup><tbody>
-        <tr><th scope="row">埃塞俄比亚，原生种</th><td>细腻，有花香，像柠檬茶</td></tr>
-        <tr><th scope="row">卢旺达，波旁</th><td>柔和，甜，也香</td></tr>
+        <tr><th scope="row">埃塞俄比亚，原生种</th><td>细腻，有花香，像柠檬茶、红茶</td></tr>
+        <tr><th scope="row">卢旺达，波旁</th><td>柔和，甜得扎实，像巧克力、熟透的橘子，又带白花香</td></tr>
         <tr><th scope="row">肯尼亚，SL28、SL34</th><td>多汁，果味很足，也甜</td></tr>
         <tr><th scope="row">亚洲多数地方，卡蒂姆</th><td>厚，有劲</td></tr></tbody></table>
-      <p class="small">泰国、老挝、缅甸、尼泊尔，种的多半是卡蒂姆。中南美有些新农园也种它，因为好养。</p>
+      <p class="small">印尼、越南、印度、泰国、老挝、缅甸、尼泊尔，都常见卡蒂姆，为什么见<a href="#note-asia">亚洲为什么多种卡蒂姆</a>。中南美有些新农园也种它，因为好养。</p>
       <h2>中南美有哪些</h2>
-      <p>危地马拉、哥斯达黎加、洪都拉斯、萨尔瓦多、巴西、秘鲁、玻利维亚。种的品种决定了，多半以甜味为主，有一点厚，喝着柔和。</p>
+      <p>危地马拉、哥斯达黎加、洪都拉斯、萨尔瓦多、哥伦比亚、巴西、秘鲁、玻利维亚。种的多半是波旁这一系，所以以甜味为主，有一点厚，喝着柔和、匀称。有两个不太一样：</p>
+      <ul><li><b>巴西：</b>种得低，传统的做法也不同，常有坚果香。</li><li><b>哥伦比亚：</b>种得高，果香往往更足。</li></ul>
       <h2>光看国家，现在不准了</h2>
       <p>各家农园种的品种越来越杂。哥斯达黎加也种埃塞俄比亚的品种，非洲也种中南美的品种。有名的「瑰夏」老家在埃塞俄比亚，现在世界各地都种，香得很华丽。</p>
-      <p>所以国家只能看个大概，买的时候再看看品种和农园。怎么挑，见<a href="#note-choose">怎么找到爱喝的豆子</a>。</p>
+      <p>所以国家只能看个大概，买的时候再看看品种和农园。为什么国家跟品种连在一起，见<a href="#note-spread">按国家挑，其实是在挑品种</a>。怎么挑，见<a href="#note-choose">怎么找到爱喝的豆子</a>。</p>
       <h2>阿拉比卡和罗布斯塔</h2>
       <p>咖啡树主要分这两大类。</p>
       <ul><li><b>阿拉比卡：</b>味道细、花样多，上面表里的基本都是。</li><li><b>罗布斯塔：</b>低的地方也能长，不容易生病，产量大，味道粗、有劲。多用来做速溶、罐装咖啡，还有意大利那种很冲的浓缩。</li></ul>
@@ -2758,23 +2966,31 @@ const NOTES = [
       <p>1900 年代前半，一种叫「叶锈病」的病传遍世界，叶子像生了锈，咖啡收不上来。大家就到处找不怕病的品种，拿来杂交、试种。</p>
       <ul><li><b>SL 系列：</b>1930 年代 Scott 实验室选出来的，SL 就是它的缩写，后面是编号。</li><li><b>卡蒂姆：</b>先在帝汶岛发现了阿拉比卡和罗布斯塔自然长成的混血，再跟卡杜拉杂交，就有了它。又好养，又好喝。</li></ul>
       <p class="small">稿子里说 SL28、SL34 不怕病。${link("https://varieties.worldcoffeeresearch.org/varieties/sl28", "World Coffee Research")} 写的是 SL28 耐旱、好喝，但是怕主要的几种病，这一点以它为准。</p>
-      <p class="small">讲埃塞俄比亚和中南美的开头一段，稿子里缺了。中南美、「光看国家不准」这两段，是从他的教科书视频里补的。</p>`},
-  {id: "process", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "处理法：水洗清爽，日晒果味浓", art: washTrio,
+      <p class="small">讲埃塞俄比亚和中南美的开头一段，稿子里缺了。中南美、「光看国家不准」这两段，是从他的教科书视频里补的；卢旺达、巴西、哥伦比亚的味道，是从他讲怎么选豆子的视频里补的。</p>`},
+  {id: "process", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${PICK}`, title: "处理法：水洗清爽，日晒果味浓", art: washTrio,
     brief: "果子摘下来怎么变成豆子，决定味道是清爽还是浓。蜜处理在中间。",
     html: () => `<p class="lead">果子摘下来，要去掉果肉、晒干，才是咖啡豆。怎么去、怎么晒，味道差很多：水洗清爽，日晒果味浓，蜜处理在中间。</p>
       ${washTrio()}
       <h2>三种做法</h2>
       <table><colgroup><col style="width:4.7em"><col><col></colgroup><thead><tr><td></td><th scope="col">怎么做</th><th scope="col">味道</th></tr></thead><tbody>
-        <tr><th scope="row">水洗</th><td>去皮，放进发酵槽，用水洗干净，再晒</td><td>清爽，干净</td></tr>
-        <tr><th scope="row">日晒</th><td>不去皮，整颗果子直接晒</td><td>果味很浓，个性强</td></tr>
+        <tr><th scope="row">水洗</th><td>去皮，放一两晚，用水洗干净，再晒</td><td>清爽，干净，透亮</td></tr>
+        <tr><th scope="row">日晒</th><td>不去皮，整颗果子铺在架子上晒，边晒边发酵</td><td>果香、甜香很浓，个性强</td></tr>
         <tr><th scope="row">蜜处理</th><td>去皮，不洗，带着黏黏的膜晒</td><td>有果味，也厚，不冲</td></tr></tbody></table>
+      <p>袋子上写 Washed 的是水洗，写 Natural 的是日晒。</p>
       <p class="small">蜜处理有两个名字：哥斯达黎加叫 Honey，别的国家多叫 Pulped Natural，是一回事。</p>
+      <h2>水洗为什么要放一两晚</h2>
+      ${washSteps()}
+      <p>去了皮，豆子外面还裹着一层黏黏的膜，光用水冲不掉。放一两晚，微生物把膜里的糖变成水和二氧化碳，膜就化开了，再一冲就干净。这一步就叫发酵。</p>
+      <h2>干净，为什么要紧</h2>
+      <p>喝着浑，还刺喉咙，味道再好也尝不出来。干净、透亮，才喝得出这支跟那支差在哪。想比不同的豆子，水洗的最清楚。</p>
+      <p>种的人也爱做水洗：皮和果肉先去掉了，不占晒场，干得快，出错的机会少，所以产量也大。</p>
       <h2>跟品种放在一起看</h2>
       <ul><li><b>波旁，日晒：</b>更甜，果味足，有时像莓果巧克力。</li><li><b>肯尼亚，水洗：</b>透亮，多汁。</li></ul>
+      <p>同一个产地，两种做法各是什么味道，见<a href="#note-shop">先挑店，再挑豆子</a>里那张表。</p>
       <h2>先试哪一种</h2>
-      <p>川野说，很多人就是喝了埃塞俄比亚的日晒，才觉得咖啡真有意思。没喝过的话，先买一包这个。</p>
-      <p class="small">讲水洗和日晒的开头一段，稿子里缺了。表里这两种的做法，是照他讲蜜处理时的对比和通常的做法补上的。</p>`},
-  {id: "height", by: "kawano", kind: "豆子", at: "2027-01-02", from: LONG, title: "种得越高，味道越丰富", art: hillPair,
+      <p>川野说，很多人就是喝了埃塞俄比亚的日晒，才觉得咖啡真有意思。他店里最受欢迎的也是日晒，客人常说，就像真的加了水果。没喝过的话，先买一包这个。</p>
+      <p class="small">讲水洗和日晒的开头一段，入门视频的稿子里缺了，这里是照他讲怎么选豆子的视频补上的。</p>`},
+  {id: "height", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、${PICK}`, title: "种得越高，味道越丰富", art: hillPair,
     brief: "高的地方冷，果子熟得慢，味道攒得多。买豆子时看看海拔，1500 米以上算高。",
     html: () => `<p class="lead">高的地方冷，果子熟得慢，味道就攒得多。买豆子的时候看一眼海拔，1500 米以上就算高了。</p>
       ${hillPair()}
@@ -2782,7 +2998,7 @@ const NOTES = [
       <p>香气和果味更多、更清楚。不光有橙子味，还能喝出葡萄、蔓越莓，一层一层的。</p>
       <p>好喝的豆子，多半种在 1600 到 1800 米，埃塞俄比亚有的超过 2000 米。</p>
       <h2>山不够高怎么办</h2>
-      <p>在咖啡树旁边种高大的树，遮住太阳，叫「遮荫树」。园子里凉下来，就像把山垫高了，果子也不会晒伤。</p>
+      <p>在咖啡树旁边种高大的树，比如坚果树、香蕉树，遮住太阳，叫「遮荫树」。这几年很多农园都这么做。园子里凉下来，果子熟得慢，就像把山垫高了，果子也不会晒伤。</p>
       <p>也不是越冷越好，太冷树过不了冬。所以咖啡都种在赤道附近，又暖和，又有高山。</p>
       <h2>土壤呢</h2>
       <p>葡萄酒已经能说清什么土出什么味道，咖啡还在研究，没有定论。</p>`},
@@ -2797,7 +3013,7 @@ const NOTES = [
         <tr><th scope="row">精品咖啡</th><td>产地清楚、又好喝的，都叫精品</td></tr></tbody></table>
       <p>大宗咖啡也有好处，多亏有它，大家才能便宜地喝到咖啡。</p>
       <h2>买豆子时看什么</h2>
-      <p>看袋子上写没写农园、品种、处理法。写得越清楚，越知道自己喝的是什么，下次也好照着挑。</p>
+      <p>看袋子上写没写农园、品种、处理法。写得越清楚，越知道自己喝的是什么，下次也好照着挑。袋子上写成什么样算清楚，见<a href="#note-find">怎么找到对味的店</a>。</p>
       <p>这三样各是什么味道，见<a href="#note-origin">产区和品种</a>、<a href="#note-process">处理法</a>、<a href="#note-height">种得越高，味道越丰富</a>。</p>`},
   {id: "road", by: "kawano", kind: "常识", at: "2027-01-02", from: LONG, title: "一颗豆子，怎么到你杯里", art: roadShow,
     brief: "农园、处理厂、出口商、烘焙师、咖啡师，五道手。每一道都会改变味道。",
@@ -2813,7 +3029,7 @@ const NOTES = [
       <ul><li>磨多粗</li><li>粉和水的比例</li><li>注水的时间和轻重</li><li>水温</li></ul>
       <p>同一家店的豆子，先用同一个配方冲，味道比较稳，再慢慢改。</p>
       <h2>怎么挑一家店</h2>
-      <p>别只看烘得深还是浅、用什么机器。看这家店想做的味道，你喜不喜欢。</p>
+      <p>别只看烘得深还是浅、用什么机器。看这家店想做的味道，你喜不喜欢。店为什么比产地还要紧，见<a href="#note-shop">先挑店，再挑豆子</a>。</p>
       <p class="small">讲出口商和烘焙机的那一段，稿子里缺了。</p>`},
   {id: "rest", by: "kawano", kind: "豆子", at: "2027-01-02", from: `${LONG}、教科书视频、圣诞手冲视频`, title: "养豆：烘好先放两周", art: restPair,
     brief: "刚烘好的豆子一直冒气，有烟味，甜味出不来。浅烘、中浅烘放两周左右更好喝。",
