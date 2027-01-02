@@ -399,6 +399,22 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 @keyframes r-short{0%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0)}}@keyframes r-long{0%{clip-path:inset(0 100% 0 0)}64%,100%{clip-path:inset(0)}}
 .r-bud,.r-thin,.r-full{transform-origin:60px 48px;animation:r-full 5s ease-in-out infinite}.r-bud{transform:scale(.5);animation-name:r-bud}
 @keyframes r-full{0%,8%{transform:scale(.4)}45%,92%{transform:none}100%{transform:scale(.4)}}@keyframes r-bud{0%,100%{transform:scale(.46)}50%{transform:scale(.52)}}
+/* 2026 世界冠军冲法：图还是恶魔混合法那张，时间再换一套 */
+.champ .d-lake{animation-name:c-lake}.champ .d-hot{animation-name:c-hot}.champ .d-cool{animation-name:c-cool}.champ .d-run{animation-name:c-run}.champ .d-drip{animation-name:c-drip}.champ .d-cup{animation-name:c-cup}
+.champ .d-tap circle{animation-name:c-tap}.champ .d-tap path{animation-name:c-bar}.devil.champ .d-open{animation-name:c-open}.devil.champ .d-shut{animation-name:c-shut}.a-steps.three.champ>div+div{animation:c-now 14s step-end infinite}
+@keyframes c-lake{0%{transform:translateY(42px)}12%{transform:translateY(23px)}25%{transform:translateY(34px)}41.4%,42.9%{transform:translateY(41px)}54.3%,85.7%{transform:translateY(14px)}89%{transform:translateY(26px)}92.9%,100%{transform:translateY(42px)}}
+@keyframes c-hot{0%{opacity:1}12%,100%{opacity:0}}@keyframes c-cool{0%{opacity:0}42.9%{opacity:1}54.3%,100%{opacity:0}}
+@keyframes c-run{0%{opacity:0}85.7%{opacity:1}92.9%,100%{opacity:0}}@keyframes c-drip{0%{opacity:0}4%{opacity:1}41.4%,100%{opacity:0}}
+@keyframes c-tap{0%{fill:var(--water)}41.4%{fill:var(--warm)}85.7%,100%{fill:var(--water)}}@keyframes c-bar{0%{transform:rotate(90deg)}41.4%{transform:none}85.7%,100%{transform:rotate(90deg)}}
+@keyframes c-open{0%{opacity:1}41.4%{opacity:0}85.7%,100%{opacity:1}}@keyframes c-shut{0%{opacity:0}41.4%{opacity:1}85.7%,100%{opacity:0}}
+@keyframes c-cup{0%,4%{transform:scaleY(0)}12%{transform:scaleY(.1)}25%{transform:scaleY(.25)}41.4%,85.7%{transform:scaleY(.36)}92.9%,98.5%{transform:scaleY(.85)}100%{transform:scaleY(0)}}
+@keyframes c-now{0%{clip-path:inset(0 66.6% 0 0)}41.4%{clip-path:inset(0 33.3% 0 33.3%)}85.7%,100%{clip-path:inset(0 0 0 66.6%)}}
+.c-flow{animation:c-flow 1.4s ease-in infinite}@keyframes c-flow{0%{transform:translateY(-6px)}70%,100%{transform:translateY(6px)}}
+.c-hold{animation:c-hold 1.6s ease-in-out infinite alternate}@keyframes c-hold{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+.c-bars{position:relative;margin:14px 0 8px}.c-bars b{display:block;font-size:15px;line-height:1.3;margin:10px 0 4px}.c-bars>div{position:relative;display:flex;gap:2px}
+.c-bars i{height:36px;border-radius:8px;font-style:normal;font-size:14px;font-weight:700;line-height:36px;text-align:center;white-space:nowrap;background:var(--water);color:var(--on)}.c-bars .shut{background:var(--warm)}.c-bars .rest{background:none}.c-bars .fade{background:linear-gradient(90deg,var(--water) 55%,#0000);padding-right:18px}
+.c-bars u{position:absolute;top:-3px;bottom:-3px;left:0;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink);animation:c-walk 9s linear infinite}@keyframes c-walk{from{left:0}to{left:100%}}
+.c-bars p{position:relative;height:20px;margin:6px 0 0}.c-bars span{position:absolute;transform:translateX(-50%);font-size:13px;line-height:20px;color:var(--soft);white-space:nowrap}
 #text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;table-layout:fixed}
 #text th,#text td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 #text thead td{border:0}#text :is(th,td):first-child{padding-left:0}#text thead th{border:0;color:var(--water);font-size:16px}
@@ -427,7 +443,7 @@ legend{position:absolute;left:0;top:0;line-height:46px;padding:0;font-size:15px;
 #pad .seg{grid-template-columns:repeat(6,1fr)}#pad .seg label{display:grid;gap:0;color:var(--ink);font-size:15px}#pad .seg label:has(:checked){color:var(--on)}
 #pad p{font-size:14px;color:var(--warm)}
 @media(min-width:600px){#pad{margin:auto;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.stream,.ring,.drop,.pourin,.pool,.wet,.dome,.bub,.beats,.beat,.cupful,.dots i,.seep,.tide,.spurt,.trickle,.sixth,.five>div,.glass>div,.order>div,.order u,.aero *,.plunge *,.devil *,.roll>div,.swirl,.m-jug,.m-even,.t-down,.t-rise,.o-sheet,.o-in,.o-side,.o-wet,.o-jet,.o-lake,.o-pour,.o-drip,.o-cup,.r-dive,.r-swing,.r-time i,.r-bud,.r-thin,.r-full,.c-flow,.c-hold,.c-bars u,.a-steps>div,[class^=gush] *,.gauge u,.p-push,.turns span,.pale,.falling,.spout,.bead,.puff,#pic svg *{animation:none!important}.drop,.slow .bead,.quick .bead{opacity:1}.cupful,.sixth{transform:scaleY(.82)}.tide{transform:scaleY(.4)}}
 @media(max-height:640px){#coffee{font-size:72px;height:80px}#pic svg{width:112px;height:112px}.says{font-size:18px;padding-top:12px}#order{font-size:38px}.strip{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){#fill svg{animation:none}#fill,.plunge *{transition:none!important}}
 </style>
@@ -1153,6 +1169,46 @@ RAW.rikuto = `这段内容记录了世界冲煮冠军粕谷哲团队（Philocoff
 * 第 2 注（0:40 后，阀门开启）：先向中心注水，接着画 1 圈充分混匀，随后持续深注中心直至水流穿透粉床底部，将总水量注至 120g。
 * 第 3 注（1:10 关闭 Switch 阀门）：在 1 分 10 秒时关闭阀门，在“中心注水”与“绕圈注水”之间交替（绕约两圈后回到中心），持续注水至总水量 300g。
 * 开阀滤出（1:40 开启阀门）：在 1 分 40 秒时打开聪明杯阀门，静待咖啡液完全滴滤结束即可。（注：若采用更粗的研磨度，时间节奏可调整为各 40 秒的配方，总耗时约在 2 分 20 秒左右完成。）`;
+RAW.champ = `这份内容由“珈品豆行蟹老板”分享，围绕 2026 年世界手冲大赛（WBrC）冠军提出的**“流动阻力”**概念展开，并通过 Hario Switch 滤杯实测对比了“前段常规冲煮 + 后段浸泡”与普通手冲的风味差异。
+
+一、 核心摘要
+* 颠覆传统的“流动阻力”视角：冠军选手在比赛中提出了“流动阻力”这一核心概念，引导冲煮者不再只盯着最终的萃取总时间，而是去关注水流穿透咖啡粉床时的物理阻力变化。
+* 分段控阻的冲煮思路：冠军在比赛中使用带开关阀的 UFO 滤杯（原理类似 Hario Switch），通过开关阀门控制阻力——前段采用一般常规冲煮，后段关闭阀门改为浸泡式萃取。
+* 实测对比验证：蟹老板使用 Switch 滤杯与少见的肯尼亚鲁维拉日晒豆进行了对照组测试，证实这种分段控阻的方式确实能有效优化咖啡的风味与口感表现。
+
+二、 技术原理
+1. “流动阻力”的物理本质
+* 流动阻力指的不是单纯的冲煮速度，也不是水流大小，而是水流在滤杯与咖啡粉床内部的流动速度。
+* 整体流动时间与萃取时间只是“结果”，手冲真正应该看重的是决定这一结果的物理变因。
+2. 开关阀的阻力调控逻辑
+* 在冲煮前段保持正常下水，到了后段关闭滤杯阀门，人为增加水流阻力，迫使萃取转变为后段浸泡式萃取。
+3. 日常手冲中的阻力变因
+* 除了借助 Switch 这类开关阀滤杯直接控阻之外，还可以通过调整研磨度和水流大小来改变流动阻力。
+* 过去手冲计划表中常讨论的研磨度、水流速度、绕圈次数等参数，归根结底都与“流动阻力”密切相关，因此流动阻力是冲煮前必须思考的关键点。
+
+三、 具体操作步骤
+（注：来源内容主要侧重于概念解析与对比品评，未在口述中给出具体的粉水克重、水温、研磨刻度及精确的秒数节点。）
+1. 器具与豆种准备
+* 选用带有开关阀设计的滤杯（冠军比赛使用带开关阀的 UFO 滤杯，实测中以 Hario Switch 替代演示），搭配咖啡豆（实测使用肯尼亚鲁维拉日晒豆）。
+2. 前段：常规重力式冲煮
+* 保持滤杯阀门开启，以一般的常规手冲方式进行前段注水萃取。
+3. 后段：关阀浸泡式萃取
+* 进入冲煮后段时关闭阀门，通过增加阻力转为浸泡式萃取，完成最终萃取。
+
+四、 风味特色
+* 口感柔和滑顺：相比同样具有不错香气的常规手冲对照杯，冠军冲法在入口后，舌面上的包覆感相当柔和、滑顺，温顺度明显更优。
+* 层次变化明确：由于前段采用一般冲煮、后段转为浸泡式，咖啡整体的香气与风味层次变化非常清晰明确，更能凸显豆子独特的风味表现。
+
+五、 配图上的冲煮卡片
+Resistance & Flow：控制流动阻力，兼顾干净度与甜感！
+1. 冲煮参数
+* 咖啡粉量 15g，注水量 200g，粉水比约 1:13.3，水温 92°C
+* 水质 50 ppm，研磨度约 700 μm（中偏粗），总时间约 2 分 10 秒
+2. 冲煮流程
+* 0:00–0:58，Switch 开启：连续注水至 100g，并萃取至 58 秒。
+* 0:58–2:00，Switch 关闭：注入剩余 100g 热水，开始浸泡，累计 200g。
+* 2:00–2:10，Switch 打开：排放咖啡液，完成萃取。
+此冲法结合 Percolation（滤泡）+ Immersion（浸泡），兼顾了干净度与甜感。`;
 /*原文结束*/
 
 /* 从滤杯正上方看：绕圈的水走一条螺旋线，中心的水只落在正中；下面的水滴快慢就是下水快慢 */
@@ -1408,9 +1464,56 @@ function flowerArt(kind) {
     <path d="M30 90H90L84 122H36Z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2" stroke-linejoin="round"/><path d="M90 96c13-2 13 17-3 16" fill="none" stroke="var(--soft)" stroke-width="2.500"/></svg>`;
 }
 const flowerTrio = () => `<div class="pair trio">${[["bud", "发闷，没开", "磨细了，磨粗一点"], ["thin", "亮了，但是薄", "时间再长一点"], ["full", "开花了", "圆润，余味长"]].map(([k, name, why]) => `<div>${flowerArt(k)}<p>${name}<small>${why}</small></p></div>`).join("")}</div>`;
+/* 2026 世界冠军冲法的快放，还是恶魔混合法那张图，再换一套走法（样式里的 .champ）：一圈 14 秒，1% 是 1.4 秒 */
+const champSteps = [["0:00", "注到 100"], ["0:58", "关上，注到 200"], ["2:00", "打开，放完"]].map(([t, x]) => `<span><b>${t}</b>${x}</span>`).join("");
+const champShow = () => `<div class="show">${devilArt("92°C", "92°C", " champ")}<div class="a-steps three champ"><div>${champSteps}</div><div aria-hidden="true">${champSteps}</div></div></div>`;
+/* 流动阻力：蓝箭头是水往下走，橙箭头是挡着它的劲。开着阀门水走得动，关上就被顶住 */
+function resistArt(shut) {
+  const id = "rs" + ++cones, grit = [], arrow = (cls, x, from, to, color) => { const s = to > from ? 1 : -1; return `<path class="${cls}" d="M${x - 5} ${from}H${x + 5}V${to - s * 13}H${x + 10}L${x} ${to}L${x - 10} ${to - s * 13}H${x - 5}Z" fill="${color}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`; };
+  for (let y = 57, row = 0; y < 106; y += 5.4, row++) for (let x = 22 + row % 2 * 3; x < 100; x += 6) grit.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.500"/>`);
+  return `<svg viewBox="0 0 120 164" aria-hidden="true">
+    <clipPath id="${id}"><path d="M12 20H108L70 104H50Z"/></clipPath><path d="M7 12H113L73 108H47Z" fill="var(--paper)"/>
+    <g clip-path="url(#${id})"><path class="still" d="M0 ${shut ? 20 : 38}H120V55H0Z"/><path d="M0 54H120V106H0Z" fill="var(--crema)"/><g fill="var(--bean)" opacity=".75">${grit.join("")}</g></g>
+    ${shut ? arrow("", 49, 26, 48, "light-dark(#0b6e8a,#2fa9cb)") + arrow("c-hold", 69, 93, 40, "light-dark(#d9641c,#f3a06d)") : arrow("c-flow", 50, 28, 80, "light-dark(#0b6e8a,#2fa9cb)") + arrow("", 72, 84, 62, "light-dark(#d9641c,#f3a06d)")}
+    <path d="M42 106H78V113H42Z" fill="var(--soft)"/><g class="tapped${shut ? " off" : ""}"><circle cx="60" cy="117" r="9"/><path d="M53.500 117h13"/></g>
+    ${shut ? "" : [0, 1, 2].map(i => `<path class="drop" style="animation-delay:${-i * .8}s" d="M60 126c4 5 5 6 5 8a5 5 0 0 1-10 0c0-2 1-3 5-8z"/>`).join("")}
+  </svg>`;
+}
+const resistPair = () => `<div class="pair"><div>${resistArt()}<p>开着阀门<small>挡得少，水一路往下走</small></p></div><div>${resistArt(true)}<p>关上阀门<small>挡住了，水停在粉里泡着</small></p></div></div>`;
+const gritPair = () => `<div class="pair"><div>${grindArt(4.6, "slow")}<p>磨得细<small>挡得多，水走得慢</small></p></div><div>${grindArt(13)}<p>磨得粗<small>挡得少，水走得快</small></p></div></div>`;
+/* 三套 Switch 冲法，开着、关着各多少秒，从 0 排到 3 分钟。改良版什么时候滴完没说，后面淡出去 */
+const valveBars = () => `<div class="c-bars" aria-hidden="true">${[["2026 世界冠军", 58, 62, 10], ["恶魔混合法", 75, 30, 75], ["恶魔手法改良版", 70, 30, 0]].map(([name, a, b, c]) => `<b>${name}</b><div><i style="flex:${a}">开 ${a} 秒</i><i class="shut" style="flex:${b}">${b > 40 ? "关上泡" : "泡"} ${b} 秒</i><i${c ? "" : ' class="fade"'} style="flex:${c || 80}">${c ? c > 20 ? `开 ${c} 秒` : "" : "开，滴完为止"}</i>${c && a + b + c < 180 ? `<i class="rest" style="flex:${180 - a - b - c}"></i>` : ""}<u></u></div>`).join("")}<p>${["0", "1 分", "2 分", "3 分"].map((t, i) => `<span style="left:${(i / 3 * 100).toFixed(1)}%">${t}</span>`).join("")}</p></div>`;
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 
 const NOTES = [
+  {id: "champ", kind: "注水", at: "2027-01-02", from: "珈品豆行蟹老板的讲解和冲煮卡片", title: "2026 世界冠军冲法：一半滴，一半泡", art: resistPair,
+    brief: "15 克粉、200 克水、92°C。开着阀门注 100 克，58 秒关上再注 100 克，2 分钟打开，2 分 10 秒左右放完。",
+    html: () => `<p class="lead">2026 年世界手冲大赛的冠军冲法，用带阀门的滤杯。200 克水分两半：前 100 克开着阀门滴下去，后 100 克关上阀门泡着，到 2 分钟再打开。</p>
+      ${champShow()}
+      <p class="small">冠军是马来西亚的 Nas Jaafar，用的是 UFO 滤杯，装在 Hario Switch 的底座上。</p>
+      <h2>怎么冲</h2>
+      <ul><li><b>粉：</b>15 克，中等偏粗，约 700 微米，C40 磨豆机约 26 格</li><li><b>水：</b>200 克，大约 1 比 13.3</li><li><b>水温：</b>92°C</li><li><b>水质：</b>很软的水，50 ppm，就是水里矿物质很少</li></ul>
+      <table class="when"><colgroup><col><col></colgroup><tbody>
+        <tr><th scope="row">0:00</th><td>阀门开着，一口气注到 100 克，让它滴到 58 秒</td></tr>
+        <tr><th scope="row">0:58</th><td>关上阀门，再注 100 克，注到 200 克，泡着</td></tr>
+        <tr><th scope="row">2:00</th><td>打开阀门，放下来</td></tr>
+        <tr><th scope="row">2:10</th><td>差不多放完，好了</td></tr></tbody></table>
+      <p class="small">用普通的 Switch 冲，最后会放得慢一些，超过 2 分 10 秒是正常的。冠军的 UFO 滤杯更平，10 秒左右就放完。</p>
+      <h2>冠军说的「流动阻力」是什么</h2>
+      ${resistPair()}
+      <p>水穿过粉的时候，会被粉和滤杯挡着，挡得多，水就走得慢。总时间只是结果，先想好要挡多少，时间自然就出来了。</p>
+      <p>关上阀门，就是把水整个挡住。所以这一杯前面挡得少，味道干净；后面全挡住，泡出甜味。</p>
+      <h2>没有阀门，也能调</h2>
+      ${gritPair()}
+      <p>磨细一点，挡得多；磨粗一点，挡得少。水流大小、绕几圈，也会改变它。</p>
+      <h2>跟另外两套 Switch 冲法比</h2>
+      ${valveBars()}
+      <p>三套都是先开着滴，再关上泡。冠军这套泡得最久，62 秒，差不多是另外两套的两倍；水最少，前面也只注一次。</p>
+      <p>另外两套见<a href="#note-devil">恶魔混合法</a>和<a href="#note-rikuto">恶魔手法改良版</a>。</p>
+      <h2>喝起来怎么样</h2>
+      <p>蟹老板用 Switch 和肯尼亚的日晒豆，跟普通手冲比着喝过。两杯都香，这一杯更柔、更滑，味道一层一层分得清楚。</p>
+      <p class="small">冲煮的数字来自那张卡片，跟${link("https://www.coffeenotes.fyi/recipe/ufo-v3-nas-jaafar-wbc-2026", "Coffee Notes")}、${link("https://cupd.app/brew/hario-switch", "CupD")} 整理的冠军配方一样。普通 Switch 放得慢，是 CupD 说的；C40 的格数出自${link("https://pourist.app/en/recipes/nas-jaafar-wbrc-2026-winning-recipe", "Pourist")}，卡片上没有。</p>
+      <p class="small">还没有 2026 冠军冲法的配方。照这个冲的时候，自己看秒表。</p>`},
   {id: "rikuto", kind: "注水", at: "2027-01-02", from: "Philocoffea 首席咖啡师 Rikuto 的演示", title: "恶魔手法改良版：先往中心深注，再关上泡", art: deepPair,
     brief: "水温 90°C 左右。开着阀门往中心深注到 120 克，1 分 10 秒关上注到 300 克，1 分 40 秒打开。",
     html: () => `<p class="lead">粕谷哲店里最近在用的 Switch 冲法，从恶魔混合法改来的：前面开着阀门，水往中心深深地注；后面关上阀门，到 1 分 40 秒再打开。</p>
